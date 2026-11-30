@@ -375,8 +375,25 @@ export const PLANNER_START_DATE = "2026-11-20";
 export const PLANNER_START = dateToDay(PLANNER_START_DATE);
 /** Aynı öğe bu kadar gün içinde iki kez yayınlanmaz. */
 export const NO_REPEAT_DAYS = 21;
-/** Tek pool'un rotasyon slotlarındaki en büyük payı. */
-export const MAX_POOL_SHARE = 0.4;
+/**
+ * Tek pool'un rotasyon slotlarındaki en büyük payı.
+ *
+ * Pay = ağırlık × pool boyu olduğundan uyum (68 öğe) haftalık ağırlığı ne olursa
+ * olsun (≥ ~1,6) hep tavanda kalıyor: 2,5 ile de 4 ile de %40 → haftada ~5–6
+ * uyum. Haftalık ağırlık önerisi bu yüzden uyumun payını değiştiremiyordu.
+ * Ölçüm (IG, her videonun son snapshot'ı): 13 Kas'tan beri 20 uyum videosunun
+ * hiçbiri 1.000'e ulaşmadı, ortanca ~160 (taban); aynı dönemde davranışın
+ * geometrik ortalaması en yüksek (755) ama payı %10. Sosyal rapor 2026-11-30.
+ * Yeni tavan SHARE_CAP_FROM gününden itibaren; önceki günler eski tavanla
+ * yeniden kurulur → yayınlanmış geçmiş ve tekrar önleme değişmez.
+ */
+export const MAX_POOL_SHARE = 0.25;
+/** SHARE_CAP_FROM öncesi tavan (yayınlanmış günler bununla kuruldu). */
+export const LEGACY_MAX_POOL_SHARE = 0.4;
+/** Yeni tavanın ilk günü. Bu günden ÖNCE main'e alınmalı (yoksa ileri al). */
+export const SHARE_CAP_FROM_DATE = "2026-12-03";
+export const SHARE_CAP_FROM = dateToDay(SHARE_CAP_FROM_DATE);
+export const shareCapOn = (d: number) => (d >= SHARE_CAP_FROM ? MAX_POOL_SHARE : LEGACY_MAX_POOL_SHARE);
 const SEED_DAYS = 120;
 /** Gündem öğesini kaç gün önceden normal rotasyondan sakla. */
 const RESERVE_DAYS = 14;
@@ -409,21 +426,21 @@ export function loadWeightSchedule(file?: string): WeightSchedule {
   return sched;
 }
 
-/** Ağırlık → pool payı (ağırlık × boy, tek pool ≤ MAX_POOL_SHARE; fazlası diğerlerine orantılı). */
-export function poolShares(weights: Record<PoolKey, number>): Record<PoolKey, number> {
+/** Ağırlık → pool payı (ağırlık × boy, tek pool ≤ cap; fazlası diğerlerine orantılı). */
+export function poolShares(weights: Record<PoolKey, number>, cap = MAX_POOL_SHARE): Record<PoolKey, number> {
   const raw = POOL_ORDER.map((k) => Math.max(0, weights[k]) * POOLS[k].ids.length);
   const share = Object.fromEntries(POOL_ORDER.map((k) => [k, 0])) as Record<PoolKey, number>;
   let free = POOL_ORDER.map((_, i) => i);
   let mass = 1;
   for (let guard = 0; guard < POOL_ORDER.length && free.length; guard++) {
     const tot = free.reduce((a, i) => a + raw[i], 0);
-    const over = free.filter((i) => (raw[i] / tot) * mass > MAX_POOL_SHARE);
+    const over = free.filter((i) => (raw[i] / tot) * mass > cap);
     if (!over.length) {
       for (const i of free) share[POOL_ORDER[i]] = (raw[i] / tot) * mass;
       break;
     }
-    for (const i of over) share[POOL_ORDER[i]] = MAX_POOL_SHARE;
-    mass -= over.length * MAX_POOL_SHARE;
+    for (const i of over) share[POOL_ORDER[i]] = cap;
+    mass -= over.length * cap;
     free = free.filter((i) => !over.includes(i));
   }
   return share;
@@ -466,11 +483,14 @@ export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), s
     for (const e of schedule) if (e.from <= d) w = e.weights;
     return w;
   };
-  const sharesCache = new Map<Record<PoolKey, number>, Record<PoolKey, number>>();
+  const sharesCache = new Map<Record<PoolKey, number>, Map<number, Record<PoolKey, number>>>();
   const sharesOn = (d: number) => {
     const w = weightsOn(d);
-    let s = sharesCache.get(w);
-    if (!s) sharesCache.set(w, (s = poolShares(w)));
+    const cap = shareCapOn(d);
+    let byCap = sharesCache.get(w);
+    if (!byCap) sharesCache.set(w, (byCap = new Map()));
+    let s = byCap.get(cap);
+    if (!s) byCap.set(cap, (s = poolShares(w, cap)));
     return s;
   };
 
