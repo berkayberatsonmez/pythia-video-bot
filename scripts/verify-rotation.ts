@@ -5,7 +5,10 @@
 //   3) Dizi dairesel olarak komşu-farklı (son→ilk dahil).
 //   4) Deterministik: iki kez kurulan dizi aynı.
 // Çalıştır: npm run verify:rotation
-import { buildSequence, legacyVideosForDay, POOLS } from "./rotation";
+import { buildSequence, LEGACY_POOL_ORDER, legacyVideosForDay, POOLS } from "./rotation";
+
+// Eski dizinin pool kümesi (planlayıcıya sonradan eklenen "name" gibi pool'lar hariç).
+const LEGACY_POOLS = LEGACY_POOL_ORDER.map((k) => [k, POOLS[k]] as const);
 
 let fail = 0;
 const check = (ok: boolean, msg: string) => {
@@ -14,12 +17,12 @@ const check = (ok: boolean, msg: string) => {
 };
 
 const seq = buildSequence();
-const expected = Object.values(POOLS).reduce((s, p) => s + p.ids.length, 0);
+const expected = LEGACY_POOLS.reduce((s, [, p]) => s + p.ids.length, 0);
 check(seq.length === expected, `dizi uzunluğu ${seq.length} = toplam id ${expected}`);
 
 const keys = seq.map((s) => `${s.poolKey}:${s.id}`);
 check(new Set(keys).size === seq.length, "her id döngüde tam bir kez");
-for (const [k, p] of Object.entries(POOLS)) {
+for (const [k, p] of LEGACY_POOLS) {
   const n = seq.filter((s) => s.poolKey === k).length;
   check(n === p.ids.length, `pool ${k}: ${n}/${p.ids.length} id`);
 }

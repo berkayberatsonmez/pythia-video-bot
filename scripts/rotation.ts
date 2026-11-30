@@ -21,6 +21,7 @@ import { ZODIAC_RANKINGS } from "../src/data/zodiac-rankings";
 import { ZODIAC_BEHAVIORS } from "../src/data/zodiac-behaviors";
 import { ZODIAC_COMPATIBILITY } from "../src/data/zodiac-compatibility";
 import { SEASON_RANKINGS } from "../src/data/zodiac-season-rankings";
+import { NAMES } from "../src/data/names";
 import { buildSkyCard, dateToDay, dayToDate, skyEventForDay } from "./sky-events";
 import { gundemFocus } from "./gundem";
 import { readWeightFile } from "./pool-weights";
@@ -34,7 +35,8 @@ export type PoolKey =
   | "manifest"
   | "ranking"
   | "behavior"
-  | "compat";
+  | "compat"
+  | "name";
 
 type Pool = {
   comp: string;
@@ -115,6 +117,15 @@ export const POOLS: Record<PoolKey, Pool> = {
     ids: ZODIAC_COMPATIBILITY.map((c) => c.id),
     label: "💞 Uyum",
   },
+  // İsim sayısı (NameNumberVideo) — yalnız planlayıcıda, NAME_POOL_FROM'dan
+  // itibaren. ESKİ dizide (buildSequence) YOK: geçmiş günler değişmesin.
+  name: {
+    comp: "NameNumberVideo",
+    key: "nameId",
+    category: "name",
+    ids: NAMES.map((n) => n.id),
+    label: "🔤 İsim Sayısı",
+  },
 };
 
 export type SelectedVideo = {
@@ -132,7 +143,8 @@ export type SelectedVideo = {
 // ─── Round-robin master sequence ─────────────────────────────────────────
 // Her pooldan sırayla birer eleman al → kategoriler karışır.
 // Pool bitince atla. Sonuç: 75 videoluk karışık, deterministik dizi.
-const POOL_ORDER: PoolKey[] = [
+// ⚠️ ESKİ dizinin pool kümesi: "name" bilerek YOK (geçmiş yayınlar aynen kalsın).
+export const LEGACY_POOL_ORDER: PoolKey[] = [
   "dream",
   "tarot",
   "zodiac",
@@ -143,6 +155,9 @@ const POOL_ORDER: PoolKey[] = [
   "angel",
   "manifest",
 ];
+const POOL_ORDER = LEGACY_POOL_ORDER;
+/** Planlayıcının pool kümesi: eskiler + sonradan eklenenler (sona → eşitlikte eski sıra korunur). */
+export const PLANNER_POOL_ORDER: PoolKey[] = [...LEGACY_POOL_ORDER, "name"];
 
 // İzlenme için ağırlık: popüler/yüksek-aramalı kategoriler daha sık paylaşılır.
 // (Rüya/tarot/burç = en çok aranan mistik konular >> numeroloji/melek/manifest)
@@ -159,6 +174,7 @@ const POOL_WEIGHTS: Record<PoolKey, number> = {
   numerology: 1,
   angel: 1,
   manifest: 1,
+  name: 1.5, // = NAME_DEFAULT_WEIGHT; eski dizide (LEGACY_POOL_ORDER) yok, yalnız planlayıcı
 };
 
 // Ağırlıklı, KOMŞUSU FARKLI dizi. Günlük iki slot dizide yan yana iki eleman
@@ -394,6 +410,23 @@ export const LEGACY_MAX_POOL_SHARE = 0.4;
 export const SHARE_CAP_FROM_DATE = "2026-12-03";
 export const SHARE_CAP_FROM = dateToDay(SHARE_CAP_FROM_DATE);
 export const shareCapOn = (d: number) => (d >= SHARE_CAP_FROM ? MAX_POOL_SHARE : LEGACY_MAX_POOL_SHARE);
+/**
+ * İsim sayısı pool'unun ilk günü. Öncesinde payı 0 ve hiç seçilmez → bu güne
+ * kadarki plan (yayınlanmış günler dahil) birebir aynı kalır (verify-planner sınar).
+ * Bu günden ÖNCE main'e alınmalı (yoksa ileri al).
+ */
+export const NAME_POOL_FROM_DATE = "2026-12-04";
+export const NAME_POOL_FROM = dateToDay(NAME_POOL_FROM_DATE);
+/**
+ * pool-weights.json'da "name" yoksa (haftalık öneri henüz bilmiyor) kullanılan
+ * ağırlık. 64 isimle 1,5 ≈ rotasyon slotlarının ~%20'si (haftada ~2–3 video):
+ * 2 haftalık denemede ~5 ölçüm. Sosyal rapor / BBS kararı 2026-12-01.
+ */
+export const NAME_DEFAULT_WEIGHT = 1.5;
+/** d günü yürürlükteki ağırlıklara "name"i ekler (başlangıçtan önce 0). */
+export function nameActiveWeights(w: Record<PoolKey, number>, d: number, nameFrom = NAME_POOL_FROM): Record<PoolKey, number> {
+  return { ...w, name: d >= nameFrom ? (w.name ?? NAME_DEFAULT_WEIGHT) : 0 };
+}
 const SEED_DAYS = 120;
 /** Gündem öğesini kaç gün önceden normal rotasyondan sakla. */
 const RESERVE_DAYS = 14;
@@ -421,25 +454,27 @@ export function loadWeightSchedule(file?: string): WeightSchedule {
   for (const e of f?.entries ?? []) {
     const from = Math.max(PLANNER_START, dateToDay(e.from));
     while (sched.length && sched[sched.length - 1].from >= from) sched.pop();
-    sched.push({ from, weights: { ...e.weights } });
+    // Dosyada sonradan eklenen pool'lar ("name") olmayabilir → nameActiveWeights varsayılanı.
+    sched.push({ from, weights: { ...e.weights } as Record<PoolKey, number> });
   }
   return sched;
 }
 
 /** Ağırlık → pool payı (ağırlık × boy, tek pool ≤ cap; fazlası diğerlerine orantılı). */
 export function poolShares(weights: Record<PoolKey, number>, cap = MAX_POOL_SHARE): Record<PoolKey, number> {
-  const raw = POOL_ORDER.map((k) => Math.max(0, weights[k]) * POOLS[k].ids.length);
-  const share = Object.fromEntries(POOL_ORDER.map((k) => [k, 0])) as Record<PoolKey, number>;
-  let free = POOL_ORDER.map((_, i) => i);
+  const ORDER = PLANNER_POOL_ORDER;
+  const raw = ORDER.map((k) => Math.max(0, weights[k] ?? 0) * POOLS[k].ids.length);
+  const share = Object.fromEntries(ORDER.map((k) => [k, 0])) as Record<PoolKey, number>;
+  let free = ORDER.map((_, i) => i);
   let mass = 1;
-  for (let guard = 0; guard < POOL_ORDER.length && free.length; guard++) {
+  for (let guard = 0; guard < ORDER.length && free.length; guard++) {
     const tot = free.reduce((a, i) => a + raw[i], 0);
     const over = free.filter((i) => (raw[i] / tot) * mass > cap);
     if (!over.length) {
-      for (const i of free) share[POOL_ORDER[i]] = (raw[i] / tot) * mass;
+      for (const i of free) share[ORDER[i]] = (raw[i] / tot) * mass;
       break;
     }
-    for (const i of over) share[POOL_ORDER[i]] = cap;
+    for (const i of over) share[ORDER[i]] = cap;
     mass -= over.length * cap;
     free = free.filter((i) => !over.includes(i));
   }
@@ -461,10 +496,14 @@ export function focusItemExists(pool: PoolKey, id: string): boolean {
   return pool === "ranking" && SEASON_RANKINGS.some((r) => r.id === id);
 }
 
-export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), start = PLANNER_START) {
+export function createPlanner(
+  schedule: WeightSchedule = loadWeightSchedule(),
+  start = PLANNER_START,
+  nameFrom = NAME_POOL_FROM,
+) {
   const blockSlots = NO_REPEAT_DAYS * 2;
   const last = new Map<string, number>(); // öğe → son yayın slot no (gün*2+slot)
-  const credits = Object.fromEntries(POOL_ORDER.map((k) => [k, 0])) as Record<PoolKey, number>;
+  const credits = Object.fromEntries(PLANNER_POOL_ORDER.map((k) => [k, 0])) as Record<PoolKey, number>;
   const focusLog: { key: string; day: number }[] = [];
   let prevPool: string | null = null;
   const days: PlannedDay[] = [];
@@ -483,14 +522,16 @@ export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), s
     for (const e of schedule) if (e.from <= d) w = e.weights;
     return w;
   };
-  const sharesCache = new Map<Record<PoolKey, number>, Map<number, Record<PoolKey, number>>>();
+  const sharesCache = new Map<Record<PoolKey, number>, Map<string, Record<PoolKey, number>>>();
   const sharesOn = (d: number) => {
     const w = weightsOn(d);
     const cap = shareCapOn(d);
+    const nameOn = d >= nameFrom;
+    const ck = `${cap}|${nameOn}`;
     let byCap = sharesCache.get(w);
     if (!byCap) sharesCache.set(w, (byCap = new Map()));
-    let s = byCap.get(cap);
-    if (!s) byCap.set(cap, (s = poolShares(w, cap)));
+    let s = byCap.get(ck);
+    if (!s) byCap.set(ck, (s = poolShares(nameActiveWeights(w, d, nameFrom), cap)));
     return s;
   };
 
@@ -548,10 +589,10 @@ export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), s
   };
 
   const take = (d: number, slot: "morning" | "evening", pool: PoolKey, id: string, shares: Record<PoolKey, number>) => {
-    for (const k of POOL_ORDER) credits[k] += shares[k];
+    for (const k of PLANNER_POOL_ORDER) credits[k] += shares[k];
     credits[pool] -= 1;
     // Uzun süre seçilemeyen pool'un kredisi şişip ardışık patlama yapmasın.
-    for (const k of POOL_ORDER) credits[k] = Math.max(-2, Math.min(2, credits[k]));
+    for (const k of PLANNER_POOL_ORDER) credits[k] = Math.max(-2, Math.min(2, credits[k]));
     last.set(itemKey(pool, id), d * 2 + (slot === "morning" ? 0 : 1));
     prevPool = pool;
     return videoFor(pool, id, slot);
@@ -577,8 +618,8 @@ export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), s
       }
       let pick: { pool: PoolKey; id: string } | null = null;
       let bestC = -Infinity;
-      for (const k of POOL_ORDER) {
-        if (k === prevPool) continue;
+      for (const k of PLANNER_POOL_ORDER) {
+        if (k === prevPool || shares[k] <= 0) continue; // payı 0 olan pool (ör. başlamamış "name") seçilmez
         const c = credits[k] + shares[k] + slotBias(k, slot);
         if (c <= bestC) continue;
         const id = lru(k, slotNo);
@@ -589,8 +630,8 @@ export function createPlanner(schedule: WeightSchedule = loadWeightSchedule(), s
       if (!pick) {
         // Mevcut veri boyutlarında olmaz (verify-planner sınar): pencereyi gevşet.
         relaxed++;
-        for (const k of POOL_ORDER) {
-          if (k === prevPool) continue;
+        for (const k of PLANNER_POOL_ORDER) {
+          if (k === prevPool || shares[k] <= 0) continue;
           const c = credits[k] + shares[k];
           if (c > bestC) {
             pick = { pool: k, id: lru(k, slotNo, true)! };

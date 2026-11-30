@@ -1,0 +1,78 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// names.ts — "İsim sayısı" videolarının isim havuzu (rotation: pool "name")
+// Türkiye'de yaygın 64 isim, kadın/erkek karışık. id = ASCII, değiştirme:
+// yayın geçmişi (tekrar önleme, analitik) id'ye bağlı. Yeni isim SONA eklenir.
+// ═══════════════════════════════════════════════════════════════════════════
+
+export type NameEntry = { id: string; name: string };
+
+export const NAMES: NameEntry[] = [
+  { id: "elif", name: "Elif" },
+  { id: "mehmet", name: "Mehmet" },
+  { id: "zeynep", name: "Zeynep" },
+  { id: "mustafa", name: "Mustafa" },
+  { id: "ayse", name: "Ayşe" },
+  { id: "ahmet", name: "Ahmet" },
+  { id: "merve", name: "Merve" },
+  { id: "emre", name: "Emre" },
+  { id: "fatma", name: "Fatma" },
+  { id: "ali", name: "Ali" },
+  { id: "esra", name: "Esra" },
+  { id: "burak", name: "Burak" },
+  { id: "busra", name: "Büşra" },
+  { id: "murat", name: "Murat" },
+  { id: "ebru", name: "Ebru" },
+  { id: "huseyin", name: "Hüseyin" },
+  { id: "selin", name: "Selin" },
+  { id: "can", name: "Can" },
+  { id: "ece", name: "Ece" },
+  { id: "mert", name: "Mert" },
+  { id: "defne", name: "Defne" },
+  { id: "yusuf", name: "Yusuf" },
+  { id: "derya", name: "Derya" },
+  { id: "kerem", name: "Kerem" },
+  { id: "asya", name: "Asya" },
+  { id: "omer", name: "Ömer" },
+  { id: "duru", name: "Duru" },
+  { id: "eren", name: "Eren" },
+  { id: "nehir", name: "Nehir" },
+  { id: "efe", name: "Efe" },
+  { id: "zehra", name: "Zehra" },
+  { id: "arda", name: "Arda" },
+  { id: "emine", name: "Emine" },
+  { id: "kaan", name: "Kaan" },
+  { id: "sena", name: "Sena" },
+  { id: "baris", name: "Barış" },
+  { id: "ceren", name: "Ceren" },
+  { id: "onur", name: "Onur" },
+  { id: "gizem", name: "Gizem" },
+  { id: "hasan", name: "Hasan" },
+  { id: "damla", name: "Damla" },
+  { id: "ibrahim", name: "İbrahim" },
+  { id: "melike", name: "Melike" },
+  { id: "serkan", name: "Serkan" },
+  { id: "ozge", name: "Özge" },
+  { id: "oguz", name: "Oğuz" },
+  { id: "irem", name: "İrem" },
+  { id: "berk", name: "Berk" },
+  { id: "tugba", name: "Tuğba" },
+  { id: "deniz", name: "Deniz" },
+  { id: "gamze", name: "Gamze" },
+  { id: "umut", name: "Umut" },
+  { id: "asli", name: "Aslı" },
+  { id: "cem", name: "Cem" },
+  { id: "burcu", name: "Burcu" },
+  { id: "furkan", name: "Furkan" },
+  { id: "hatice", name: "Hatice" },
+  { id: "enes", name: "Enes" },
+  { id: "yagmur", name: "Yağmur" },
+  { id: "tolga", name: "Tolga" },
+  { id: "hilal", name: "Hilal" },
+  { id: "selim", name: "Selim" },
+  { id: "nur", name: "Nur" },
+  { id: "alp", name: "Alp" },
+];
+
+export function getNameById(id: string): NameEntry | undefined {
+  return NAMES.find((n) => n.id === id);
+}

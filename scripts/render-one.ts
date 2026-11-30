@@ -21,6 +21,7 @@ const CATEGORIES: Record<string, { comp: string; key: string }> = {
   number: { comp: "NumberVideo", key: "numberId" },
   zodiac: { comp: "ZodiacVideo", key: "signId" },
   manifest: { comp: "ManifestVideo", key: "manifestId" },
+  name: { comp: "NameNumberVideo", key: "nameId" },
 };
 
 function main() {

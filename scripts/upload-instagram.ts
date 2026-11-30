@@ -61,6 +61,7 @@ const COVER_OFFSET_MS: Record<string, number> = {
   behavior: 3800, // reveal: altın glyph + "…ne yapar?" (zodiac ile aynı yapı)
   compat: 3800, // reveal: verdict — büyük altın yazı ("YA HEP YA HİÇ" vb.)
   ranking: 1200, // hook: altın "3 BURÇ" (reveal karanlık geri-sayım, o yüzden hook)
+  name: 1600, // kanca: isim yıldızlardan toplanmış + kanca metni
 };
 
 // ─── Mükerrer koruması — bu kanca son ~20 saatte paylaşıldı mı? ───────────
