@@ -19,6 +19,7 @@ import { getRankingById } from "../src/data/zodiac-rankings";
 import { getBehaviorById } from "../src/data/zodiac-behaviors";
 import { getCompatibilityById } from "../src/data/zodiac-compatibility";
 import { getNameById } from "../src/data/names";
+import { getStoryById, storyMeanings } from "../src/data/story-scripts";
 import { nameNumber, nameNumberLine, type NameNumber } from "../src/data/name-number";
 import { skyCardById } from "./sky-events";
 import type { SkyCard } from "../src/data/sky-types";
@@ -60,6 +61,8 @@ function seedsFor(category: string, id: string): string[] {
       return ["#ilişki"];
     case "name":
       return ["#numeroloji", "#isimanlamı"];
+    case "story":
+      return ["#rüyatabiri"];
     default:
       return [];
   }
@@ -622,6 +625,51 @@ function nameMeta(id: string, o?: MetaOpts): VideoMeta | null {
   };
 }
 
+// ─── STORY (animasyonlu rüya hikâyesi, maskot Pi) ─────────────────────────
+type StoryInfo = { topic: string; hook: string; cards: { title: string; desc: string }[]; cta: string; tags: string[] };
+function storyInfo(id: string): StoryInfo | null {
+  const s = getStoryById(id);
+  if (!s) return null;
+  const all = storyMeanings(s);
+  const cards = s.meaningIndexes.map((i) => all[i]).filter(Boolean).map((m) => ({ title: m.title, desc: m.desc.replace(/\n/g, " ") }));
+  return { topic: s.topic, hook: s.hook.replace(/\*\*/g, ""), cards, cta: s.ctaQuestion, tags: s.hashtags };
+}
+
+function storyMeta(id: string, o?: MetaOpts): VideoMeta | null {
+  const x = storyInfo(id);
+  if (!x) return null;
+  const T = topicalFor("story", id, o);
+  const title = clampTitle(`${x.topic} Ne Demek? 🌙 Rüya Tabiri #shorts`);
+  const desc = withTopicalLine([
+    `"${x.hook}" 🌙`,
+    "",
+    `${x.topic} ne anlama gelir?`,
+    ...x.cards.map((c) => `✨ ${c.title}: ${c.desc}`),
+    "",
+    `${x.cta} 👇 Yorumlara yaz`,
+    "Rüyanı Pythia'ya anlat, sana özel yorumlasın.",
+    ...PYTHIA_CTA,
+    ytHashtags(T),
+    "",
+    DISCLAIMER,
+  ], T.captionLine).join("\n");
+  return {
+    title,
+    description: desc,
+    tags: clampTags([
+      ...T.keywords.slice(0, 2),
+      x.topic.toLocaleLowerCase("tr"),
+      "rüya tabiri",
+      "rüya yorumu",
+      "rüyada görmek",
+      "animasyon",
+      "dream meaning",
+      "Pythia",
+      "shorts",
+    ]),
+  };
+}
+
 // ─── Dispatcher ──────────────────────────────────────────────────────────
 export function buildMetadata(category: string, id: string, opts?: MetaOpts): VideoMeta {
   let meta: VideoMeta | null = null;
@@ -652,6 +700,9 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
       break;
     case "name":
       meta = nameMeta(id, opts);
+      break;
+    case "story":
+      meta = storyMeta(id, opts);
       break;
     case "sky":
       meta = skyMeta(id, opts);
@@ -880,6 +931,20 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
         captionLine,
       });
     }
+    case "story": {
+      const x = storyInfo(id);
+      if (!x) break;
+      return igAssemble({
+        hook: `"${x.hook}" 🌙`,
+        body: [`${x.topic} ne anlama gelir?`, "", ...x.cards.map((c) => `✨ ${c.title}: ${c.desc}`)],
+        reflection: "Rüyanı Pythia'ya anlat, sana özel yorumlasın.",
+        save: "Kaydet — rüyanı hatırladığında bak",
+        share: "Bu rüyayı gören birine gönder",
+        comment: `${x.cta} Yorumlara yaz 👇`,
+        hashtags: tags,
+        captionLine,
+      });
+    }
     case "sky": {
       const c = skyCardById(id);
       if (!c) break;
@@ -938,6 +1003,10 @@ export function buildFirstComment(category: string, id: string): string {
   }
   if (category === "sky") return "Burcunu yaz 👇 Bu dönem sende neler değişiyor? Hepsini okuyorum 🌌";
   if (category === "name") return "Senin adının sayısı kaç çıktı? 🔢 Yorumlara yaz 👇";
+  if (category === "story") {
+    const st = getStoryById(id);
+    return `${st?.ctaQuestion ?? "Senin en tuhaf rüyan neydi?"} 🌙 Yorumlara yaz, Pi okuyor 👇`;
+  }
   return "Yorumun ne? 👇 Her yoruma bakıyorum 🤍";
 }
 
@@ -1086,6 +1155,16 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
           c.question,
         );
       }
+      break;
+    }
+    case "story": {
+      const x = storyInfo(id);
+      if (x)
+        return asm(
+          x.topic,
+          x.cards.map((c) => `${c.title}: ${c.desc}`).join(" "),
+          `${x.cta} 👇`,
+        );
       break;
     }
     case "name": {

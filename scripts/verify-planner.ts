@@ -17,9 +17,11 @@ import {
   legacyVideosForDay,
   loadWeightSchedule,
   MAX_POOL_SHARE,
+  lateActiveWeights,
   NAME_POOL_FROM,
   NAME_POOL_FROM_DATE,
-  nameActiveWeights,
+  STORY_POOL_FROM,
+  STORY_POOL_FROM_DATE,
   NO_REPEAT_DAYS,
   PLANNER_START,
   PLANNER_START_DATE,
@@ -138,7 +140,7 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
 
 // ─── 4) Dağılım ──────────────────────────────────────────────────────────
 {
-  const shares = poolShares(nameActiveWeights(fileSched[fileSched.length - 1].weights, NAME_POOL_FROM));
+  const shares = poolShares(lateActiveWeights(fileSched[fileSched.length - 1].weights, Math.max(NAME_POOL_FROM, STORY_POOL_FROM)));
   const sum = POOL_KEYS.reduce((a, k) => a + shares[k], 0);
   check(Math.abs(sum - 1) < 1e-9 && POOL_KEYS.every((k) => shares[k] > 0 && shares[k] <= MAX_POOL_SHARE + 1e-9),
     `hedef paylar: toplam 1, hepsi > 0, en büyük ≤ %${MAX_POOL_SHARE * 100}`);
@@ -171,6 +173,22 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
   const before = base.days.slice(0, NAME_POOL_FROM - PLANNER_START).flat().filter((v) => v.poolKey === "name").length;
   const first28 = base.days.slice(NAME_POOL_FROM - PLANNER_START, NAME_POOL_FROM - PLANNER_START + 28).flat().filter((v) => v.poolKey === "name").length;
   check(before === 0 && first28 >= 6 && first28 <= 16, `"name": başlangıçtan önce 0, ilk 28 günde ${first28} video (6–16)`);
+}
+
+// ─── 4c) Animasyonlu hikâye ("story") geçmişi ve #24 planını değiştirmez ──
+{
+  // story hiç başlamasa: STORY_POOL_FROM öncesi plan (name dahil, #24) birebir aynı.
+  const never = createPlanner(fileSched, PLANNER_START, NAME_POOL_FROM, Number.MAX_SAFE_INTEGER);
+  let diff = 0;
+  for (let d = PLANNER_START; d < STORY_POOL_FROM; d++)
+    if (never.plan(d).videos.map(key).join() !== base.days[d - PLANNER_START].map(key).join()) diff++;
+  check(diff === 0, `"story" pool'u: ${PLANNER_START_DATE}…${STORY_POOL_FROM_DATE} öncesi plan, pool hiç yokmuş gibi AYNI (fark=${diff})`);
+  const off = STORY_POOL_FROM - PLANNER_START;
+  const before = base.days.slice(0, off).flat().filter((v) => v.poolKey === "story").length;
+  const first28 = base.days.slice(off, off + 28).flat().filter((v) => v.poolKey === "story");
+  const ev = first28.filter((v) => v.slot === "evening").length;
+  check(before === 0 && first28.length >= 6 && first28.length <= 10,
+    `"story": başlangıçtan önce 0, ilk 28 günde ${first28.length} video (6–10 ≈ haftada 2), akşam ${ev}`);
 }
 
 // ─── 5) Gündem ───────────────────────────────────────────────────────────

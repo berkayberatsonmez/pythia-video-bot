@@ -22,6 +22,7 @@ import { ZODIAC_BEHAVIORS } from "../src/data/zodiac-behaviors";
 import { ZODIAC_COMPATIBILITY } from "../src/data/zodiac-compatibility";
 import { SEASON_RANKINGS } from "../src/data/zodiac-season-rankings";
 import { NAMES } from "../src/data/names";
+import { STORY_SCRIPTS } from "../src/data/story-scripts";
 import { buildSkyCard, dateToDay, dayToDate, skyEventForDay } from "./sky-events";
 import { gundemFocus } from "./gundem";
 import { readWeightFile } from "./pool-weights";
@@ -36,7 +37,8 @@ export type PoolKey =
   | "ranking"
   | "behavior"
   | "compat"
-  | "name";
+  | "name"
+  | "story";
 
 type Pool = {
   comp: string;
@@ -126,6 +128,15 @@ export const POOLS: Record<PoolKey, Pool> = {
     ids: NAMES.map((n) => n.id),
     label: "🔤 İsim Sayısı",
   },
+  // Animasyonlu rüya hikâyesi (StoryVideo, maskot Pi) — yalnız planlayıcıda,
+  // STORY_POOL_FROM'dan itibaren. Eski dizide YOK.
+  story: {
+    comp: "StoryVideo",
+    key: "storyId",
+    category: "story",
+    ids: STORY_SCRIPTS.map((s) => s.id),
+    label: "🌙 Rüya Hikâyesi",
+  },
 };
 
 export type SelectedVideo = {
@@ -157,7 +168,7 @@ export const LEGACY_POOL_ORDER: PoolKey[] = [
 ];
 const POOL_ORDER = LEGACY_POOL_ORDER;
 /** Planlayıcının pool kümesi: eskiler + sonradan eklenenler (sona → eşitlikte eski sıra korunur). */
-export const PLANNER_POOL_ORDER: PoolKey[] = [...LEGACY_POOL_ORDER, "name"];
+export const PLANNER_POOL_ORDER: PoolKey[] = [...LEGACY_POOL_ORDER, "name", "story"];
 
 // İzlenme için ağırlık: popüler/yüksek-aramalı kategoriler daha sık paylaşılır.
 // (Rüya/tarot/burç = en çok aranan mistik konular >> numeroloji/melek/manifest)
@@ -175,6 +186,7 @@ const POOL_WEIGHTS: Record<PoolKey, number> = {
   angel: 1,
   manifest: 1,
   name: 1.5, // = NAME_DEFAULT_WEIGHT; eski dizide (LEGACY_POOL_ORDER) yok, yalnız planlayıcı
+  story: 6, // = STORY_DEFAULT_WEIGHT; eski dizide yok, yalnız planlayıcı
 };
 
 // Ağırlıklı, KOMŞUSU FARKLI dizi. Günlük iki slot dizide yan yana iki eleman
@@ -427,6 +439,28 @@ export const NAME_DEFAULT_WEIGHT = 1.5;
 export function nameActiveWeights(w: Record<PoolKey, number>, d: number, nameFrom = NAME_POOL_FROM): Record<PoolKey, number> {
   return { ...w, name: d >= nameFrom ? (w.name ?? NAME_DEFAULT_WEIGHT) : 0 };
 }
+/**
+ * Animasyonlu rüya hikâyesi pool'unun ilk günü. Öncesinde payı 0 → bu güne
+ * kadarki plan birebir aynı (verify-planner sınar). Bu günden ÖNCE main'e
+ * alınmalı (yoksa ileri al). #24 (name) ile birlikte birleşmeli.
+ */
+export const STORY_POOL_FROM_DATE = "2026-12-08";
+export const STORY_POOL_FROM = dateToDay(STORY_POOL_FROM_DATE);
+/**
+ * pool-weights.json'da "story" yoksa kullanılan ağırlık. 12 senaryoyla 6 ≈
+ * haftada ~2 video (rotasyonun ~%14'ü); 21 gün tekrar yasağı 12 senaryoya
+ * sığar (28 günde ≤ 8 video). BBS kararı 2026-12-01 (sosyal deneme).
+ */
+export const STORY_DEFAULT_WEIGHT = 6;
+/** d günü yürürlükteki ağırlıklara sonradan eklenen pool'ları ("name", "story") ekler. */
+export function lateActiveWeights(
+  w: Record<PoolKey, number>,
+  d: number,
+  nameFrom = NAME_POOL_FROM,
+  storyFrom = STORY_POOL_FROM,
+): Record<PoolKey, number> {
+  return { ...nameActiveWeights(w, d, nameFrom), story: d >= storyFrom ? (w.story ?? STORY_DEFAULT_WEIGHT) : 0 };
+}
 const SEED_DAYS = 120;
 /** Gündem öğesini kaç gün önceden normal rotasyondan sakla. */
 const RESERVE_DAYS = 14;
@@ -439,7 +473,8 @@ const RESERVE_DAYS = 14;
  * davranış videoları akşam (2.787, 3.068). Akşam 20:30 = ilişki içeriğinin
  * izleyicisinin aktif olduğu saat. Sosyal rapor 2026-11-16.
  */
-export const SLOT_BIAS: Partial<Record<PoolKey, number>> = { compat: 0.15, behavior: 0.1 };
+// story: animasyonlu hikâye akşam (eğlence içeriği, ölçüm yok — varsayım; 2 haftada ölçülür).
+export const SLOT_BIAS: Partial<Record<PoolKey, number>> = { compat: 0.15, behavior: 0.1, story: 0.15 };
 export function slotBias(pool: PoolKey, slot: "morning" | "evening"): number {
   const b = SLOT_BIAS[pool] ?? 0;
   return slot === "evening" ? b : -b;
@@ -500,6 +535,7 @@ export function createPlanner(
   schedule: WeightSchedule = loadWeightSchedule(),
   start = PLANNER_START,
   nameFrom = NAME_POOL_FROM,
+  storyFrom = STORY_POOL_FROM,
 ) {
   const blockSlots = NO_REPEAT_DAYS * 2;
   const last = new Map<string, number>(); // öğe → son yayın slot no (gün*2+slot)
@@ -526,12 +562,11 @@ export function createPlanner(
   const sharesOn = (d: number) => {
     const w = weightsOn(d);
     const cap = shareCapOn(d);
-    const nameOn = d >= nameFrom;
-    const ck = `${cap}|${nameOn}`;
+    const ck = `${cap}|${d >= nameFrom}|${d >= storyFrom}`;
     let byCap = sharesCache.get(w);
     if (!byCap) sharesCache.set(w, (byCap = new Map()));
     let s = byCap.get(ck);
-    if (!s) byCap.set(ck, (s = poolShares(nameActiveWeights(w, d, nameFrom), cap)));
+    if (!s) byCap.set(ck, (s = poolShares(lateActiveWeights(w, d, nameFrom, storyFrom), cap)));
     return s;
   };
 

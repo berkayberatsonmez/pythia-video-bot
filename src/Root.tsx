@@ -301,7 +301,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-      {/* ═══ ANİMASYONLU HİKÂYE — prototip (planlayıcıya bağlı DEĞİL) ═══ */}
+      {/* ═══ ANİMASYONLU HİKÂYE — planlayıcıda "story" pool'u (STORY_POOL_FROM) ═══ */}
       {/* Render: npx remotion render src/index.ts StoryVideo out/s.mp4 --props='{"storyId":"yilan"}' */}
       <Composition
         id="StoryVideo"

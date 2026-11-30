@@ -17,9 +17,9 @@ import {
   useVideoConfig,
 } from "remotion";
 import { BackgroundMusic, GOLD } from "./components/shared";
-import { getSymbolById, DREAM_SYMBOLS } from "./data/dream-symbols";
 import {
   lineSeconds,
+  storyMeanings,
   type Speaker,
   type StoryLine,
   type StoryScript,
@@ -442,6 +442,29 @@ const FlyingProps: React.FC<{ prop: StoryScript["prop"]; t: number }> = ({ prop,
             {prop === "feather" && (
               <path d="M 30 4 Q 56 30 30 66 Q 4 30 30 4 Z" fill="#e8ddff" />
             )}
+            {prop === "drop" && (
+              <path d="M 30 4 Q 54 38 46 52 Q 30 72 14 52 Q 6 38 30 4 Z" fill="#6ec3ff" />
+            )}
+            {prop === "coin" && (
+              <>
+                <circle cx={30} cy={35} r={24} fill={GOLD} stroke="#a8842c" strokeWidth={4} />
+                <circle cx={30} cy={35} r={13} fill="none" stroke="#a8842c" strokeWidth={3} />
+              </>
+            )}
+            {prop === "heart" && (
+              <path d="M 30 62 Q 4 40 8 22 Q 14 6 30 20 Q 46 6 52 22 Q 56 40 30 62 Z" fill="#ff6b9a" />
+            )}
+            {prop === "paper" && (
+              <>
+                <rect x={10} y={6} width={40} height={56} rx={4} fill="#fff" />
+                <rect x={17} y={18} width={26} height={4} fill="#c9c0dd" />
+                <rect x={17} y={28} width={26} height={4} fill="#c9c0dd" />
+                <rect x={17} y={38} width={18} height={4} fill="#c9c0dd" />
+              </>
+            )}
+            {prop === "star" && (
+              <path d="M 30 4 L 37 24 L 58 25 L 41 38 L 47 60 L 30 47 L 13 60 L 19 38 L 2 25 L 23 24 Z" fill={GOLD} />
+            )}
           </svg>
         );
       })}
@@ -564,7 +587,7 @@ export const StoryVideo: React.FC<{ script: StoryScript }> = ({ script }) => {
   const timeline = buildTimeline(script);
   const beat = timeline.find((b) => frame >= b.from && frame < b.from + b.dur) ?? timeline[timeline.length - 1];
   const local = frame - beat.from;
-  const symbol = getSymbolById(script.symbolId) ?? DREAM_SYMBOLS[0];
+  const meanings = storyMeanings(script);
 
   const wakeEnd = timeline[0].dur;
   const rise = spring({ frame: frame - 6, fps, config: { damping: 9, stiffness: 140 } });
@@ -618,8 +641,8 @@ export const StoryVideo: React.FC<{ script: StoryScript }> = ({ script }) => {
       {beat.kind === "intro" && <Balloon speaker="pi" text={script.meaningIntro} local={local} />}
       {beat.kind === "meaning" && (
         <MeaningPanel
-          title={symbol.meanings[beat.index].title}
-          desc={symbol.meanings[beat.index].desc}
+          title={meanings[beat.index].title}
+          desc={meanings[beat.index].desc}
           local={local}
           n={script.meaningIndexes.indexOf(beat.index) + 1}
         />

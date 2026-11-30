@@ -23,6 +23,7 @@
 // CLI:  tsx scripts/topical.ts [--date YYYY-MM-DD] [--category zodiac --id aries]
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { getStoryById } from "../src/data/story-scripts";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { Seasons, SunPosition, MakeTime } from "astronomy-engine";
@@ -336,6 +337,12 @@ function videoTags(category: string, id: string): { tags: string[]; signs: numbe
     case "name":
       tags.push("#numeroloji", "#isimanlamı");
       break;
+    case "story": {
+      tags.push("#rüyatabiri");
+      const st = getStoryById(id);
+      if (st) for (const h of st.hashtags) tags.push(h);
+      break;
+    }
     case "sky": {
       const c = skyCardById(id);
       if (c) for (const h of c.hashtags) tags.push(h);
