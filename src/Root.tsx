@@ -11,6 +11,7 @@ import { DREAM_SYMBOLS, getSymbolById } from "./data/dream-symbols";
 import { TarotVideo } from "./TarotVideo";
 import { TAROT_CARDS, getTarotById } from "./data/tarot-cards";
 import { NumberVideo } from "./NumberVideo";
+import { NameNumberVideo, NAME_NUMBER_FRAMES } from "./NameNumberVideo";
 import { NUMBERS, getNumberById } from "./data/numbers";
 import { ZodiacVideo } from "./ZodiacVideo";
 import { ZODIAC_SIGNS, getZodiacById } from "./data/zodiac-signs";
@@ -161,6 +162,19 @@ export const RemotionRoot: React.FC = () => {
             ? voiceoverTotalFrames(props.voiceover, 30)
             : 15 * 30,
         })}
+      />
+
+      {/* ═══ İSİM SAYISI — prototip (planlayıcıya bağlı DEĞİL) ═════════ */}
+      {/* Render: npx remotion render src/index.ts NameNumberVideo \
+                  out/n.mp4 --props='{"name":"Elif"}'                     */}
+      <Composition
+        id="NameNumberVideo"
+        component={NameNumberVideo}
+        durationInFrames={NAME_NUMBER_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ name: "Elif" }}
       />
 
       {/* ═══ BURÇ — 12 burç (gizli yüz) ═════════════════════════════ */}
