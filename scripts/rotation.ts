@@ -186,7 +186,7 @@ const POOL_WEIGHTS: Record<PoolKey, number> = {
   angel: 1,
   manifest: 1,
   name: 1.5, // = NAME_DEFAULT_WEIGHT; eski dizide (LEGACY_POOL_ORDER) yok, yalnız planlayıcı
-  story: 6, // = STORY_DEFAULT_WEIGHT; eski dizide yok, yalnız planlayıcı
+  story: 12, // = STORY_DEFAULT_WEIGHT; eski dizide yok, yalnız planlayıcı
 };
 
 // Ağırlıklı, KOMŞUSU FARKLI dizi. Günlük iki slot dizide yan yana iki eleman
@@ -447,11 +447,12 @@ export function nameActiveWeights(w: Record<PoolKey, number>, d: number, nameFro
 export const STORY_POOL_FROM_DATE = "2026-12-08";
 export const STORY_POOL_FROM = dateToDay(STORY_POOL_FROM_DATE);
 /**
- * pool-weights.json'da "story" yoksa kullanılan ağırlık. 12 senaryoyla 6 ≈
- * haftada ~2 video (rotasyonun ~%14'ü); 21 gün tekrar yasağı 12 senaryoya
- * sığar (28 günde ≤ 8 video). BBS kararı 2026-12-01 (sosyal deneme).
+ * pool-weights.json'da "story" yoksa kullanılan ağırlık. 20 senaryoyla 12, pool'u
+ * kendi tavanına (POOL_SHARE_CAP.story = %30) oturtur → haftada ~4 video (28 günde
+ * ~15). 21 gün tekrar yasağı 20 senaryoya sığar (21 günde ≤ 12 video).
+ * BBS kararları: 2026-12-01 (sosyal deneme, haftada 2), 2026-12-02 (haftada ~4).
  */
-export const STORY_DEFAULT_WEIGHT = 6;
+export const STORY_DEFAULT_WEIGHT = 12;
 /** d günü yürürlükteki ağırlıklara sonradan eklenen pool'ları ("name", "story") ekler. */
 export function lateActiveWeights(
   w: Record<PoolKey, number>,
@@ -495,6 +496,14 @@ export function loadWeightSchedule(file?: string): WeightSchedule {
   return sched;
 }
 
+/**
+ * Pool'a özel tavan (genel tavanın yerine). "story": animasyonlu hikâye haftada
+ * ~4 video (BBS 2026-12-02: "yataktaki hikâyeli konuşan videoları daha çok
+ * sevdim"); %25 genel tavanda haftada ~3'te kalıyordu. Yalnız STORY_POOL_FROM'dan
+ * sonra etkili (öncesinde story ağırlığı 0) → yayınlanmış plan değişmez.
+ */
+export const POOL_SHARE_CAP: Partial<Record<PoolKey, number>> = { story: 0.3 };
+
 /** Ağırlık → pool payı (ağırlık × boy, tek pool ≤ cap; fazlası diğerlerine orantılı). */
 export function poolShares(weights: Record<PoolKey, number>, cap = MAX_POOL_SHARE): Record<PoolKey, number> {
   const ORDER = PLANNER_POOL_ORDER;
@@ -504,13 +513,15 @@ export function poolShares(weights: Record<PoolKey, number>, cap = MAX_POOL_SHAR
   let mass = 1;
   for (let guard = 0; guard < ORDER.length && free.length; guard++) {
     const tot = free.reduce((a, i) => a + raw[i], 0);
-    const over = free.filter((i) => (raw[i] / tot) * mass > cap);
+    // eski tavan döneminde (cap ≠ MAX_POOL_SHARE) pool'a özel tavan uygulanmaz
+    const capOf = (i: number) => (cap === MAX_POOL_SHARE ? POOL_SHARE_CAP[ORDER[i]] ?? cap : cap);
+    const over = free.filter((i) => (raw[i] / tot) * mass > capOf(i));
     if (!over.length) {
       for (const i of free) share[ORDER[i]] = (raw[i] / tot) * mass;
       break;
     }
-    for (const i of over) share[ORDER[i]] = cap;
-    mass -= over.length * cap;
+    for (const i of over) share[ORDER[i]] = capOf(i);
+    mass -= over.reduce((a, i) => a + capOf(i), 0);
     free = free.filter((i) => !over.includes(i));
   }
   return share;

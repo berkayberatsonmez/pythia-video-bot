@@ -338,8 +338,16 @@ function videoTags(category: string, id: string): { tags: string[]; signs: numbe
       tags.push("#numeroloji", "#isimanlamı");
       break;
     case "story": {
-      tags.push("#rüyatabiri");
       const st = getStoryById(id);
+      const kindTag: Record<string, string> = {
+        ruya: "#rüyatabiri",
+        tarot: "#tarot",
+        burc: "#burçlar",
+        numeroloji: "#numeroloji",
+        gok: "#astroloji",
+        manifest: "#manifest",
+      };
+      tags.push(kindTag[st?.kind ?? "ruya"]);
       if (st) for (const h of st.hashtags) tags.push(h);
       break;
     }

@@ -19,7 +19,7 @@ import { getRankingById } from "../src/data/zodiac-rankings";
 import { getBehaviorById } from "../src/data/zodiac-behaviors";
 import { getCompatibilityById } from "../src/data/zodiac-compatibility";
 import { getNameById } from "../src/data/names";
-import { getStoryById, storyMeanings } from "../src/data/story-scripts";
+import { getStoryById, storyAppLine, storyKind, storyMeanings, type StoryKind } from "../src/data/story-scripts";
 import { nameNumber, nameNumberLine, type NameNumber } from "../src/data/name-number";
 import { skyCardById } from "./sky-events";
 import type { SkyCard } from "../src/data/sky-types";
@@ -626,28 +626,96 @@ function nameMeta(id: string, o?: MetaOpts): VideoMeta | null {
 }
 
 // ─── STORY (animasyonlu rüya hikâyesi, maskot Pi) ─────────────────────────
-type StoryInfo = { topic: string; hook: string; cards: { title: string; desc: string }[]; cta: string; tags: string[] };
+type StoryInfo = {
+  topic: string;
+  hook: string;
+  cards: { title: string; desc: string }[];
+  cta: string;
+  tags: string[];
+  kind: StoryKind;
+  appLine: string;
+};
 function storyInfo(id: string): StoryInfo | null {
   const s = getStoryById(id);
   if (!s) return null;
   const all = storyMeanings(s);
   const cards = s.meaningIndexes.map((i) => all[i]).filter(Boolean).map((m) => ({ title: m.title, desc: m.desc.replace(/\n/g, " ") }));
-  return { topic: s.topic, hook: s.hook.replace(/\*\*/g, ""), cards, cta: s.ctaQuestion, tags: s.hashtags };
+  return {
+    topic: s.topic,
+    hook: s.hook.replace(/\*\*/g, ""),
+    cards,
+    cta: s.ctaQuestion,
+    tags: s.hashtags,
+    kind: storyKind(s),
+    appLine: storyAppLine(s),
+  };
 }
+
+/** Hikâye türüne göre başlık eki, soru, anahtar kelimeler ve kaydet/paylaş metinleri. */
+const STORY_KIND_TEXT: Record<
+  StoryKind,
+  { title: string; question: (topic: string) => string; keywords: string[]; save: string; share: string }
+> = {
+  ruya: {
+    title: "Rüya Tabiri",
+    question: (t) => `${t} ne anlama gelir?`,
+    keywords: ["rüya tabiri", "rüya yorumu", "rüyada görmek", "dream meaning"],
+    save: "Kaydet — rüyanı hatırladığında bak",
+    share: "Bu rüyayı gören birine gönder",
+  },
+  tarot: {
+    title: "Tarot",
+    question: (t) => `${t} ne anlama gelir?`,
+    keywords: ["tarot", "tarot kartları", "tarot falı", "tarot meaning"],
+    save: "Kaydet — kart çıktığında bak",
+    share: "Tarot seven arkadaşına gönder",
+  },
+  burc: {
+    title: "Burçlar",
+    question: (t) => `${t}: astrolojide ne deniyor?`,
+    keywords: ["burç uyumu", "burçlar", "astroloji", "zodiac"],
+    save: "Kaydet — burcuna dönüp bak",
+    share: "O burçtan birini etiketle",
+  },
+  numeroloji: {
+    title: "Numeroloji",
+    question: (t) => `${t} kaç, ne anlatıyor?`,
+    keywords: ["numeroloji", "isim sayısı", "isim anlamı", "numerology"],
+    save: "Kaydet — adını sonra hesapla",
+    share: "Adını merak eden birine gönder",
+  },
+  gok: {
+    title: "Astroloji",
+    question: (t) => `${t} ne anlatıyor?`,
+    keywords: ["astroloji", "gökyüzü", "dolunay", "astrology"],
+    save: "Kaydet — gökyüzü takvimin dursun",
+    share: "Bu gece uyuyamayan birine gönder",
+  },
+  manifest: {
+    title: "Manifest",
+    question: (t) => `${t}: işe yarar mı?`,
+    keywords: ["manifest", "niyet", "olumlama", "manifestation"],
+    save: "Kaydet — niyetini hatırla",
+    share: "Dileği olan bir arkadaşına gönder",
+  },
+};
 
 function storyMeta(id: string, o?: MetaOpts): VideoMeta | null {
   const x = storyInfo(id);
   if (!x) return null;
   const T = topicalFor("story", id, o);
-  const title = clampTitle(`${x.topic} Ne Demek? 🌙 Rüya Tabiri #shorts`);
+  const K = STORY_KIND_TEXT[x.kind];
+  const title = clampTitle(
+    x.kind === "ruya" ? `${x.topic} Ne Demek? 🌙 Rüya Tabiri #shorts` : `${x.topic} 🌙 ${K.title} #shorts`,
+  );
   const desc = withTopicalLine([
     `"${x.hook}" 🌙`,
     "",
-    `${x.topic} ne anlama gelir?`,
+    K.question(x.topic),
     ...x.cards.map((c) => `✨ ${c.title}: ${c.desc}`),
     "",
     `${x.cta} 👇 Yorumlara yaz`,
-    "Rüyanı Pythia'ya anlat, sana özel yorumlasın.",
+    x.kind === "ruya" ? "Rüyanı Pythia'ya anlat, sana özel yorumlasın." : x.appLine,
     ...PYTHIA_CTA,
     ytHashtags(T),
     "",
@@ -659,11 +727,8 @@ function storyMeta(id: string, o?: MetaOpts): VideoMeta | null {
     tags: clampTags([
       ...T.keywords.slice(0, 2),
       x.topic.toLocaleLowerCase("tr"),
-      "rüya tabiri",
-      "rüya yorumu",
-      "rüyada görmek",
+      ...K.keywords,
       "animasyon",
-      "dream meaning",
       "Pythia",
       "shorts",
     ]),
@@ -936,10 +1001,10 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       if (!x) break;
       return igAssemble({
         hook: `"${x.hook}" 🌙`,
-        body: [`${x.topic} ne anlama gelir?`, "", ...x.cards.map((c) => `✨ ${c.title}: ${c.desc}`)],
-        reflection: "Rüyanı Pythia'ya anlat, sana özel yorumlasın.",
-        save: "Kaydet — rüyanı hatırladığında bak",
-        share: "Bu rüyayı gören birine gönder",
+        body: [STORY_KIND_TEXT[x.kind].question(x.topic), "", ...x.cards.map((c) => `✨ ${c.title}: ${c.desc}`)],
+        reflection: x.kind === "ruya" ? "Rüyanı Pythia'ya anlat, sana özel yorumlasın." : x.appLine,
+        save: STORY_KIND_TEXT[x.kind].save,
+        share: STORY_KIND_TEXT[x.kind].share,
         comment: `${x.cta} Yorumlara yaz 👇`,
         hashtags: tags,
         captionLine,

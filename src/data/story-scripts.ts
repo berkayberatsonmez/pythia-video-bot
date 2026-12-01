@@ -10,6 +10,8 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 import { DREAM_SYMBOLS, getSymbolById } from "./dream-symbols";
+import { nameNumber } from "./name-number";
+import { NUMBERS } from "./numbers";
 
 export type Speaker = "insan" | "pi";
 
@@ -26,22 +28,35 @@ export const STORY_SCENES: StoryScene[] = ["yatak-odasi", "okul", "deniz", "soka
 export const PI_EMOTIONS: PiEmotion[] = ["mutlu", "saskin", "dusunceli", "gulen"];
 export const HUMAN_EMOTIONS: HumanEmotion[] = ["korkmus", "saskin", "rahat"];
 
-export type StoryLine = {
-  speaker: Speaker;
+/** Konuşanın ifadesi tipte bağlı: Pi yalnız PiEmotion, insan yalnız HumanEmotion alır. */
+export type StoryLine = (
+  | { speaker: "pi"; emotion: PiEmotion }
+  | { speaker: "insan"; emotion: HumanEmotion }
+) & {
   text: string;
-  /** konuşanın ifadesi (pi: PiEmotion, insan: HumanEmotion) */
-  emotion: Emotion;
   /** saniye; verilmezse metin uzunluğundan hesaplanır */
   sec?: number;
 };
 
-export type StoryProp = "tooth" | "snake" | "feather" | "drop" | "coin" | "heart" | "paper" | "star";
+export type StoryProp = "tooth" | "snake" | "feather" | "drop" | "coin" | "heart" | "paper" | "star" | "card" | "moon";
+
+/**
+ * Hikâyenin Pythia konusu. "ruya" dışındakiler rüya değil, gece yaşanan bir an:
+ * açılış etiketi, CTA satırı ve caption/etiketler buna göre değişir.
+ */
+export type StoryKind = "ruya" | "tarot" | "burc" | "numeroloji" | "gok" | "manifest";
 
 export type StoryMeaning = { title: string; desc: string };
 
 export type StoryScript = {
   id: string;
-  /** rüyanın geçtiği sahne */
+  /** konu türü (verilmezse "ruya") */
+  kind?: StoryKind;
+  /** açılış anının etiketi (verilmezse "☾ RÜYA") */
+  label?: string;
+  /** CTA'daki uygulama satırı (verilmezse "Rüyanı Pythia'ya anlat.") */
+  appLine?: string;
+  /** rüyanın / anın geçtiği sahne */
   scene: StoryScene;
   /** başlık/caption için konu: "Rüyada dişlerin dökülmesi" */
   topic: string;
@@ -69,6 +84,52 @@ export type StoryScript = {
   punchline: StoryLine[];
   ctaQuestion: string;
 };
+
+/**
+ * Numeroloji hikâyesi: Pi ismin sayısını name-number.ts'in hesabıyla (uygulamayla
+ * aynı harf eşlemesi) adım adım söyler; anlamlar numbers.ts'in yaşam yolu sayısından.
+ */
+function numerologyStory(id: string, name: string): StoryScript {
+  const nn = nameNumber(name);
+  const lp = NUMBERS.find((n) => n.kind === "lifepath" && n.number === String(nn.result)) ?? NUMBERS[0];
+  const letters = nn.letters.map((l, i) => `${l} ${nn.values[i]}`).join(", ");
+  // "Toplam 23. 2 artı 3: 5." — birden çok indirgeme adımı da sırayla söylenir
+  const reduce = [`Toplam ${nn.total}.`];
+  for (let i = 1; i < nn.steps.length; i++) {
+    const digits = String(nn.steps[i - 1]).split("").join(" artı ");
+    reduce.push(i === nn.steps.length - 1 ? `${digits}:` : `${digits}, ${nn.steps[i]}.`);
+  }
+  return {
+    id,
+    kind: "numeroloji",
+    label: "☾ GECE YARISI · NUMEROLOJİ",
+    appLine: "Adının sayısını Pythia'da hesapla.",
+    scene: "okul",
+    topic: `${name} isminin sayısı`,
+    hashtags: ["#numeroloji", "#isimanlamı"],
+    symbolId: id,
+    meanings: [lp.meanings[0], lp.meanings[1]],
+    hook: "Adımın bir **sayısı** varmış, hiç bilmiyordum!",
+    prop: "star",
+    hookEmotion: "saskin",
+    dialog: [
+      { speaker: "pi", text: "Evet, her harfin bir sayısı var. **Adın** ne?", emotion: "mutlu" },
+      { speaker: "insan", text: `${name}. Hesaplar mısın?`, emotion: "saskin" },
+      {
+        speaker: "pi",
+        text: nn.steps.length > 1 ? `${letters}… ${reduce.join(" ")} **${nn.result}**.` : `${letters}… Toplam **${nn.result}**.`,
+        emotion: "dusunceli",
+      },
+    ],
+    meaningIntro: `${nn.result}, numerolojide **${lp.title.toLocaleLowerCase("tr-TR")}** sayısı olarak bilinir.`,
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Bu beni gerçekten anlatıyor mu?", emotion: "saskin" },
+      { speaker: "pi", text: "Sayı bir **ayna**, kader değil. Gerisini sen bilirsin.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Senin adının sayısı kaç çıktı?",
+  };
+}
 
 export const STORY_SCRIPTS: StoryScript[] = [
   {
@@ -377,6 +438,211 @@ export const STORY_SCRIPTS: StoryScript[] = [
     ],
     ctaQuestion: "Rüyanda bulduğun en tuhaf şey neydi?",
   },
+  // ─── Rüya dışı Pythia konuları (tarot, burç, numeroloji, gökyüzü, manifest) ──
+  {
+    id: "tarot-olum",
+    kind: "tarot",
+    label: "☾ GECE YARISI · TAROT",
+    appLine: "Kartını Pythia'da çek.",
+    scene: "yatak-odasi",
+    topic: "Tarotta Ölüm kartı",
+    hashtags: ["#ölümkartı", "#tarotfalı"],
+    symbolId: "tarot-olum",
+    meanings: [
+      { title: "DÖNÜŞÜM", desc: "Bir dönem kapanıyor,\nyerine yenisi geliyor.\nKorkutucu değil, temizleyici." },
+      { title: "BIRAKMAK", desc: "Artık sana iyi gelmeyen\nbir alışkanlığı, bir yükü\nbırakma zamanı olabilir." },
+    ],
+    hook: "Tarot açtım, **Ölüm** kartı çıktı!",
+    prop: "card",
+    hookEmotion: "korkmus",
+    dialog: [
+      { speaker: "pi", text: "Dur, panik yok. Kart **ters** miydi, düz mü?", emotion: "saskin" },
+      { speaker: "insan", text: "Düz! Kocaman bir iskelet vardı!", emotion: "korkmus" },
+      { speaker: "pi", text: "İskelete aldanma. Bu kart **ölüm** değil, **dönüşüm** demek.", emotion: "gulen" },
+    ],
+    meaningIntro: "Ölüm kartı, tarotun en yanlış anlaşılan kartıdır.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Yani kötü bir şey olmayacak mı?", emotion: "rahat" },
+      { speaker: "pi", text: "Olacak: **eski dolabını** temizleyeceksin. Kart bunu da sayar.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Senin en çok korktuğun tarot kartı hangisi?",
+  },
+  {
+    id: "tarot-kule",
+    kind: "tarot",
+    label: "☾ GECE YARISI · TAROT",
+    appLine: "Kartını Pythia'da çek.",
+    scene: "yatak-odasi",
+    topic: "Tarotta Kule kartı",
+    hashtags: ["#kulekartı", "#tarotfalı"],
+    symbolId: "tarot-kule",
+    meanings: [
+      { title: "UYANIŞ", desc: "Görmezden geldiğin bir\ngerçek birden görünür.\nCanını sıksa da netleştirir." },
+      { title: "YENİDEN KURMAK", desc: "Yıkılan şeyin yerine\ndaha sağlamını kurmak\nartık senin elinde." },
+    ],
+    hook: "**Kule** kartı çıktı, her şey yıkılıyor!",
+    prop: "card",
+    hookEmotion: "korkmus",
+    dialog: [
+      { speaker: "pi", text: "Kule ani değişimdir, felaket değil. Ne **sarsıldı**?", emotion: "dusunceli" },
+      { speaker: "insan", text: "Planlarım! Hepsi bir anda değişti.", emotion: "korkmus" },
+      { speaker: "pi", text: "Bazen sağlam olmayan duvar yıkılır ki **yenisi** kurulsun.", emotion: "mutlu" },
+    ],
+    meaningIntro: "Kule, en ürkütücü görünen ama en çok şey öğreten karttır.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Şimdi ne yapayım?", emotion: "saskin" },
+      { speaker: "pi", text: "Önce bir çay. Sonra **yeni plan**. Sırası önemli.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Kule kartı sana hiç çıktı mı?",
+  },
+  {
+    id: "burc-akrep-ikizler",
+    kind: "burc",
+    label: "☾ İLK BULUŞMADAN SONRA",
+    appLine: "Burç uyumuna Pythia'da bak.",
+    scene: "sokak",
+    topic: "Akrep ve İkizler uyumu",
+    hashtags: ["#akrepburcu", "#ikizlerburcu", "#burçuyumu"],
+    symbolId: "burc-akrep-ikizler",
+    meanings: [
+      { title: "MERAK", desc: "İkizler'in sohbeti Akrep'i,\nAkrep'in derinliği İkizler'i\nkendine çeker." },
+      { title: "DENGE", desc: "Akrep bağlılık ister,\nİkizler özgürlük. Konuşarak\ndengelenebilir." },
+    ],
+    hook: "Sevgilim **Akrep** çıktı, ben **İkizler**im!",
+    prop: "heart",
+    hookEmotion: "saskin",
+    dialog: [
+      { speaker: "pi", text: "Ooo, **su** ile **hava**. Bu ikili ya fırtına ya meltem.", emotion: "saskin" },
+      { speaker: "insan", text: "Fırtına mı? Daha üçüncü buluşmamız!", emotion: "korkmus" },
+      { speaker: "pi", text: "Sakin. Burç uyumu **kader** değil, sadece bir **ipucu**.", emotion: "gulen" },
+    ],
+    meaningIntro: "Akrep ile İkizler, birbirini en çok merak eden ikililerden.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Yani devam mı?", emotion: "rahat" },
+      { speaker: "pi", text: "Devam. Ama **mesajlarına** geç cevap verme, Akrep sayıyor.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Senin burcunla en zor anlaşan burç hangisi?",
+  },
+  {
+    id: "burc-oglak-patron",
+    kind: "burc",
+    label: "☾ PAZAR GECESİ",
+    appLine: "Burç yorumunu Pythia'da oku.",
+    scene: "sokak",
+    topic: "Oğlak burcu patron",
+    hashtags: ["#oğlakburcu", "#burçlar"],
+    symbolId: "burc-oglak-patron",
+    meanings: [
+      { title: "DİSİPLİN", desc: "Oğlak hedef koyar ve\nadım adım ilerler. Takdiri\nde sonuçla gösterir." },
+      { title: "GÜVEN", desc: "Söz verdiğin işi teslim\nettiğinde Oğlak'ın en\nsadık müttefiki olursun." },
+    ],
+    hook: "Patronum **Oğlak** çıktı, şimdi her şey anlaşıldı!",
+    prop: "paper",
+    hookEmotion: "saskin",
+    dialog: [
+      { speaker: "pi", text: "Oğlak patron: **plan**, **liste**, bir de son tarih.", emotion: "gulen" },
+      { speaker: "insan", text: "Pazar gecesi bile mesaj atıyor!", emotion: "korkmus" },
+      { speaker: "pi", text: "Oğlak için iş bir **sorumluluk** hissidir, kişisel değil.", emotion: "dusunceli" },
+    ],
+    meaningIntro: "Oğlak, burçların en çalışkanı olarak bilinir.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Ona nasıl yaranırım?", emotion: "saskin" },
+      { speaker: "pi", text: "İşi **erken** teslim et. Oğlak için bu bir aşk mektubu.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Senin patronunun burcu ne?",
+  },
+  numerologyStory("numeroloji-elif", "Elif"),
+  {
+    id: "dolunay",
+    kind: "gok",
+    label: "☾ DOLUNAY GECESİ",
+    appLine: "Gökyüzü takvimine Pythia'da bak.",
+    scene: "gokyuzu",
+    topic: "Dolunayda uyuyamamak",
+    hashtags: ["#dolunay", "#astroloji"],
+    symbolId: "dolunay",
+    meanings: [
+      { title: "TAMAMLANMA", desc: "Başlattığın bir şeyin\nsonucunu görme, bir\ndöngüyü kapatma vakti." },
+      { title: "ARINMA", desc: "Taşıdığın yükü bırakmak\niçin iyi bir gece: yaz,\nsonra kâğıdı kaldır." },
+    ],
+    hook: "Bu gece **dolunay** var, hiç uyuyamıyorum!",
+    prop: "moon",
+    hookEmotion: "saskin",
+    dialog: [
+      { speaker: "pi", text: "Normal. Dolunayda herkes biraz **kıpır kıpır**.", emotion: "mutlu" },
+      { speaker: "insan", text: "Aklıma bütün eski mesajlarım geliyor!", emotion: "saskin" },
+      { speaker: "pi", text: "Dolunay **duyguları** yüzeye çıkarır. Mesajları değil.", emotion: "gulen" },
+    ],
+    meaningIntro: "Dolunay, bir döngünün tamamlandığı zaman olarak görülür.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Peki eski sevgiliye yazayım mı?", emotion: "rahat" },
+      { speaker: "pi", text: "**Yazma**. Dolunay geçer, ekran görüntüsü kalır.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Dolunayda sen nasıl hissediyorsun?",
+  },
+  {
+    id: "merkur-retro",
+    kind: "gok",
+    label: "☾ MERKÜR RETROSU",
+    appLine: "Retro takvimine Pythia'da bak.",
+    scene: "sokak",
+    topic: "Merkür retrosu",
+    hashtags: ["#merkürretrosu", "#astroloji"],
+    symbolId: "merkur-retro",
+    meanings: [
+      { title: "YAVAŞLA", desc: "Göndermeden önce bir\nkez daha oku. Önemli\nkararlarda acele etme." },
+      { title: "GERİ DÖN", desc: "Yarım kalan işlere, eski\nfikirlere dönmek için\niyi bir zaman." },
+    ],
+    hook: "Mesajı **yanlış kişiye** attım, telefonum da dondu!",
+    prop: "paper",
+    hookEmotion: "korkmus",
+    dialog: [
+      { speaker: "pi", text: "Takvime bakayım… **Merkür retrosu** başlamış.", emotion: "dusunceli" },
+      { speaker: "insan", text: "Gezegen benim mesajımı mı karıştırdı?", emotion: "saskin" },
+      { speaker: "pi", text: "Gezegen değil, **acele**. Retro sadece yavaşla diyor.", emotion: "gulen" },
+    ],
+    meaningIntro: "Merkür retrosu, iletişimin yavaşladığı söylenen dönemdir.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Yani suç benim değil mi?", emotion: "rahat" },
+      { speaker: "pi", text: "Yarı yarıya. **Yedek** al, gerisini Merkür'e bırak.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Merkür retrosunda başına ne geldi?",
+  },
+  {
+    id: "manifest-dilek",
+    kind: "manifest",
+    label: "☾ GECE YARISI · NİYET",
+    appLine: "Niyetini Pythia'ya yaz.",
+    scene: "yatak-odasi",
+    topic: "Yastık altına dilek yazmak",
+    hashtags: ["#manifest", "#niyet"],
+    symbolId: "manifest-dilek",
+    meanings: [
+      { title: "NETLİK", desc: "Ne istediğini açıkça\nyazmak, onu fark etmeni\nve hatırlamanı kolaylaştırır." },
+      { title: "İLK ADIM", desc: "Dileğini bugün atılacak\nküçük bir adıma çevir:\nbir mesaj, bir başvuru." },
+    ],
+    hook: "Bir **dilek** yazdım, yastığımın altına koydum!",
+    prop: "star",
+    hookEmotion: "saskin",
+    dialog: [
+      { speaker: "pi", text: "Ne yazdın? Merak ettim.", emotion: "saskin" },
+      { speaker: "insan", text: "Bir yıl içinde kendi işimi kurmak.", emotion: "rahat" },
+      { speaker: "pi", text: "Güzel. Dilek **yön** verir, gerisini **adımların** yapar.", emotion: "mutlu" },
+    ],
+    meaningIntro: "Niyet yazmak, aklını bir hedefe odaklamanın bir yoludur.",
+    meaningIndexes: [0, 1],
+    punchline: [
+      { speaker: "insan", text: "Yastık yetmez mi yani?", emotion: "saskin" },
+      { speaker: "pi", text: "Yastık **rüya** verir. İş planını **sen** yazacaksın.", emotion: "gulen" },
+    ],
+    ctaQuestion: "Bu ay için senin dileğin ne?",
+  },
 ];
 
 /** Yorum kartlarının kaynağı: senaryodaki `meanings` ya da dream-symbols. */
@@ -414,7 +680,10 @@ export type StoryVoice = {
 
 export type StorySpeechPart = { key: string; speaker: Speaker; text: string };
 
-const CTA_TAIL = "Yorumlara yaz. Rüyanı Pythia'ya anlat.";
+export const DEFAULT_APP_LINE = "Rüyanı Pythia'ya anlat.";
+export const storyKind = (s: StoryScript): StoryKind => s.kind ?? "ruya";
+export const storyAppLine = (s: StoryScript): string => s.appLine ?? DEFAULT_APP_LINE;
+export const storyLabel = (s: StoryScript): string => s.label ?? "☾ RÜYA";
 
 function sentenceCase(s: string): string {
   const low = s.toLocaleLowerCase("tr-TR");
@@ -434,6 +703,6 @@ export function storySpeech(script: StoryScript): StorySpeechPart[] {
       text: `${sentenceCase(meanings[m].title)}. ${meanings[m].desc}`,
     })),
     ...script.punchline.map((l, i) => ({ key: `punchline-${i}`, speaker: l.speaker, text: l.text })),
-    { key: "cta", speaker: "pi", text: `${script.ctaQuestion} ${CTA_TAIL}` },
+    { key: "cta", speaker: "pi", text: `${script.ctaQuestion} Yorumlara yaz. ${storyAppLine(script)}` },
   ];
 }

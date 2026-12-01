@@ -17,6 +17,7 @@ import {
   legacyVideosForDay,
   loadWeightSchedule,
   MAX_POOL_SHARE,
+  POOL_SHARE_CAP,
   lateActiveWeights,
   NAME_POOL_FROM,
   NAME_POOL_FROM_DATE,
@@ -142,8 +143,11 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
 {
   const shares = poolShares(lateActiveWeights(fileSched[fileSched.length - 1].weights, Math.max(NAME_POOL_FROM, STORY_POOL_FROM)));
   const sum = POOL_KEYS.reduce((a, k) => a + shares[k], 0);
-  check(Math.abs(sum - 1) < 1e-9 && POOL_KEYS.every((k) => shares[k] > 0 && shares[k] <= MAX_POOL_SHARE + 1e-9),
-    `hedef paylar: toplam 1, hepsi > 0, en büyük ≤ %${MAX_POOL_SHARE * 100}`);
+  check(
+    Math.abs(sum - 1) < 1e-9 &&
+      POOL_KEYS.every((k) => shares[k] > 0 && shares[k] <= (POOL_SHARE_CAP[k] ?? MAX_POOL_SHARE) + 1e-9),
+    `hedef paylar: toplam 1, hepsi > 0, her pool kendi tavanında (genel %${MAX_POOL_SHARE * 100}, story %${(POOL_SHARE_CAP.story ?? MAX_POOL_SHARE) * 100})`,
+  );
   const capped = poolShares(W((k) => (k === "compat" ? 4 : 1)));
   check(Math.abs(capped.compat - MAX_POOL_SHARE) < 1e-9, `üst sınır: compat=4, diğerleri 1 → compat payı %${Math.round(capped.compat * 100)}`);
   const n: Record<string, number> = {};
@@ -187,8 +191,8 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
   const before = base.days.slice(0, off).flat().filter((v) => v.poolKey === "story").length;
   const first28 = base.days.slice(off, off + 28).flat().filter((v) => v.poolKey === "story");
   const ev = first28.filter((v) => v.slot === "evening").length;
-  check(before === 0 && first28.length >= 6 && first28.length <= 10,
-    `"story": başlangıçtan önce 0, ilk 28 günde ${first28.length} video (6–10 ≈ haftada 2), akşam ${ev}`);
+  check(before === 0 && first28.length >= 13 && first28.length <= 17 && ev >= first28.length / 2,
+    `"story": başlangıçtan önce 0, ilk 28 günde ${first28.length} video (13–17 ≈ haftada 4), akşam ${ev} (≥ yarısı)`);
 }
 
 // ─── 5) Gündem ───────────────────────────────────────────────────────────

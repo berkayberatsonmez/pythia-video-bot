@@ -31,6 +31,8 @@ import {
 import { BackgroundMusic, GOLD } from "./components/shared";
 import {
   lineSeconds,
+  storyAppLine,
+  storyLabel,
   storyMeanings,
   type HumanEmotion,
   type PiEmotion,
@@ -187,10 +189,14 @@ export function storyDurationFrames(script: StoryScript, voice?: StoryVoice): nu
 }
 
 // ─── Metin: **vurgu** + kelime kelime (karaoke) ────────────────────────────
-type Word = { text: string; strong: boolean; weight: number };
+// Parça: boşlukla ayrılan kelime ya da kelimeye yapışık vurgu/noktalama
+// ("**kafanda**." → "kafanda" + "."). Yapışık parçalar aynı satır kutusunda
+// kalır, nokta tek başına alt satıra düşmez.
+type Piece = { text: string; strong: boolean; weight: number; glue: boolean };
 
-function splitWords(text: string): Word[] {
-  const words: Word[] = [];
+function splitPieces(text: string): (Piece | "space" | "br")[] {
+  const out: (Piece | "space" | "br")[] = [];
+  let afterSpace = true;
   text.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
     const strong = part.startsWith("**");
     const body = strong ? part.slice(2, -2) : part;
@@ -199,15 +205,17 @@ function splitWords(text: string): Word[] {
       .filter((w) => w.length > 0)
       .forEach((w) => {
         if (/^\s+$/.test(w)) {
-          words.push({ text: w, strong, weight: 0 });
-        } else {
-          // noktalama sonrası kısa duraklama payı
-          const pause = /[.,!?…:;]$/.test(w) ? 3 : 0;
-          words.push({ text: w, strong, weight: w.length + 1 + pause });
+          out.push(w.includes("\n") ? "br" : "space");
+          afterSpace = true;
+          return;
         }
+        // noktalama sonrası kısa duraklama payı
+        const pause = /[.,!?…:;]$/.test(w) ? 3 : 0;
+        out.push({ text: w, strong, weight: w.length + 1 + pause, glue: !afterSpace });
+        afterSpace = false;
       });
   });
-  return words;
+  return out;
 }
 
 /** progress 0..1: konuşulan kısmın oranı. Şu anki kelime vurgulanır, gelecekler soluk. */
@@ -217,31 +225,44 @@ const Karaoke: React.FC<{ text: string; accent: string; progress: number; curren
   progress,
   current = accent,
 }) => {
-  const words = splitWords(text);
-  const total = words.reduce((s, w) => s + w.weight, 0) || 1;
+  const items = splitPieces(text);
+  const pieces = items.filter((x): x is Piece => typeof x !== "string");
+  const total = pieces.reduce((s, w) => s + w.weight, 0) || 1;
   const spoken = progress * total;
+  const done = progress >= 1;
+  // yapışık parçaları tek kutuda topla
+  const groups: (Piece[] | "space" | "br")[] = [];
+  for (const it of items) {
+    if (typeof it === "string") groups.push(it);
+    else if (it.glue && groups.length && Array.isArray(groups[groups.length - 1]))
+      (groups[groups.length - 1] as Piece[]).push(it);
+    else groups.push([it]);
+  }
   let acc = 0;
   return (
     <>
-      {words.map((w, i) => {
-        if (w.weight === 0) {
-          return w.text.includes("\n") ? <br key={i} /> : <span key={i}> </span>;
-        }
-        const start = acc;
-        acc += w.weight;
-        const state = spoken >= acc ? "done" : spoken >= start ? "now" : "next";
-        const done = progress >= 1;
+      {groups.map((g, gi) => {
+        if (g === "space") return <span key={gi}> </span>;
+        if (g === "br") return <br key={gi} />;
         return (
-          <span
-            key={i}
-            style={{
-              display: "inline-block",
-              color: state === "now" && !done ? current : w.strong ? accent : undefined,
-              fontWeight: w.strong ? 900 : undefined,
-              opacity: state === "next" && !done ? 0.5 : 1,
-            }}
-          >
-            {w.text}
+          <span key={gi} style={{ display: "inline-block", whiteSpace: "nowrap" }}>
+            {g.map((w, i) => {
+              const start = acc;
+              acc += w.weight;
+              const state = spoken >= acc ? "done" : spoken >= start ? "now" : "next";
+              return (
+                <span
+                  key={i}
+                  style={{
+                    color: state === "now" && !done ? current : w.strong ? accent : undefined,
+                    fontWeight: w.strong ? 900 : undefined,
+                    opacity: state === "next" && !done ? 0.5 : 1,
+                  }}
+                >
+                  {w.text}
+                </span>
+              );
+            })}
           </span>
         );
       })}
@@ -563,13 +584,13 @@ const DreamLayer: React.FC<{ script: StoryScript }> = ({ script }) => {
           textAlign: "center",
           fontFamily: FONT,
           fontWeight: 900,
-          fontSize: 40,
-          letterSpacing: 10,
+          fontSize: storyLabel(script).length > 12 ? 34 : 40,
+          letterSpacing: storyLabel(script).length > 12 ? 5 : 10,
           color: "#e9dcff",
           opacity: 0.8,
         }}
       >
-        ☾ RÜYA
+        {storyLabel(script)}
       </div>
     </AbsoluteFill>
   );
@@ -927,6 +948,14 @@ const PropIcon: React.FC<{ prop: StoryScript["prop"] }> = ({ prop }) => (
         <rect x={17} y={38} width={18} height={4} fill="#c9c0dd" />
       </>
     )}
+    {prop === "card" && (
+      <>
+        <rect x={8} y={2} width={44} height={66} rx={6} fill="#2a1452" stroke={GOLD} strokeWidth={4} />
+        <circle cx={30} cy={30} r={10} fill="none" stroke={GOLD} strokeWidth={3} />
+        <path d="M 30 44 L 33 52 L 30 60 L 27 52 Z" fill={GOLD} />
+      </>
+    )}
+    {prop === "moon" && <path d="M 40 6 A 28 28 0 1 0 40 64 A 22 28 0 1 1 40 6 Z" fill="#f3e9c6" />}
     {prop === "star" && (
       <path d="M 30 4 L 37 24 L 58 25 L 41 38 L 47 60 L 30 47 L 13 60 L 19 38 L 2 25 L 23 24 Z" fill={GOLD} />
     )}
@@ -1093,7 +1122,7 @@ function sfxPlan(script: StoryScript, timeline: Beat[]): Sfx[] {
   if (script.hookEmotion !== "rahat") {
     list.push({ at: WAKE_FRAME, name: "boing", vol: 0.55 });
     if (script.hookEmotion === "korkmus") list.push({ at: WAKE_FRAME + 2, name: "gasp", vol: 0.6 });
-    if (script.prop === "tooth" || script.prop === "coin" || script.prop === "star" || script.prop === "drop") {
+    if (script.prop === "tooth" || script.prop === "coin" || script.prop === "star" || script.prop === "drop" || script.prop === "card") {
       [0, 1, 2].forEach((i) => list.push({ at: WAKE_FRAME + flyLandFrame(i), name: "tink", vol: 0.35 }));
     }
   }
@@ -1242,7 +1271,7 @@ export const StoryVideo: React.FC<{
               }}
             >
               <Img src={staticFile("logo.png")} style={{ width: 74, height: 74, borderRadius: 18 }} />
-              Rüyanı Pythia&apos;ya anlat.
+              {storyAppLine(script)}
             </div>
           )}
         </div>
