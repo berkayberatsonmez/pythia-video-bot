@@ -1,16 +1,25 @@
 # public/sfx — ses efektleri
 
-Bu klasördeki WAV dosyalarının hepsi bu depoda `scripts/sfx.ts` ile **sentezlendi**
-(sinüs osilatörleri, sabit tohumlu gürültü, zarflar). Hiçbir kayıt, örnek
-paketi ya da üçüncü taraf ses kullanılmadı; telif ve atıf yükümlülüğü yoktur.
+Bu klasördeki WAV dosyalarının hepsi bu depoda **sentezlendi** (sinüs
+osilatörleri, sabit tohumlu gürültü, zarflar). Hiçbir kayıt, örnek paketi ya da
+üçüncü taraf ses kullanılmadı; telif ve atıf yükümlülüğü yoktur. İki üreteç de
+bayt bayt aynı dosyaları yazar.
 
-Yeniden üretmek: `npx tsx scripts/sfx.ts` (aynı komut bayt bayt aynı dosyaları yazar).
+## Numeroloji — `npx tsx scripts/sfx-build.ts`
 
 | dosya | kullanım |
 |---|---|
-| boing.wav | uyanışta yataktan fırlama |
-| gasp.wav | uyanış nefesi |
-| pop.wav | konuşma balonu |
-| tink.wav | diş / para / yıldız düşmesi |
-| whoosh.wav | sahne geçişi, anlam kartı |
-| ding.wav | kapanış (CTA) |
+| tick.wav | harf → sayı |
+| whoosh.wav | sayılar toplama satırına uçar |
+| ding.wav | sonuç sayısı, kapanış |
+
+## Animasyonlu hikâye — `npx tsx scripts/sfx.ts`
+
+| dosya | kullanım |
+|---|---|
+| story-boing.wav | uyanışta yataktan fırlama |
+| story-gasp.wav | uyanış nefesi |
+| story-pop.wav | konuşma balonu |
+| story-tink.wav | diş / para / yıldız düşmesi |
+| story-whoosh.wav | sahne geçişi, anlam kartı |
+| story-ding.wav | kapanış (CTA) |

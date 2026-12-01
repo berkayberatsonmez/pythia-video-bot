@@ -1289,7 +1289,7 @@ export const StoryVideo: React.FC<{
       {/* Ses efektleri */}
       {sfxPlan(script, timeline).map((s, i) => (
         <Sequence key={`s${i}`} from={s.at} durationInFrames={sec(1.2)}>
-          <Audio src={staticFile(`sfx/${s.name}.wav`)} volume={() => s.vol} />
+          <Audio src={staticFile(`sfx/story-${s.name}.wav`)} volume={() => s.vol} />
         </Sequence>
       ))}
 

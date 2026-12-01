@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// sfx.ts — Animasyonlu hikâyenin ses efektlerini SENTEZLER (public/sfx/*.wav)
+// sfx.ts — Animasyonlu hikâyenin ses efektlerini SENTEZLER (public/sfx/story-*.wav)
 //
 //   npx tsx scripts/sfx.ts
 //
@@ -130,7 +130,7 @@ const effects: Record<string, () => Float32Array> = {
 
 mkdirSync(OUT, { recursive: true });
 for (const [name, make] of Object.entries(effects)) {
-  const path = join(OUT, `${name}.wav`);
+  const path = join(OUT, `story-${name}.wav`);
   writeFileSync(path, wav(make()));
   console.log(`✓ ${path}`);
 }
