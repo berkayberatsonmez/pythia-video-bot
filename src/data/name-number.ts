@@ -58,3 +58,22 @@ export function nameNumberLine(n: NameNumber): string {
   }
   return parts.join(" → ");
 }
+
+/**
+ * Uyumlu sayılar (anlam sahnesi). Numerolojide yaygın eşleşmeler; usta
+ * sayılar kendi kök sayısı ve eş ustayla. Kehanet değil, eğlence içeriği.
+ */
+export const NUMBER_COMPAT: Record<number, [number, number]> = {
+  1: [3, 5],
+  2: [4, 8],
+  3: [1, 6],
+  4: [2, 7],
+  5: [1, 7],
+  6: [2, 9],
+  7: [4, 5],
+  8: [2, 4],
+  9: [3, 6],
+  11: [2, 22],
+  22: [4, 11],
+  33: [6, 9],
+};
