@@ -17,6 +17,9 @@ import {
   legacyVideosForDay,
   loadWeightSchedule,
   MAX_POOL_SHARE,
+  NAME_POOL_FROM,
+  NAME_POOL_FROM_DATE,
+  nameActiveWeights,
   NO_REPEAT_DAYS,
   PLANNER_START,
   PLANNER_START_DATE,
@@ -135,7 +138,7 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
 
 // ─── 4) Dağılım ──────────────────────────────────────────────────────────
 {
-  const shares = poolShares(fileSched[fileSched.length - 1].weights);
+  const shares = poolShares(nameActiveWeights(fileSched[fileSched.length - 1].weights, NAME_POOL_FROM));
   const sum = POOL_KEYS.reduce((a, k) => a + shares[k], 0);
   check(Math.abs(sum - 1) < 1e-9 && POOL_KEYS.every((k) => shares[k] > 0 && shares[k] <= MAX_POOL_SHARE + 1e-9),
     `hedef paylar: toplam 1, hepsi > 0, en büyük ≤ %${MAX_POOL_SHARE * 100}`);
@@ -156,6 +159,18 @@ invariants("uç: hepsi 4", run([{ from: PLANNER_START, weights: W(() => 4) }], 2
   for (const vs of base.days) for (const v of vs) if (v.poolKey === "compat") cs[v.slot]++;
   const ev = cs.evening / (cs.morning + cs.evening);
   check(ev >= 0.65 && ev <= 0.9, `slot eğilimi: uyum akşam %${Math.round(ev * 100)} (sabah ${cs.morning}, akşam ${cs.evening}; hedef %65–90)`);
+}
+
+// ─── 4b) Sonradan eklenen pool ("name") geçmişi değiştirmez ───────────────
+{
+  const never = createPlanner(fileSched, PLANNER_START, Number.MAX_SAFE_INTEGER);
+  let diff = 0;
+  for (let d = PLANNER_START; d < NAME_POOL_FROM; d++)
+    if (never.plan(d).videos.map(key).join() !== base.days[d - PLANNER_START].map(key).join()) diff++;
+  check(diff === 0, `"name" pool'u: ${PLANNER_START_DATE}…${NAME_POOL_FROM_DATE} öncesi plan, pool hiç yokmuş gibi AYNI (fark=${diff})`);
+  const before = base.days.slice(0, NAME_POOL_FROM - PLANNER_START).flat().filter((v) => v.poolKey === "name").length;
+  const first28 = base.days.slice(NAME_POOL_FROM - PLANNER_START, NAME_POOL_FROM - PLANNER_START + 28).flat().filter((v) => v.poolKey === "name").length;
+  check(before === 0 && first28 >= 6 && first28 <= 16, `"name": başlangıçtan önce 0, ilk 28 günde ${first28} video (6–16)`);
 }
 
 // ─── 5) Gündem ───────────────────────────────────────────────────────────

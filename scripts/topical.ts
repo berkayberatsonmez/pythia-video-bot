@@ -333,6 +333,9 @@ function videoTags(category: string, id: string): { tags: string[]; signs: numbe
       }
       break;
     }
+    case "name":
+      tags.push("#numeroloji", "#isimanlamı");
+      break;
     case "sky": {
       const c = skyCardById(id);
       if (c) for (const h of c.hashtags) tags.push(h);

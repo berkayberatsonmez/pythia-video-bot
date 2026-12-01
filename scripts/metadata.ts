@@ -18,6 +18,8 @@ import { getManifestById } from "../src/data/manifestation";
 import { getRankingById } from "../src/data/zodiac-rankings";
 import { getBehaviorById } from "../src/data/zodiac-behaviors";
 import { getCompatibilityById } from "../src/data/zodiac-compatibility";
+import { getNameById } from "../src/data/names";
+import { nameNumber, nameNumberLine, type NameNumber } from "../src/data/name-number";
 import { skyCardById } from "./sky-events";
 import type { SkyCard } from "../src/data/sky-types";
 import { istanbulDate } from "./sky-events";
@@ -56,6 +58,8 @@ function seedsFor(category: string, id: string): string[] {
     case "behavior":
     case "compat":
       return ["#ilişki"];
+    case "name":
+      return ["#numeroloji", "#isimanlamı"];
     default:
       return [];
   }
@@ -568,6 +572,56 @@ function skyMeta(id: string, o?: MetaOpts): VideoMeta | null {
   };
 }
 
+// ─── NAME (isim sayısı) ──────────────────────────────────────────────────
+type NameInfo = { name: string; nn: NameNumber; title: string; meaning: string };
+function nameInfo(id: string): NameInfo | null {
+  const e = getNameById(id);
+  if (!e) return null;
+  const nn = nameNumber(e.name);
+  const lp = getNumberById(`lp${nn.result}`);
+  if (!lp) return null;
+  return { name: e.name, nn, title: lp.title, meaning: lp.meanings[0].desc.replace(/\n/g, " ") };
+}
+
+function nameMeta(id: string, o?: MetaOpts): VideoMeta | null {
+  const x = nameInfo(id);
+  if (!x) return null;
+  const T = topicalFor("name", id, o);
+  const title = clampTitle(`${x.name} İsminin Gizli Sayısı Kaç? 🔢 Adının Numerolojisi #shorts`);
+  const desc = withTopicalLine([
+    `${x.name} isminin gizli sayısı kaç? 🔢`,
+    "",
+    "Her harfin bir sayısı var. Topla, tek haneye indir:",
+    `${x.nn.letters.join(" ")} → ${nameNumberLine(x.nn)}`,
+    "",
+    `${x.nn.result}: ${x.title} — ${x.meaning}`,
+    "",
+    "Senin sayın kaç? 👇 Yorumlara yaz",
+    "Adını Pythia'ya yaz, sayını ve anlamını hesaplasın.",
+    ...PYTHIA_CTA,
+    ytHashtags(T),
+    "",
+    DISCLAIMER,
+  ], T.captionLine).join("\n");
+  return {
+    title,
+    description: desc,
+    tags: clampTags([
+      ...T.keywords.slice(0, 2),
+      "numeroloji",
+      "isim numerolojisi",
+      `${x.name} isminin anlamı`,
+      "isim sayısı hesaplama",
+      "numeroloji hesaplama",
+      "mistik",
+      "numerology",
+      "name numerology",
+      "Pythia",
+      "shorts",
+    ]),
+  };
+}
+
 // ─── Dispatcher ──────────────────────────────────────────────────────────
 export function buildMetadata(category: string, id: string, opts?: MetaOpts): VideoMeta {
   let meta: VideoMeta | null = null;
@@ -595,6 +649,9 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
       break;
     case "compat":
       meta = compatMeta(id, opts);
+      break;
+    case "name":
+      meta = nameMeta(id, opts);
       break;
     case "sky":
       meta = skyMeta(id, opts);
@@ -803,6 +860,26 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
         captionLine,
       });
     }
+    case "name": {
+      const x = nameInfo(id);
+      if (!x) break;
+      return igAssemble({
+        hook: `${x.name} isminin gizli sayısı kaç? 🔢`,
+        body: [
+          "Her harfin bir sayısı var. Topla, tek haneye indir:",
+          `${x.nn.letters.join(" ")} → ${nameNumberLine(x.nn)}`,
+          "",
+          `✨ ${x.nn.result}: ${x.title}`,
+          x.meaning,
+        ],
+        reflection: "Adını Pythia'ya yaz, sayını ve anlamını hesaplasın.",
+        save: "Kaydet — kendi adını hesapla",
+        share: `Adı ${x.name} olan birine gönder`,
+        comment: "Senin sayın kaç? Yorumlara yaz 👇",
+        hashtags: tags,
+        captionLine,
+      });
+    }
     case "sky": {
       const c = skyCardById(id);
       if (!c) break;
@@ -860,6 +937,7 @@ export function buildFirstComment(category: string, id: string): string {
     }
   }
   if (category === "sky") return "Burcunu yaz 👇 Bu dönem sende neler değişiyor? Hepsini okuyorum 🌌";
+  if (category === "name") return "Senin adının sayısı kaç çıktı? 🔢 Yorumlara yaz 👇";
   return "Yorumun ne? 👇 Her yoruma bakıyorum 🤍";
 }
 
@@ -1008,6 +1086,16 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
           c.question,
         );
       }
+      break;
+    }
+    case "name": {
+      const x = nameInfo(id);
+      if (x)
+        return asm(
+          `${x.name} isminin gizli sayısı`,
+          `Her harfin bir sayısı var: ${nameNumberLine(x.nn)}. ${x.nn.result} = ${x.title}.`,
+          "Senin sayın kaç? 👇",
+        );
       break;
     }
     case "sky": {
