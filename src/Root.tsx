@@ -27,12 +27,16 @@ import { ZODIAC_COMPATIBILITY, getCompatibilityById } from "./data/zodiac-compat
 import { SkyEvent } from "./SkyEvent";
 import { SKY_SAMPLE } from "./data/sky-sample";
 import { StoryVideo, storyDurationFrames } from "./StoryVideo";
-import { STORY_SCRIPTS, getStoryById } from "./data/story-scripts";
+import { STORY_SCRIPTS, getStoryById, type StoryVoice } from "./data/story-scripts";
 
 // ─── Wrapper — senaryo id → StoryScript (animasyonlu rüya hikâyesi) ─────
-const StoryWrapper: React.FC<{ storyId: string }> = ({ storyId }) => {
+const StoryWrapper: React.FC<{
+  storyId: string;
+  voice?: StoryVoice;
+  tiktokClean?: boolean;
+}> = ({ storyId, voice, tiktokClean }) => {
   const script = getStoryById(storyId) ?? STORY_SCRIPTS[0];
-  return <StoryVideo script={script} />;
+  return <StoryVideo script={script} voice={voice} tiktokClean={tiktokClean} />;
 };
 
 // ─── Wrapper — symbolId → full symbol lookup ────────────────────────────
@@ -312,7 +316,10 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ storyId: "dis" }}
         calculateMetadata={({ props }) => ({
-          durationInFrames: storyDurationFrames(getStoryById(props.storyId) ?? STORY_SCRIPTS[0]),
+          durationInFrames: storyDurationFrames(
+            getStoryById(props.storyId) ?? STORY_SCRIPTS[0],
+            props.voice,
+          ),
         })}
       />
       <Composition
