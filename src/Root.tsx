@@ -26,6 +26,18 @@ import { CompatibilityVideo } from "./CompatibilityVideo";
 import { ZODIAC_COMPATIBILITY, getCompatibilityById } from "./data/zodiac-compatibility";
 import { SkyEvent } from "./SkyEvent";
 import { SKY_SAMPLE } from "./data/sky-sample";
+import { StoryVideo, storyDurationFrames } from "./StoryVideo";
+import { STORY_SCRIPTS, getStoryById, type StoryVoice } from "./data/story-scripts";
+
+// ─── Wrapper — senaryo id → StoryScript (animasyonlu rüya hikâyesi) ─────
+const StoryWrapper: React.FC<{
+  storyId: string;
+  voice?: StoryVoice;
+  tiktokClean?: boolean;
+}> = ({ storyId, voice, tiktokClean }) => {
+  const script = getStoryById(storyId) ?? STORY_SCRIPTS[0];
+  return <StoryVideo script={script} voice={voice} tiktokClean={tiktokClean} />;
+};
 
 // ─── Wrapper — symbolId → full symbol lookup ────────────────────────────
 const DreamSymbolWrapper: React.FC<{
@@ -292,6 +304,23 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      {/* ═══ ANİMASYONLU HİKÂYE — planlayıcıda "story" pool'u (STORY_POOL_FROM) ═══ */}
+      {/* Render: npx remotion render src/index.ts StoryVideo out/s.mp4 --props='{"storyId":"yilan"}' */}
+      <Composition
+        id="StoryVideo"
+        component={StoryWrapper}
+        durationInFrames={storyDurationFrames(STORY_SCRIPTS[0])}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ storyId: "dis" }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: storyDurationFrames(
+            getStoryById(props.storyId) ?? STORY_SCRIPTS[0],
+            props.voice,
+          ),
+        })}
       />
       <Composition
         id="DreamReveal"

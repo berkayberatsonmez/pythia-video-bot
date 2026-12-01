@@ -19,6 +19,8 @@ import { slotSkipReason } from "./slot-guard";
 import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
+import { buildStoryVoice } from "./story-voice";
+import type { StoryVoice } from "../src/data/story-scripts";
 import type { Voiceover } from "../src/components/voiceover";
 
 const OUTPUT_DIR = join(process.cwd(), "out", "daily");
@@ -74,7 +76,11 @@ function todayStamp(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
-function renderOne(v: SelectedVideo, voiceover: Voiceover | null): string {
+function renderOne(
+  v: SelectedVideo,
+  voiceover: Voiceover | null,
+  storyVoice: StoryVoice | null = null,
+): string {
   const outPath = join(
     OUTPUT_DIR,
     `${todayStamp()}_${v.slot}_${v.category}-${v.id}.mp4`,
@@ -84,6 +90,7 @@ function renderOne(v: SelectedVideo, voiceover: Voiceover | null): string {
   if (v.extraProps) Object.assign(props, v.extraProps);
   props.theme = themeFor(dayNumber(), v.slot); // arka plan teması + müzik ofseti (shared.tsx)
   if (voiceover) props.voiceover = voiceover;
+  if (storyVoice) props.voice = storyVoice; // animasyonlu hikâye: iki sesli diyalog
   writeFileSync(propsFile, JSON.stringify(props));
 
   console.log(`\n🎬 ${v.label} → ${v.id}  (${v.slot})`);
@@ -165,7 +172,20 @@ async function main() {
         e instanceof Error ? e.message : e,
       );
     }
-    const path = renderOne(v, voiceover);
+    // Animasyonlu hikâye: anlatıcı yerine iki sesli diyalog (Pi + "sen")
+    let storyVoice: StoryVoice | null = null;
+    if (v.category === "story") {
+      try {
+        storyVoice = await buildStoryVoice(v.id);
+        if (storyVoice) console.log(`   🎙 Hikâye seslendirmesi hazır (story/${v.id}, iki ses)`);
+      } catch (e) {
+        console.error(
+          `   ⚠️ Hikâye seslendirmesi atlandı (story/${v.id}), sessiz render:`,
+          e instanceof Error ? e.message : e,
+        );
+      }
+    }
+    const path = renderOne(v, voiceover, storyVoice);
     rendered.push({ v, path });
   }
 

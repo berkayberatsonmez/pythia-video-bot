@@ -21,11 +21,15 @@ export async function synth(
   text: string,
   outPath: string,
   voice: string = TTS_VOICE,
+  prosody: { rate?: string; pitch?: string } = {},
 ): Promise<number> {
   mkdirSync(dirname(outPath), { recursive: true });
   const tts = new MsEdgeTTS();
   await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
-  const { audioStream } = tts.toStream(text, { rate: RATE, pitch: PITCH });
+  const { audioStream } = tts.toStream(text, {
+    rate: prosody.rate ?? RATE,
+    pitch: prosody.pitch ?? PITCH,
+  });
   await pipeline(audioStream, createWriteStream(outPath));
   const meta = await parseFile(outPath);
   return meta.format.duration ?? 0;

@@ -35,6 +35,7 @@ import { buildInstagramCaption, buildTikTokMetadata } from "./metadata";
 import { istanbulDate } from "./slot-guard";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
+import { buildStoryVoice } from "./story-voice";
 import type { Voiceover } from "../src/components/voiceover";
 
 const OUT_DIR = join(process.cwd(), "out", "tiktok");
@@ -95,6 +96,15 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
   if (v.extraProps) Object.assign(props, v.extraProps);
   props.theme = themeFor(day, "morning");
   if (voiceover) props.voiceover = voiceover;
+  if (v.category === "story") {
+    // Animasyonlu hikâye: iki sesli diyalog (render-rotation.ts ile aynı)
+    try {
+      const storyVoice = await buildStoryVoice(v.id);
+      if (storyVoice) props.voice = storyVoice;
+    } catch (e) {
+      console.error(`⚠️ Hikâye seslendirmesi atlandı: ${e instanceof Error ? e.message : e}`);
+    }
+  }
   if (process.env.TIKTOK_CLEAN !== "0") props.tiktokClean = true;
   const propsFile = join(tmpdir(), `pythia-tt-${Date.now()}.json`);
   writeFileSync(propsFile, JSON.stringify(props));
