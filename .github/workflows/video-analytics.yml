@@ -60,6 +60,12 @@ jobs:
           YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
           YT_CHANNEL_HANDLE: ${{ vars.YT_CHANNEL_HANDLE }}
         run: npm run analytics:collect
+      - name: IG erişim kırılımı (takipçi / takipçi dışı)
+        # Hesap düzeyi dağıtım teşhisi; yalnız okur, annotation yazar. Hata = uyarı, job yeşil.
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: npm run verify:reach && npm run analytics:reach
       - name: Raporu ve yeni ölçümleri sakla
         if: always()
         continue-on-error: true
