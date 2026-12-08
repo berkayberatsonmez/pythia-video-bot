@@ -184,6 +184,15 @@ async function main() {
           e instanceof Error ? e.message : e,
         );
       }
+      // Actions günlüğü bu oturumdan okunamıyor; sonucu annotation olarak da yaz
+      // (görünür ölçüm: sessize düşen hikâye check-run'da uyarı olarak çıkar).
+      if (process.env.GITHUB_ACTIONS) {
+        console.log(
+          storyVoice
+            ? `::notice title=Hikâye seslendirmesi::story/${v.id} iki sesle seslendirildi`
+            : `::warning title=Hikâye seslendirmesi::story/${v.id} SESSİZ render edildi (TTS alınamadı)`,
+        );
+      }
     }
     const path = renderOne(v, voiceover, storyVoice);
     rendered.push({ v, path });
