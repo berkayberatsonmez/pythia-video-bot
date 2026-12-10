@@ -34,6 +34,11 @@ import {
   type Event,
 } from "./analytics/ledger";
 import { buildReport, windowSnapshot } from "./analytics/report";
+import { hookFor } from "./analytics/hook";
+import { buildHookRows } from "./analytics/hook-report";
+import { NAME_HOOKS, nameHookIndex } from "../src/data/name-hooks";
+import { NAMES } from "../src/data/names";
+import { STORY_SCRIPTS } from "../src/data/story-scripts";
 import {
   ApiReadError,
   createCollector,
@@ -917,6 +922,39 @@ async function main() {
     );
     assert.ok(report.includes("| 1 | 1 | 100 | 1 | 1000 |"));
     assert.ok(buildReport([]).includes("Henüz kayıt yok"));
+    // Kanca kimliği: kararlı, geriye uyumlu (props'a isteğe bağlı alan), rapor gruplar.
+    {
+      const nid = NAMES[0].id;
+      const h1 = hookFor("name", "name", nid);
+      assert.equal(h1?.hookId, `name:h${nameHookIndex(nid)}`);
+      assert.equal(h1?.hookText.includes("["), false);
+      assert.equal(hookFor("name", "name", nid)?.hookId, h1?.hookId, "kararlı");
+      assert.ok(NAME_HOOKS.length >= 4);
+      const st = hookFor("story", "story", STORY_SCRIPTS[0].id);
+      assert.match(st?.hookId ?? "", /^story:[0-9a-f]{8}$/);
+      assert.equal(hookFor("tarot", "tarot", "x", "Merhaba [dünya]")?.hookId, hookFor("tarot", "tarot", "y", "merhaba dünya")?.hookId);
+      assert.equal(hookFor("tarot", "tarot", "x"), undefined);
+      const pc = publicationContent("instagram", "name", nid);
+      assert.equal(pc.props?.hookId, h1?.hookId);
+      assert.ok(pc.props?.topical, "mevcut props korunur");
+      const now = Date.parse("2026-10-10T12:00:00Z");
+      const mk = (id: string, hookId: string | undefined, views: number, watchMs: number): Event[] => {
+        const base = {
+          schema: 1 as const, runId: "t", platform: "instagram" as const, provider: "instagram" as const,
+          attemptId: `a-${id}`, platformId: id,
+          content: { contentId: id, format: "name", title: id, props: hookId ? { hookId, hookText: "t" } : undefined },
+        };
+        return [
+          { ...base, eventId: `p-${id}`, at: "2026-10-05T10:00:00Z", kind: "publication", state: "published" },
+          { ...base, eventId: `s-${id}`, at: "2026-10-06T10:00:00Z", kind: "snapshot", state: "published", metrics: { ...emptyMetrics(), views, avgWatchTimeMs: watchMs } },
+        ] as Event[];
+      };
+      const rows = buildHookRows([...mk("1", "name:h0", 100, 4000), ...mk("2", "name:h0", 300, 6000), ...mk("3", undefined, 50, 1000)], now, 14);
+      const r0 = rows.find((r) => r.hookId === "name:h0");
+      assert.deepEqual([r0?.videos, r0?.medianViews, r0?.avgWatchSec, r0?.skipRate], [2, 200, 5, null]);
+      assert.ok(rows.some((r) => r.hookId === "(hookId yok)" && r.videos === 1));
+      assert.equal(buildHookRows([...mk("1", "name:h0", 1, 1)], now, 3).length, 0, "pencere dışı");
+    }
     console.log(
       "Analytics: journaling, retries, identity, provider states, partial metrics, credit budget, age-window reports, fail-soft scopes, YouTube RSS fallback, public-repo archive, secret guard and unchanged-publish-path passed.",
     );
