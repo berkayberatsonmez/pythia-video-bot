@@ -21,6 +21,7 @@ import {
 import { describeTopical, topicalHashtags, TAG_CAP } from "../topical";
 import { POOLS, type PoolKey } from "../rotation";
 import type { Content, Platform } from "./ledger";
+import { hookFor } from "./hook";
 
 export type ContentContext = Partial<
   Pick<Content, "slot" | "hook" | "props" | "durationSec" | "format">
@@ -69,6 +70,13 @@ export function publicationContent(
     if (T.trend) console.log(`::notice title=Pythia trend::${platform}: "${T.trend.title}" → ${T.trend.tag} (${T.trend.mode})`);
   } catch {
     /* günlük zenginleştirmesi yayını asla bozmaz */
+  }
+  // Kanca kimliği (hook.ts): hangi kanca metniyle çıktı → kanca raporu bunu gruplar.
+  try {
+    const h = hookFor(context.format || format, category, id, context.hook || hook);
+    if (h) props = { hookId: h.hookId, hookText: h.hookText, ...props };
+  } catch {
+    /* kanca kimliği yayını asla bozmaz */
   }
   return {
     ...context,

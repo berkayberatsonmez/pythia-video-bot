@@ -17,6 +17,7 @@ import {
 } from "./components/shared";
 import { NUMBERS } from "./data/numbers";
 import { getNameById } from "./data/names";
+import { NAME_HOOKS, nameHookIndex } from "./data/name-hooks";
 import { LETTER_VALUES, NUMBER_COMPAT, nameNumber } from "./data/name-number";
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -40,18 +41,8 @@ const SAFE: React.CSSProperties = {
   alignItems: "center",
 };
 
-/** Kanca metinleri — isim başına deterministik seçilir ([..] altın). */
-export const NAME_HOOKS: ((name: string) => string)[] = [
-  () => "Adındaki harfler senin\nhakkında [bir şey söylüyor.]",
-  () => "Bu hesabı yap,\n[sayın] kim olduğunu söylesin.",
-  () => "Adının gizli bir [sayısı] var.\nSeninki kaç?",
-  (n) => `Adı [${n}] olan birini\ntanıyor musun?`,
-];
-export function nameHookIndex(id: string): number {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h % NAME_HOOKS.length;
-}
+// Kanca metinleri src/data/name-hooks.ts'te (yayın analitiği de okur; Remotion'sız).
+export { NAME_HOOKS, nameHookIndex };
 
 // ─── Alt yazı tarzı büyük metin; [köşeli] kısımlar altın ─────────────────
 const Caption: React.FC<{ text: string; size?: number }> = ({ text, size = 84 }) => {
