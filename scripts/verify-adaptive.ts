@@ -25,6 +25,10 @@ async function run(){
      }
    }
  }
+ assert.equal(counts["youtube-dream"],7);
+ assert.equal(counts["tiktok-behavior"],3);
+ assert.equal(counts["tiktok-compat"],2);
+ assert.equal(counts["tiktok-dream"],2);
  console.log(counts);
  process.env.FORMAT_MODEL=JSON.stringify({youtube:[{from:startDay,scores:{test:3}}]});
  assert.equal(weightsAt("youtube",startDay)("test"),1.3);

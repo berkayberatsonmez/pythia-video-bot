@@ -110,7 +110,6 @@ const PYTHIA_CTA = [
   "📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji",
   "🌍 8 dilde, 175 ülkede",
   "Pythia’yı kanal profilinde bulabilirsin.",
-  "👇 Profil bio'da link",
   "",
 ];
 

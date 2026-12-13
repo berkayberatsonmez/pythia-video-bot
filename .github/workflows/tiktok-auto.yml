@@ -73,11 +73,11 @@ jobs:
       # seçim rotation.ts getVideosForDay(İstanbul günü)[0], tema/ses/seslendirme
       # render-rotation.ts ile aynı. SALT RENDER: IG/YT'ye yüklemez, slot-guard ve
       # yayın günlüğüne dokunmaz (IG sabah slotu etkilenmez). Çıktı: out/tiktok/.
-      - name: Bugünün IG sabah videosunu seç (aynı fonksiyon, aynı gün)
+      - name: TikTok için günlük içeriği seç
         id: pick
         run: npx tsx scripts/tiktok-rotation.ts --dry --github-output
 
-      - name: Render et + caption paketle (IG sabah ile aynı içerik)
+      - name: TikTok videosunu ve metnini hazırla
         id: pack
         run: |
           npx tsx scripts/tiktok-rotation.ts
