@@ -64,7 +64,8 @@
     "analytics:pull": "tsx scripts/analytics.ts pull",
     "analytics:collect": "tsx scripts/analytics.ts collect",
     "analytics:report": "tsx scripts/analytics.ts report",
-    "analytics:push": "tsx scripts/analytics.ts push"
+    "analytics:push": "tsx scripts/analytics.ts push",
+    "hooks:report": "tsx scripts/analytics/hook-report.ts"
   },
   "sideEffects": [
     "*.css"
