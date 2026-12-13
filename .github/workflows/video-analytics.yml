@@ -15,6 +15,7 @@ on:
         default: 0
 
 permissions:
+  actions: read
   contents: write # video-observability release'ine günlük asset'i yükler
 
 concurrency:
@@ -49,11 +50,20 @@ jobs:
             printf '%s' "$CREDS_B64" | base64 -d > scripts/credentials.json
             printf '%s' "$TOKEN_B64" | base64 -d > scripts/token.json
           fi
+      - name: Instagram token seç
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN_STORE_KEY: ${{ secrets.IG_TOKEN_STORE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ig-refresh.mjs resolve
+
       - name: Yayın durumlarını ve metrikleri oku
         # Okuma hataları (yetki, ağ, kota) snapshot'a kod olarak yazılır; ne olursa olsun job yeşil kalır.
         continue-on-error: true
         env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
           POSTPEER_API_KEY: ${{ secrets.POSTPEER_API_KEY }}
           POSTPEER_METRICS_BUDGET: ${{ inputs.postpeer_metrics_budget || 0 }}
           # YouTube OAuth'ta youtube.readonly yoksa herkese açık RSS'ten izlenme okunur (boşsa handle'dan çözülür)

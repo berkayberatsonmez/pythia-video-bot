@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -15,16 +16,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+      - name: Instagram token seç
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN_STORE_KEY: ${{ secrets.IG_TOKEN_STORE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ig-refresh.mjs resolve
+
       - name: /me + insights izni testi
         env:
-          T: ${{ secrets.IG_ACCESS_TOKEN }}
+          T: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
           EXPECTED: ${{ secrets.IG_USER_ID }}
         run: |
           set -u
           T="$(printf '%s' "$T" | tr -d '\r\n\357\273\277' | xargs)"
           echo "::add-mask::$T"
           if [ -z "$T" ]; then echo "::error::IG_ACCESS_TOKEN boş"; exit 1; fi
-          echo "::notice::token uzunluğu=${#T} başlangıç=${T:0:4}…"
           ME=$(curl -sS "https://graph.instagram.com/me?fields=user_id,username,account_type&access_token=$T")
           ERR=$(echo "$ME" | jq -c '.error // empty')
           if [ -n "$ERR" ]; then echo "::error::/me hatası: $ERR"; exit 1; fi

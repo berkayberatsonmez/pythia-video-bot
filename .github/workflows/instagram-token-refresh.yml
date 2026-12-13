@@ -1,0 +1,35 @@
+name: Instagram token yenileme
+on:
+  schedule:
+    - cron: "17 5 1,11,21 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ig-renew
+  cancel-in-progress: false
+jobs:
+  renew:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/ig-refresh.mjs test
+      - name: Hesabı ve depoyu doğrula, yalnızca zamanlanmış koşuda yenile
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN_STORE_KEY: ${{ secrets.IG_TOKEN_STORE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ig-refresh.mjs ${{ github.event_name == 'schedule' && 'refresh' || 'check' }}
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule'
+        with:
+          name: ig-renewed-v1
+          path: ${{ runner.temp }}/ig.enc
+          retention-days: 60
+          if-no-files-found: error
