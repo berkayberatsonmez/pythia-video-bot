@@ -16,6 +16,7 @@ import { themeFor, voiceFor } from "./variety";
 import { authorize, uploadVideoFile } from "./upload-youtube";
 import { postReelFromFile, recentPostTimestamps } from "./upload-instagram";
 import { slotSkipReason } from "./slot-guard";
+import { assessIgTokenLife } from "./igTokenLife";
 import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
@@ -149,6 +150,17 @@ async function main() {
   console.log(`   Mod: ${DO_UPLOAD ? `RENDER + UPLOAD (${PRIVACY})` : "sadece RENDER"}`);
   console.log("─".repeat(60));
 
+  // IG token ömrü — 60 günde ölür ve kullanımla TAZELENMEZ (9 Ara 2026'da öldü,
+  // 7 IG paylaşımı düştü). RENDER'DAN ÖNCE raporla. Akış bilerek DURDURULMAZ:
+  // IG arızası YouTube'u susturmamalı. Karar saf (assessIgTokenLife), ağ çağrısı YOK.
+  if (DO_INSTAGRAM) {
+    const raw = (process.env.IG_TOKEN_EXPIRES_AT || "").trim();
+    const parsed = raw ? Date.parse(raw) : NaN;
+    const life = assessIgTokenLife(Number.isFinite(parsed) ? parsed : null, Date.now());
+    const icon = { ok: "🔑", warn: "⚠️", expired: "⛔", unknown: "❔" }[life.level];
+    console.log(`   ${icon} ${life.message}`);
+  }
+
   // 1) Render
   const rendered: { v: SelectedVideo; path: string }[] = [];
   for (const v of picks) {
@@ -279,7 +291,7 @@ async function main() {
 /** Annotation için: sırları maskele, satır sonlarını kaldır, uzunluğu sınırla. */
 function redactForAnnotation(s: string): string {
   let out = String(s);
-  for (const k of ["IG_ACCESS_TOKEN", "POSTPEER_API_KEY", "TIKTOK_CLIENT_SECRET", "GH_TOKEN"]) {
+  for (const k of ["IG_ACCESS_TOKEN", "IG_TOKEN_RESOLVED", "POSTPEER_API_KEY", "TIKTOK_CLIENT_SECRET", "GH_TOKEN"]) {
     const v = (process.env[k] || "").trim();
     if (v.length >= 8) out = out.split(v).join("***");
   }

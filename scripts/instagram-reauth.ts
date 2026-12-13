@@ -13,6 +13,10 @@
 //   2) (tarayıcıda izin ver → redirect ?code=... → adres çubuğunu kopyala)
 //   3) npx tsx scripts/instagram-reauth.ts 'KOD_VEYA_URL'  → uzun ömürlü token + secret
 //
+// NOT: 60 günlük token'ın OTOMATİK yenilemesi bu betik değil instagram-token.ts
+// (ig:check / ig:refresh / ig:token) + instagram-token-refresh.yml'dir. Bu betik
+// yalnız İZİN KAPSAMI değişince (OAuth kodu) tam yeniden yetkilendirme içindir.
+//
 // ÖN KOŞUL (Meta App Dashboard → Instagram → API setup with Instagram login):
 //   • IG_APP_ID ve IG_APP_SECRET env olarak verilmeli
 //   • Redirect URI panelde KAYITLI olmalı (aşağıdaki REDIRECT ile birebir aynı)
@@ -158,6 +162,17 @@ async function exchange(rawCode: string): Promise<void> {
     process.exit(1);
   }
   console.log("   ✓ IG_ACCESS_TOKEN güncellendi");
+
+  // Son kullanma anı (gizli değil) → IG_TOKEN_EXPIRES_AT variable'ı: erken uyarı
+  // ve token seçimi (ig-token-resolve.ts) buradan okur. Yazılamazsa koşuyu KIRMA.
+  const secs = Number(longJson.expires_in);
+  if (Number.isFinite(secs) && secs > 0) {
+    const iso = new Date(Date.now() + secs * 1000).toISOString();
+    const v = spawnSync("gh", ["variable", "set", "IG_TOKEN_EXPIRES_AT", "--body", iso, "--repo", REPO], {
+      stdio: ["ignore", "ignore", "inherit"],
+    });
+    console.log(v.status === 0 ? `   ✓ IG_TOKEN_EXPIRES_AT = ${iso}` : "   ⚠️  IG_TOKEN_EXPIRES_AT yazılamadı (variables:write?)");
+  }
   console.log("\n🎉 BİTTİ! Şimdi 'Pythia IG Yorum Yanıtla' workflow'unu debug modda çalıştır.");
 }
 

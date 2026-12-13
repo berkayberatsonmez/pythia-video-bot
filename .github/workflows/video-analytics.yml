@@ -36,6 +36,19 @@ jobs:
       - name: Bağımlılıklar
         id: deps
         run: npm ci
+      # Şifreli depodaki token secret'tan geç bitiyorsa IG_TOKEN_RESOLVED olarak verir
+      # (bkz. scripts/igTokenStore.ts; public repoda depo kapalı → hep secret); tüketici
+      # adım env'i açıkça seçer. Yayını ASLA durdurmaz.
+      - name: IG token çöz (şifreli depo ↔ secret)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ vars.IG_TOKEN_EXPIRES_AT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SECRETS_ADMIN_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: npx tsx scripts/ig-token-resolve.ts
+
       - name: Kayıt ve rapor testleri
         run: npm run verify:analytics
       - name: Arşivi indir
@@ -53,7 +66,9 @@ jobs:
         # Okuma hataları (yetki, ağ, kota) snapshot'a kod olarak yazılır; ne olursa olsun job yeşil kalır.
         continue-on-error: true
         env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # "IG token çöz" adımı daha geç bitenini IG_TOKEN_RESOLVED'e koyar; yoksa secret.
+          IG_ACCESS_TOKEN: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ env.IG_TOKEN_EXPIRES_RESOLVED || vars.IG_TOKEN_EXPIRES_AT }}
           POSTPEER_API_KEY: ${{ secrets.POSTPEER_API_KEY }}
           POSTPEER_METRICS_BUDGET: ${{ inputs.postpeer_metrics_budget || 0 }}
           # YouTube OAuth'ta youtube.readonly yoksa herkese açık RSS'ten izlenme okunur (boşsa handle'dan çözülür)
