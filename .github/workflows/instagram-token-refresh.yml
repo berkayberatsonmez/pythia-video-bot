@@ -1,0 +1,70 @@
+name: Instagram Token Yenileme
+
+# IG Login API token'ı 60 GÜNDE ölür ve kullanımla tazelenmez — ölmeden
+# refresh_access_token çağrılmazsa IG hattı sessizce durur (9 Ara 2026: token
+# öldü, 9–12 Ara arası 7 IG paylaşımı düştü). Bu workflow o çağrıyı üstlenir.
+#
+# Ayda 3 DENEME (1/11/21): iki deneme arası en fazla 11 gün, yani tek bir
+# başarısız koşu 60 günlük ömrü tüketmez. Bilerek "ayda bir" değil.
+#
+# GEREKEN: SECRETS_ADMIN_TOKEN = bu depoda Secrets(read+write) + Variables(read+write)
+# yetkili fine-grained PAT (workflow'un GITHUB_TOKEN'ı secret YAZAMAZ).
+#
+# PYTHIA FARKI: bu depo PUBLIC → Conveyor'daki şifreli release asset deposu
+# (ig-token-store) burada KAPALI (public release'e token konmaz; scripts/igTokenStore.ts).
+# Yani PAT'te Secrets:write YOKSA yenilenen token kaydedilemez ve iş AÇIKÇA kırılır.
+# SECRETS_ADMIN_TOKEN hiç yoksa da açıkça kırılır.
+
+on:
+  schedule:
+    - cron: "17 5 1,11,21 * *" # TR 08:17
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-token-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Guard testleri (token ömrü kararı)
+        run: npm run verify:guards
+
+      - name: Token deposu testleri (şifre, seçim, düşüş yolları)
+        run: npm run verify:tokenstore
+
+      - name: PAT var mı? (yoksa yenileme İMKÂNSIZ — açıkça kır)
+        env:
+          ADMIN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$ADMIN" ]; then
+            echo "::error::SECRETS_ADMIN_TOKEN tanımsız — token yenilenemez."
+            echo "Fine-grained PAT üret (bu depo: Secrets read+write, Variables read+write)"
+            echo "ve SECRETS_ADMIN_TOKEN secret'ı olarak ekle."
+            exit 1
+          fi
+
+      - name: Token'ı yenile ve secret'ı güncelle
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ vars.IG_TOKEN_EXPIRES_AT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          # gh secret/variable bu PAT ile yazılır — GITHUB_TOKEN secret yazamaz.
+          GH_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+          # Şifreli depo (yalnız PRIVATE depoda devrede) GITHUB_TOKEN ile; ayrıca şifre anahtarı.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SECRETS_ADMIN_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: npx tsx scripts/instagram-token.ts --refresh

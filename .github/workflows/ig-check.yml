@@ -15,16 +15,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Bağımlılıkları kur
+        run: npm ci
+      # Şifreli depodaki token secret'tan geç bitiyorsa IG_TOKEN_RESOLVED olarak verir
+      # (bkz. scripts/igTokenStore.ts; public repoda depo kapalı → hep secret); tüketici
+      # adım env'i açıkça seçer. Yayını ASLA durdurmaz.
+      - name: IG token çöz (şifreli depo ↔ secret)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ vars.IG_TOKEN_EXPIRES_AT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SECRETS_ADMIN_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: npx tsx scripts/ig-token-resolve.ts
+
       - name: /me + insights izni testi
         env:
-          T: ${{ secrets.IG_ACCESS_TOKEN }}
+          # Günlük yayınla AYNI seçim: çözülmüş token varsa o, yoksa secret.
+          T: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
+          EXPIRES: ${{ env.IG_TOKEN_EXPIRES_RESOLVED || vars.IG_TOKEN_EXPIRES_AT }}
           EXPECTED: ${{ secrets.IG_USER_ID }}
         run: |
           set -u
           T="$(printf '%s' "$T" | tr -d '\r\n\357\273\277' | xargs)"
           echo "::add-mask::$T"
           if [ -z "$T" ]; then echo "::error::IG_ACCESS_TOKEN boş"; exit 1; fi
-          echo "::notice::token uzunluğu=${#T} başlangıç=${T:0:4}…"
+          echo "::notice::token uzunluğu=${#T} başlangıç=${T:0:4}… bitiş=${EXPIRES:-bilinmiyor}"
           ME=$(curl -sS "https://graph.instagram.com/me?fields=user_id,username,account_type&access_token=$T")
           ERR=$(echo "$ME" | jq -c '.error // empty')
           if [ -n "$ERR" ]; then echo "::error::/me hatası: $ERR"; exit 1; fi

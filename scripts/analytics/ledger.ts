@@ -94,6 +94,7 @@ export const localJournal = () => join(ledgerDir(), "events.jsonl");
 // kalıpları satırda geçiyorsa kayıt YAZILMAZ (throw → çağıran yutar).
 const SECRET_ENV = [
   "IG_ACCESS_TOKEN",
+  "IG_TOKEN_RESOLVED",
   "POSTPEER_API_KEY",
   "POSTPEER_ACCOUNT_ID",
   "GOOGLE_TOKEN_B64",

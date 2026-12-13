@@ -57,6 +57,19 @@ jobs:
         id: deps
         run: npm ci
 
+      # Şifreli depodaki token secret'tan geç bitiyorsa IG_TOKEN_RESOLVED olarak verir
+      # (bkz. scripts/igTokenStore.ts; public repoda depo kapalı → hep secret); tüketici
+      # adım env'i açıkça seçer. Yayını ASLA durdurmaz.
+      - name: IG token çöz (şifreli depo ↔ secret)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ vars.IG_TOKEN_EXPIRES_AT }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SECRETS_ADMIN_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: npx tsx scripts/ig-token-resolve.ts
+
       - name: Remotion tarayıcısını hazırla
         run: npx remotion browser ensure
 
@@ -88,7 +101,9 @@ jobs:
 
       - name: Render + yükle (YouTube zamanlı + Instagram Reels)
         env:
-          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          # "IG token çöz" adımı daha geç bitenini IG_TOKEN_RESOLVED'e koyar; yoksa secret.
+          IG_ACCESS_TOKEN: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_EXPIRES_AT: ${{ env.IG_TOKEN_EXPIRES_RESOLVED || vars.IG_TOKEN_EXPIRES_AT }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
