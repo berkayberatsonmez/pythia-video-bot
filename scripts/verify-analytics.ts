@@ -671,8 +671,8 @@ async function main() {
       }) + "\n",
     );
     const cli = spawnSync(
-      join(process.cwd(), "node_modules", ".bin", "tsx"),
-      [join(process.cwd(), "scripts", "analytics.ts"), "collect"],
+      process.execPath,
+      [join(process.cwd(), "node_modules", "tsx", "dist", "cli.mjs"),join(process.cwd(), "scripts", "analytics.ts"), "collect"],
       {
         cwd: cliDir, // scripts/token.json yok → youtube_credentials_missing
         env: { ...process.env, ANALYTICS_DIR: cliLedger, YT_RSS_FALLBACK: "0" }, // ağsız, deterministik
@@ -879,7 +879,7 @@ async function main() {
     const shim = mkdtempSync(join(tmpdir(), "pythia-gh-shim-"));
     writeFileSync(join(shim, "gh"), "#!/bin/sh\nexit 1\n");
     chmodSync(join(shim, "gh"), 0o755);
-    process.env.PATH = `${shim}:${saved.path}`;
+    process.env.PATH = shim; // No fallback to a real GitHub CLI on Windows or Unix.
     globalThis.fetch = (async () =>
       new Response(JSON.stringify({ data: [] }))) as typeof fetch;
     await assert.rejects(

@@ -8,6 +8,7 @@ on:
     # GitHub cron'u bu repoda ~4-5 saat gecikiyor (garip dakika bile çözmedi).
     # IG için DAKİK zamanlama: cron-job.org → repository_dispatch (aşağıda).
     # Aşağıdaki cron'lar YEDEK — geç de olsa atsınlar; dedup mükerreri engeller.
+    - cron: "41 17 * * *" # Ertesi gün için ön yükleme
     - cron: "41 3 * * *" # YouTube (1 video/gün, sabah slot — server-side 13:00 yayınlar)
     - cron: "7 10 * * *" # IG sabah (yedek)
     - cron: "7 18 * * *" # IG akşam (yedek)
@@ -29,6 +30,14 @@ on:
 permissions:
   actions: read
   contents: write # gh release (IG video hosting) için gerekli
+
+concurrency:
+  group: daily-${{ github.event.action || github.event.schedule || inputs.mode }}
+  cancel-in-progress: false
+env:
+  SLOT_GUARD: "1"
+  FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
+  ADAPTIVE: ${{ vars.ADAPTIVE || '1' }}
 
 jobs:
   daily:
@@ -118,7 +127,7 @@ jobs:
             SCHED="${{ github.event.schedule }}"
             echo "▶ Zamanlı (GitHub cron, yedek): $SCHED"
             case "$SCHED" in
-              "41 3 * * *") npm run rotation -- --upload --slot morning ;; # YT 1/gün (retention)
+              "41 3 * * *"|"41 17 * * *") npm run rotation -- --upload --slot morning ;; # YT 1/gün (retention)
               "7 10 * * *") npm run rotation -- --instagram --slot morning --backup ;; # slot-guard.ts
               "7 18 * * *") npm run rotation -- --instagram --slot evening --backup ;;
               *)            echo "⚠️ Bilinmeyen schedule ($SCHED) — atlanıyor" ;;

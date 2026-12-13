@@ -1,3 +1,5 @@
+import { target, taken, ytKey, igKey } from "./adaptive";
+import { checkInstagram } from "./upload-instagram";
 // ═══════════════════════════════════════════════════════════════════════════
 // render-rotation.ts — Bugünün 2 videosunu rotasyona göre render eder
 //
@@ -11,7 +13,7 @@ import { spawnSync } from "node:child_process";
 import { writeFileSync, unlinkSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { dayNumber, getTodaysVideos, type SelectedVideo } from "./rotation";
+import { getVideosForDay, dayNumber, getTodaysVideos, type SelectedVideo } from "./rotation";
 import { themeFor, voiceFor } from "./variety";
 import { authorize, uploadVideoFile } from "./upload-youtube";
 import { postReelFromFile, recentPostTimestamps } from "./upload-instagram";
@@ -115,6 +117,20 @@ function renderOne(
 }
 
 async function main() {
+  const started=Date.now();
+  const planned = target(started);
+  const guarded = process.env.SLOT_GUARD==="1" && !process.argv.includes("--preview");
+  const youtubeOnly = DO_UPLOAD && !DO_INSTAGRAM && !UPLOAD_NOW && SLOT_FILTER==="morning";
+  if (guarded && youtubeOnly && await taken(ytKey(planned.toISOString()))) {
+    console.log("YouTube slot already reserved", planned.toISOString());
+    return;
+  }
+  if (guarded && DO_INSTAGRAM) {
+    await checkInstagram();
+    if(SLOT_FILTER && await taken(igKey(SLOT_FILTER))) {
+      console.log("Instagram slot already reserved"); return;
+    }
+  }
   if (!existsSync(OUTPUT_DIR)) mkdirSync(OUTPUT_DIR, { recursive: true });
 
   // Upload hatalarını topla → job'ı KIRMIZIYA düşür. Eskiden her upload catch'i
@@ -123,7 +139,7 @@ async function main() {
   // (YouTube/IG) bir kez bile patlarsa çıkış kodu 1 olur, Actions kırmızı verir.
   const uploadErrors: string[] = [];
 
-  let picks = getTodaysVideos();
+  let picks = youtubeOnly ? getVideosForDay(Math.floor(planned.getTime()/86400000),"youtube") : getTodaysVideos();
   if (SLOT_FILTER) {
     picks = picks.filter((v) => v.slot === SLOT_FILTER);
     console.log(`🎯 Slot filtresi: ${SLOT_FILTER} → ${picks.length} video`);
@@ -133,10 +149,12 @@ async function main() {
   // cron dispatch'in attığı slotu ikinci bir videoyla tekrar atmaz.
   // Render'dan ÖNCE — TikTok drafts'ı da mükerrer olmasın, boşuna render da yok.
   if (DO_INSTAGRAM && (SLOT_FILTER === "morning" || SLOT_FILTER === "evening") && !process.env.IG_FORCE) {
+    const times = await recentPostTimestamps();
+    if (!times) throw Error("Cannot verify prior posts. No publication attempted.");
     const reason = slotSkipReason({
       slot: SLOT_FILTER,
       nowMs: Date.now(),
-      postTimestamps: await recentPostTimestamps(),
+      postTimestamps: times,
       backup: IS_BACKUP,
     });
     if (reason) {
@@ -200,7 +218,7 @@ async function main() {
     for (const { v, path } of rendered) {
       try {
         // Zamanlı mod: slot saatinde otomatik public. Hemen mod: PRIVACY ile şimdi.
-        const publishAt = UPLOAD_NOW ? undefined : slotPublishAt(v.slot);
+        const publishAt = UPLOAD_NOW ? undefined : youtubeOnly ? planned.toISOString() : slotPublishAt(v.slot);
         await uploadVideoFile(auth, path, v.category, v.id, PRIVACY, publishAt, {
           slot: v.slot,
           format: v.poolKey,
@@ -228,6 +246,7 @@ async function main() {
     console.log(`\n📸 Instagram Reels'e yükleniyor (anında yayın)...`);
     for (const { v, path } of rendered) {
       try {
+        if(guarded) process.env.IG_CURRENT_SLOT=igKey(v.slot,started);
         const mediaId = await postReelFromFile(path, v.category, v.id, "reels", {
           slot: v.slot,
           format: v.poolKey,

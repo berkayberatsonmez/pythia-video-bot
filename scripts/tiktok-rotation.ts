@@ -53,7 +53,7 @@ export function resolveDate(override?: string | null, nowMs = Date.now()): strin
 }
 
 export function pickMorning(date: string): SelectedVideo {
-  return getVideosForDay(dateToDay(date))[0];
+  return getVideosForDay(dateToDay(date),"tiktok")[0];
 }
 
 /** IG satırları TikTok'ta anlamsız: marka/“Link bio'da” bloğu. Gerisi (kanca, güncel satır, anlamlar,

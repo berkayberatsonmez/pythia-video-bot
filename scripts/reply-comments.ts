@@ -331,7 +331,9 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
   const limit = maxTotal();
   const uid = igUserId();
   const me = await igGet(uid, { fields: "username" });
-  const myName = String(me.username || "");
+  const myName = String(me.username || "").toLowerCase();
+  if(myName!=="pythiamystic") throw Error("Unexpected Instagram account");
+  let own=0, audience=0, answered=0, errors=0;
   if (debug) {
     // Token PARMAK IZI - token degil, hash. Secret gercekten degisti mi anlamak icin.
     const fp = createHash("sha256").update(token()).digest("hex").slice(0, 10);
@@ -400,7 +402,7 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
       );
     } catch (e) {
       console.log(`\n📸 ${m.id} [${poolName}] — comments_count=${count}`);
-      console.log(`  ⚠️  yorum ucu HATA verdi: ${e}`);
+      errors++; console.log(`  ⚠️  yorum okunamadı`);
       continue;
     }
 
@@ -409,6 +411,7 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
     );
 
     if (comments.length === 0) {
+      errors++;
       // Gönderide yorum VAR ama uç boş döndü → izin ya da alan sorunu.
       console.log(`  🚨 ${count} yorum olmasına rağmen uç BOŞ döndü.`);
       if (debug && !probed) {
@@ -425,50 +428,47 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
       const text = String(c.text || "");
       const user = String(c.username || "");
 
-      if (user === myName) continue; // kendi ilk yorumumuz (hashtag/CTA)
+      if(!user || !c.id){skipped++;continue;}
+      if (user.toLowerCase() === myName) {own++;continue;}
+      audience++; // kendi ilk yorumumuz (hashtag/CTA)
       if (tooOld(String(c.timestamp || ""))) continue; // aylık geçmiş yoruma yanıt tuhaf durur
 
       const alreadyReplied = (c.replies?.data ?? []).some(
-        (r: any) => String(r.username || "") === myName,
+        (r: any) => String(r.username || "").toLowerCase() === myName,
       );
-      if (alreadyReplied) continue;
+      if (alreadyReplied) {answered++;continue;}
+      if(c.replies?.paging?.next) {skipped++;continue;}
 
       if (onlyMentions(text)) continue; // yalnız @etiket ("@@", "@biri") — yanıtlanacak içerik yok
 
       const manual = manualReason(text);
       if (manual) {
         skipped++;
-        console.log(`  ⏭️  MANUEL @${user}: ${manual} → "${text.slice(0, 80)}"`);
+
         continue;
       }
 
       let message: string;
       if (!hasKey) {
-        console.log(`  💬 @${user}: "${text.slice(0, 80)}"`);
-        console.log(`     ↳ (yanıt üretilmedi — OPENAI_API_KEY yok)`);
         perMedia++;
         total++;
         continue;
       }
       const gen = await generateReply({ caption, category: poolName, comment: text, previous: madeHere });
       if (!gen.reply) {
-        console.log(`  ⚠️  @${user}: yanıt üretilemedi, atlandı (${gen.err})`);
+          errors++;
         continue;
       }
       message = gen.reply;
       madeHere.push(message);
 
-      if (dry) {
-        console.log(`  💬 @${user}: "${text.slice(0, 80)}"`);
-        console.log(`     ↳ ${message}`);
-      } else {
-        console.log(`  💬 @${user}: "${text.slice(0, 80)}"`);
-        console.log(`     ↳ ${message}`);
+      if (!dry) {
         try {
-          await igPost(`${c.id}/replies`, { message });
-          console.log(`  ✅ @${user} yanıtlandı`);
+          const receipt=await igPost(`${c.id}/replies`, { message });
+          if(!receipt?.id)throw Error("Missing reply ID");
+
         } catch (e) {
-          console.log(`  ❌ @${user} yanıtlanamadı: ${e}`);
+          errors++;
           continue;
         }
         await sleep(DELAY_MS);
@@ -479,6 +479,8 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
   }
 
   console.log(`\n🎯 ${dry ? "Gönderilecek" : "Gönderilen"} yanıt: ${total} · elle bırakılan: ${skipped}`);
+  console.log("Toplam",{own,audience,answered,errors});
+  if(errors) throw Error("Comment reads or replies incomplete. Check page authorization.");
 }
 
 if (require.main === module) {

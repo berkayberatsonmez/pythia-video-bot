@@ -1,3 +1,4 @@
+import { verifyAccount, reserve, istanbulDay } from "./adaptive";
 // ═══════════════════════════════════════════════════════════════════════════
 // upload-instagram.ts — Instagram Reels otomatik yayın (Instagram Login API)
 //
@@ -31,7 +32,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // ─── IG Graph API yardımcıları ───────────────────────────────────────────
 async function igPost(path: string, params: Record<string, string>): Promise<any> {
   const body = new URLSearchParams({ ...params, access_token: token() });
-  const res = await fetch(`${IG_BASE}/${path}`, { method: "POST", body });
+  const res = await fetch(`${IG_BASE}/${path}`, { method: "POST", body, signal:AbortSignal.timeout(60000) });
   const json: any = await res.json().catch(() => ({}));
   if (!res.ok || json?.error) {
     throw new Error(`IG POST ${path} → ${JSON.stringify(json?.error ?? json)}`);
@@ -39,9 +40,9 @@ async function igPost(path: string, params: Record<string, string>): Promise<any
   return json;
 }
 
-async function igGet(path: string, params: Record<string, string>): Promise<any> {
+export async function igGet(path: string, params: Record<string, string>): Promise<any> {
   const qs = new URLSearchParams({ ...params, access_token: token() });
-  const res = await fetch(`${IG_BASE}/${path}?${qs}`);
+  const res = await fetch(`${IG_BASE}/${path}?${qs}`,{signal:AbortSignal.timeout(18000)});
   const json: any = await res.json().catch(() => ({}));
   if (!res.ok || json?.error) {
     throw new Error(`IG GET ${path} → ${JSON.stringify(json?.error ?? json)}`);
@@ -87,9 +88,16 @@ async function alreadyPostedRecently(hookLine: string): Promise<boolean> {
 }
 
 /** Son gönderilerin zaman damgaları (slot koruması, slot-guard.ts); okunamazsa null. */
+export async function checkInstagram() {
+  const me = await igGet("me", {fields:"user_id,username"});
+  verifyAccount(me,"pythiamystic");
+  if(process.env.IG_USER_ID?.trim() && String(me.user_id)!==process.env.IG_USER_ID.trim())
+    throw Error("Instagram user ID mismatch");
+}
 export async function recentPostTimestamps(): Promise<string[] | null> {
   try {
     const res = await igGet("me/media", { fields: "timestamp", limit: "10" });
+    if(!Array.isArray(res.data)) return null;
     return (res.data || []).map((m: any) => String(m.timestamp ?? "")).filter(Boolean);
   } catch {
     return null;
@@ -154,7 +162,7 @@ export async function publishReel(
   };
   if (thumbOffsetMs != null) params.thumb_offset = String(thumbOffsetMs);
   const container = await igPost("me/media", params);
-  const creationId: string = container.id;
+  const creationId: string = container.id; if(!creationId)throw Error("Missing Instagram container ID");
 
   // 2) Video işlenene kadar bekle (poll, ~max 4 dk)
   console.log(`   ⏳ Video işleniyor (container ${creationId})...`);
@@ -175,7 +183,32 @@ export async function publishReel(
 
   // 3) Yayınla
   console.log(`   🚀 Yayınlanıyor...`);
-  const published = await igPost("me/media_publish", { creation_id: creationId });
+  const key = process.env.IG_CURRENT_SLOT;
+  if(key) {
+    if(!key.startsWith("instagram-"+istanbulDay()+"-"))throw Error("Instagram slot date changed while rendering");
+    await reserve(key);
+  }
+  const started=Date.now();
+  const published = await igPost("me/media_publish", { creation_id: creationId }).catch(async () => {
+    // Never resend after an ambiguous response. Require one exact, fresh match.
+    await sleep(5000);
+    const recent=await igGet("me/media",{fields:"id,timestamp,caption",limit:"5"});
+    const matches=(recent.data || []).filter((m:{timestamp:string;caption:string})=>
+      Date.parse(m.timestamp)>=started-30000 && m.caption===caption);
+    if(matches.length!==1) throw Error("Instagram publish unconfirmed. Inspect reserved slot.");
+    return matches[0];
+  });
+  if (!published.id) throw Error("Instagram returned no media ID");
+  let verified=false;
+  for(const delay of [1500,5000,12000]){
+    await sleep(delay);
+    const m=await igGet(String(published.id),{fields:"id,permalink"}).catch(()=>null);
+    if(m?.id===published.id && m?.permalink){
+      console.log("Instagram verified",m.id,m.permalink);
+      verified=true;break;
+    }
+  }
+  if(!verified)console.warn("::warning::Media ID received but permalink pending. Check analytics before retry.");
   return published.id;
 }
 

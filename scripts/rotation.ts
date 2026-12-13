@@ -1,3 +1,4 @@
+import { startDay, history, factor, themeHints, type Network } from "./adaptive";
 // ═══════════════════════════════════════════════════════════════════════════
 // rotation.ts — Stateless çok-kategorili rotasyon (CI uyumlu)
 //
@@ -547,6 +548,7 @@ export function createPlanner(
   start = PLANNER_START,
   nameFrom = NAME_POOL_FROM,
   storyFrom = STORY_POOL_FROM,
+  network?:Network,
 ) {
   const blockSlots = NO_REPEAT_DAYS * 2;
   const last = new Map<string, number>(); // öğe → son yayın slot no (gün*2+slot)
@@ -606,12 +608,13 @@ export function createPlanner(
   /** Pool'un en uzun süredir yayınlanmamış uygun öğesi (yoksa null); ayrılmış öğeler en sona. */
   const lru = (pool: PoolKey, slotNo: number, ignoreBlock = false): string | null => {
     const reserved = reservedOn(Math.floor(slotNo / 2));
+    const hot=network==="youtube" && pool==="dream"?themeHints(Math.floor(slotNo/2)):[];
     let best: string | null = null;
     let bestRank = Infinity;
     for (const id of POOLS[pool].ids) {
       if (!ignoreBlock && blocked(pool, id, slotNo)) continue;
       const at = last.get(itemKey(pool, id)) ?? -1e9;
-      const rank = at + (reserved.has(itemKey(pool, id)) ? 1e12 : 0);
+      const rank = at - (hot.includes(id)?2e9:0) + (reserved.has(itemKey(pool, id)) ? 1e12 : 0);
       if (rank < bestRank) {
         best = id;
         bestRank = rank;
@@ -646,13 +649,26 @@ export function createPlanner(
 
   const planDay = (d: number): PlannedDay => {
     const shares = sharesOn(d);
-    const ev = skyEventForDay(d);
-    const slots: ("morning" | "evening")[] = ev ? ["morning"] : ["morning", "evening"];
+    const age=d-startDay;
+    const single=network && network!=="instagram" && age>=0;
+    const ev=single?null:skyEventForDay(d);
+    const slots: ("morning" | "evening")[] = ev || single ? ["morning"] : ["morning", "evening"];
     const videos: SelectedVideo[] = [];
     let focus: string | undefined;
     let relaxed = 0;
     for (const slot of slots) {
       const slotNo = d * 2 + (slot === "morning" ? 0 : 1);
+      if(network && age>=0 && age<14){
+        const pilot:Record<Network,PoolKey[]>={
+          instagram:["compat","behavior","dream","compat","behavior","ranking","compat","dream","behavior","compat","zodiac","behavior","dream","compat"],
+          youtube:["dream","zodiac","dream","ranking","dream","zodiac","behavior","dream","zodiac","dream","compat","dream","zodiac","dream"],
+          tiktok:["behavior","compat","dream","behavior","dream","compat","behavior"]
+        };
+        const idx=network==="instagram"?(age%7)*2+Number((slot==="evening")!==(age>=7)):network==="youtube"?age:Math.floor(age/2);
+        const k=pilot[network][idx];
+        const id=lru(k,slotNo);
+        if(id && (single||prevPool!==k)) {videos.push(take(d,slot,k,id,shares));continue;}
+      }
       if (!focus) {
         const f = focusPick(d, slotNo);
         if (f) {
@@ -711,7 +727,25 @@ let defaultPlanner: ReturnType<typeof createPlanner> | null = null;
  * Verilen gün numarası (epoch'tan bu yana UTC gün) için sabah+akşam.
  * PLANNER_START öncesi: eski dizi (geçmiş yayınlar aynen). Sonrası: planlayıcı.
  */
-export function getVideosForDay(day: number): SelectedVideo[] {
+export function getVideosForDay(day: number, network: Network="instagram"): SelectedVideo[] {
+  if(process.env.ADAPTIVE==="1" && day>=startDay) {
+    const base:Record<PoolKey,number>={...POOL_WEIGHTS,story:4,...({
+      instagram:{compat:9,behavior:8,dream:7},
+      youtube:{dream:12,ranking:5,zodiac:4,behavior:4},
+      tiktok:{behavior:8,compat:7,manifest:5,dream:6}
+    }[network])};
+    const schedule=loadWeightSchedule().filter(r=>r.from<startDay);
+    schedule.push({from:startDay,weights:base});
+    const rows=history(network);
+    rows.forEach((row,i)=>{
+      const weights={...base};
+      for(const key of PLANNER_POOL_ORDER)weights[key]*=factor(row,key);
+      schedule.push({from:row.from,weights});
+      if(!rows[i+1]||rows[i+1].from>row.from+21)
+        schedule.push({from:row.from+21,weights:base});
+    });
+    return createPlanner(schedule,PLANNER_START,NAME_POOL_FROM,STORY_POOL_FROM,network).plan(day).videos;
+  }
   if (day < PLANNER_START) return legacyVideosForDay(day);
   defaultPlanner ??= createPlanner();
   return defaultPlanner.plan(day).videos;

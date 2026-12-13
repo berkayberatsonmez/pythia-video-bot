@@ -24,6 +24,9 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pythia-ig-replies
+  cancel-in-progress: false
 jobs:
   reply:
     runs-on: ubuntu-latest

@@ -109,7 +109,7 @@ const PYTHIA_CTA = [
   "",
   "📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji",
   "🌍 8 dilde, 175 ülkede",
-  "🎁 3 gün ücretsiz dene",
+  "Pythia’yı kanal profilinde bulabilirsin.",
   "👇 Profil bio'da link",
   "",
 ];
@@ -136,18 +136,19 @@ function clampTags(tags: string[]): string[] {
 }
 
 // ─── DREAM ───────────────────────────────────────────────────────────────
+function dreamQuery(name:string) {
+  const n=name.trim().toLocaleLowerCase("tr");
+  return "Rüyada "+(n==="diş düşmesi"?"dişlerin dökülmesi":/m[ae]k$/.test(n)?n:n+" görmek");
+}
 function dreamMeta(id: string, o?: MetaOpts): VideoMeta | null {
   const s = getSymbolById(id);
   if (!s) return null;
   const T = topicalFor("dream", id, o);
-  const upper = s.symbolNameUpper.replace(/\n/g, " ");
-  const title = leadTitle(
-    T.titleLead,
-    `Rüyanda ${upper} Gördüysen 🌙 Bilinçaltın Bu 3 Şeyi Söylüyor #shorts`,
-    (l) => `${l} Rüyanda ${upper} Gördüysen 🌙 Bilinçaltın Bu 3 Şeyi Söylüyor #shorts`,
-  );
+  const query=dreamQuery(s.symbolName);
+  const headline=query+" ne anlama gelir? 🌙 #shorts";
+  const title=leadTitle(T.titleLead,headline,l=>l+" "+headline);
   const desc = withTopicalLine([
-    `Rüyanda ${s.symbolName} gördüysen bilinçaltın bunu söylüyor 🌙`,
+    query+" • 3 olası yorum 🌙",
     "",
     ...s.meanings.map((m, i) => `${i + 1}️⃣ ${m.title}\n${m.desc.replace(/\n/g, " ")}`),
     "",
@@ -166,7 +167,7 @@ function dreamMeta(id: string, o?: MetaOpts): VideoMeta | null {
       ...T.keywords.slice(0, 2),
       "rüya tabiri",
       "rüya yorumu",
-      `rüyada ${s.symbolName} görmek`,
+      `${query.toLocaleLowerCase("tr")}`,
       s.symbolName,
       "rüya anlamı",
       "bilinçaltı",
@@ -789,7 +790,7 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
 
 const IG_BRAND = [
   "🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji",
-  "🎁 Profilde 3 gün ücretsiz · 👇 Link bio'da",
+  "📱 Pythia — bağlantı bio'da",
 ];
 
 function meaningsBlock(meanings: { title: string; desc: string }[]): string[] {
@@ -839,7 +840,7 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       const s = getSymbolById(id);
       if (!s) break;
       return igAssemble({
-        hook: `Rüyada ${s.symbolName} görmek ne demek? 🌙 Bilinçaltın söylüyor:`,
+        hook: `${dreamQuery(s.symbolName)} ne demek? 🌙 Üç olası yorum:`,
         body: meaningsBlock(s.meanings),
         reflection: `${s.questionBody.replace(/\n/g, " ")} — ${s.questionFooter}`,
         save: "Kaydet — sabah hatırla",
@@ -1134,7 +1135,7 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
       const s = getSymbolById(id);
       if (s)
         return asm(
-          `Rüyada ${s.symbolName} görmek ne demek?`,
+          `${dreamQuery(s.symbolName)} ne demek?`,
           `Çoğu kişi korkar ama bilinçaltın "${s.meanings[0].title}" diyor.`,
           "Seninki nasıldı? 👇",
         );

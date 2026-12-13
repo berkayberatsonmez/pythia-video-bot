@@ -117,7 +117,7 @@ const Hook: React.FC<{ symbolUpper: string; durFrames?: number }> = ({
 
   // Multi-line symbol name — eg "DİŞİN\nDÜŞTÜĞÜNÜ"
   const hasMultipleLines = symbolUpper.includes("\n");
-  const fontSize = hasMultipleLines ? 100 : 140;
+  const fontSize = Math.min(hasMultipleLines?100:140,Math.floor(1100/Math.max(...symbolUpper.split("\n").map(x=>x.length))));
 
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
@@ -138,7 +138,7 @@ const Hook: React.FC<{ symbolUpper: string; durFrames?: number }> = ({
             marginBottom: 24,
           }}
         >
-          RÜYANDA
+          RÜYADA
         </div>
         <div
           style={{
@@ -163,7 +163,7 @@ const Hook: React.FC<{ symbolUpper: string; durFrames?: number }> = ({
             marginTop: 24,
           }}
         >
-          GÖRDÜYSEN...
+          {/(MAK|MEK|DÖKÜLMESİ)$/.test(symbolUpper)?"NE ANLAMA GELİR?":"GÖRMEK NE DEMEK?"}
         </div>
       </div>
     </AbsoluteFill>
@@ -472,7 +472,7 @@ export const DreamSymbolVideo: React.FC<DreamSymbolVideoProps> = ({
 
       {/* Hook */}
       <Sequence durationInFrames={g.hook.dur} layout="none">
-        <Hook symbolUpper={symbol.symbolNameUpper} durFrames={g.hook.dur} />
+        <Hook symbolUpper={symbol.symbolName==="diş düşmesi"?"DİŞ\nDÖKÜLMESİ":symbol.symbolName.toLocaleUpperCase("tr").replace(" ","\n")} durFrames={g.hook.dur} />
       </Sequence>
 
       {/* Symbol reveal */}

@@ -1,3 +1,4 @@
+import { reserve, ytKey } from "./adaptive";
 // ═══════════════════════════════════════════════════════════════════════════
 // upload-youtube.ts — YouTube Shorts otomatik upload
 //
@@ -167,12 +168,16 @@ async function sendVideoFile(
       : `   Gizlilik: ${privacy}`,
   );
 
+  if (publishAt) {
+    if (Date.parse(publishAt) < Date.now()+5*60000) throw Error("Scheduled time passed during render");
+    await reserve(ytKey(publishAt));
+  }
   const res = await youtube.videos.insert({
     part: ["snippet", "status"],
     requestBody: {
       snippet: {
         title: metadata.title,
-        description: metadata.description,
+        description: ("Pythia’yı kanal profilinden keşfet.\n\n" + metadata.description).slice(0,5000),
         tags: metadata.tags,
         categoryId: "22", // People & Blogs
         defaultLanguage: "tr",
@@ -186,6 +191,7 @@ async function sendVideoFile(
   });
 
   const videoId = res.data.id;
+  if (!videoId) throw Error("YouTube returned no ID. Inspect the reserved slot.");
   const url = `https://youtube.com/shorts/${videoId}`;
   console.log(`✅ Yüklendi: ${url}`);
   return url;
