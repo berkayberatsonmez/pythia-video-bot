@@ -89,6 +89,54 @@
         "angel": 1.75,
         "manifest": 1.75
       }
+    },
+    {
+      "from": "2026-12-17",
+      "computedAt": "2026-12-14",
+      "method": "ig snapshot, son 28 gün, ≥3 günlük; değer=ln(1+izlenme+10×(paylaşım+kaydetme)); shrinkage K=6; ağırlık=2×exp(skor−genel) ∈ [1,4], 0,25 adım",
+      "window": {
+        "from": "2026-11-16",
+        "to": "2026-12-14"
+      },
+      "samples": {
+        "angel": 2,
+        "behavior": 4,
+        "compat": 16,
+        "dream": 3,
+        "manifest": 3,
+        "name": 2,
+        "numerology": 2,
+        "ranking": 3,
+        "sky": 1,
+        "story": 1,
+        "tarot": 4,
+        "zodiac": 4
+      },
+      "geoMean": {
+        "angel": 153,
+        "behavior": 238,
+        "compat": 199,
+        "dream": 103,
+        "manifest": 106,
+        "name": 124,
+        "numerology": 153,
+        "ranking": 178,
+        "sky": 183,
+        "story": 146,
+        "tarot": 154,
+        "zodiac": 154
+      },
+      "weights": {
+        "dream": 1.75,
+        "tarot": 2,
+        "zodiac": 2,
+        "ranking": 2,
+        "behavior": 2.25,
+        "compat": 2.25,
+        "numerology": 2,
+        "angel": 2,
+        "manifest": 1.75
+      }
     }
   ]
 }
