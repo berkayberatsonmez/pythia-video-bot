@@ -1,0 +1,43 @@
+name: Yayın denetimi testi (yalnız okur)
+on:
+  push:
+    branches: [test/yayin-denetimi]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Token seç (okur)
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN_STORE_KEY: ${{ secrets.IG_TOKEN_STORE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ig-refresh.mjs resolve
+      - run: npm run analytics:pull
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: YouTube okuma kimliği
+        env:
+          CREDS_B64: ${{ secrets.GOOGLE_CREDENTIALS_B64 }}
+          TOKEN_B64: ${{ secrets.GOOGLE_TOKEN_B64 }}
+        run: |
+          [ -n "$CREDS_B64" ] && printf "%s" "$CREDS_B64" | base64 -d > scripts/credentials.json
+          [ -n "$TOKEN_B64" ] && printf "%s" "$TOKEN_B64" | base64 -d > scripts/token.json
+          true
+      - name: Denetim
+        env:
+          IG_ACCESS_TOKEN: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
+        run: npx tsx scripts/publish-audit.ts
