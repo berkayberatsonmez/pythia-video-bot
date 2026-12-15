@@ -80,7 +80,7 @@ for (const p of posts) {
   const fc = buildFirstComment(NEW_FORMAT_CATEGORY, id);
   const all = [ig, yt.title, yt.description, tt.line1, tt.caption, fc].join("\n");
   if (!ig.startsWith(p.entry.hook) || !/eğlence amaçlı/i.test(ig) || !yt.title.includes("Eğlence amaçlı")) textOk = false;
-  if (lintText(ig.split("\n").filter((l) => !l.startsWith("#") && !l.startsWith("*")).join("\n")).length) textOk = false;
+  if (lintText("ig", ig.split("\n").filter((l) => !l.startsWith("#") && !l.startsWith("*")).join("\n")).length) textOk = false;
   if (/bio|profil|link/i.test(all.replace(/linke/g, ""))) linkOk = false;
   if (!/App Store ve Google Play/.test(ig + yt.description)) linkOk = false;
 }
