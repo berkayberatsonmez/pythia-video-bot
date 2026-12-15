@@ -1,4 +1,5 @@
-import { target, taken, ytKey, igKey } from "./adaptive";
+import {finish} from "./finish";
+import { target, taken, ytKey, igKey, istanbulDay } from "./adaptive";
 import { checkInstagram } from "./upload-instagram";
 // ═══════════════════════════════════════════════════════════════════════════
 // render-rotation.ts — Bugünün 2 videosunu rotasyona göre render eder
@@ -168,7 +169,7 @@ async function main() {
   console.log("─".repeat(60));
 
   // 1) Render
-  const rendered: { v: SelectedVideo; path: string }[] = [];
+  const rendered: { v: SelectedVideo; path: string; spoken: boolean }[] = [];
   for (const v of picks) {
     // Seslendirme üret (başarısızsa sessiz fallback — videoyu bozma)
     let voiceover: Voiceover | null = null;
@@ -204,7 +205,7 @@ async function main() {
       }
     }
     const path = renderOne(v, voiceover, storyVoice);
-    rendered.push({ v, path });
+    rendered.push({ v, path, spoken: Boolean(voiceover || storyVoice) });
   }
 
   console.log(`\n✅ ${rendered.length} video render edildi.`);
@@ -215,11 +216,11 @@ async function main() {
       `\n📤 YouTube'a yükleniyor (${UPLOAD_NOW ? `hemen, ${PRIVACY}` : "zamanlı yayın"})...`,
     );
     const auth = await authorize();
-    for (const { v, path } of rendered) {
+    for (const { v, path, spoken } of rendered) {
       try {
         // Zamanlı mod: slot saatinde otomatik public. Hemen mod: PRIVACY ile şimdi.
         const publishAt = UPLOAD_NOW ? undefined : youtubeOnly ? planned.toISOString() : slotPublishAt(v.slot);
-        await uploadVideoFile(auth, path, v.category, v.id, PRIVACY, publishAt, {
+        await uploadVideoFile(auth, finish(path, "youtube", v.category, v.slot, publishAt ?? istanbulDay(started), spoken), v.category, v.id, PRIVACY, publishAt, {
           slot: v.slot,
           format: v.poolKey,
         });
@@ -244,10 +245,10 @@ async function main() {
   // 3) Instagram Reels (opsiyonel) — YouTube'dan bağımsız, anında yayın
   if (DO_INSTAGRAM) {
     console.log(`\n📸 Instagram Reels'e yükleniyor (anında yayın)...`);
-    for (const { v, path } of rendered) {
+    for (const { v, path, spoken } of rendered) {
       try {
         if(guarded) process.env.IG_CURRENT_SLOT=igKey(v.slot,started);
-        const mediaId = await postReelFromFile(path, v.category, v.id, "reels", {
+        const mediaId = await postReelFromFile(finish(path, "instagram", v.category, v.slot, istanbulDay(started), spoken), v.category, v.id, "reels", {
           slot: v.slot,
           format: v.poolKey,
         });
@@ -268,8 +269,8 @@ async function main() {
   //    inbox upload caption set etmez → telefondan yayınlarken yapıştırılır.
   if (DO_TIKTOK) {
     console.log(`\n🎵 TikTok drafts'a yükleniyor...`);
-    for (const { v, path } of rendered) {
-      const pid = await postToTikTokFromFile(path, v.category, v.id, v.slot);
+    for (const { v, path, spoken } of rendered) {
+      const pid = await postToTikTokFromFile(finish(path, "tiktok", v.category, v.slot, istanbulDay(started), spoken), v.category, v.id, v.slot);
       if (pid) {
         console.log(`   ✅ ${v.label} → TikTok drafts (publish_id ${pid})`);
       } else {

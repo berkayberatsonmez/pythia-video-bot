@@ -177,7 +177,7 @@ async function sendVideoFile(
     requestBody: {
       snippet: {
         title: metadata.title,
-        description: ("Pythia’yı kanal profilinden keşfet.\n\n" + metadata.description).slice(0,5000),
+        description: (process.env.REEL_PLAY_URL ? "Android • "+process.env.REEL_PLAY_URL+"\n\n"+metadata.description : metadata.description).slice(0,5000),
         tags: metadata.tags,
         categoryId: "22", // People & Blogs
         defaultLanguage: "tr",

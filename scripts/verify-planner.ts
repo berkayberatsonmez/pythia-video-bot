@@ -114,9 +114,12 @@ const base = run(fileSched);
 invariants("dosyadaki ağırlıklar", base);
 check(JSON.stringify(run(fileSched).days) === JSON.stringify(base.days), "deterministik (iki ayrı planlayıcı aynı sonuç)");
 {
-  // Varsayılan planlayıcı (getVideosForDay) dosyadakiyle aynı.
+  // Compare the unmodified file-backed schedule in its own mode.
+  const previousMode=process.env.ADAPTIVE;
+  process.env.ADAPTIVE="0";
   let diff = 0;
   for (let i = 0; i < 60; i++) if (getVideosForDay(PLANNER_START + i).map(key).join() !== base.days[i].map(key).join()) diff++;
+  if(previousMode===undefined)delete process.env.ADAPTIVE; else process.env.ADAPTIVE=previousMode;
   check(diff === 0, "getVideosForDay = planlayıcı (60 gün)");
 }
 

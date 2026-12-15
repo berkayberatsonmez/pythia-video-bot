@@ -13,7 +13,7 @@ import { dirname } from "node:path";
 import { pipeline } from "node:stream/promises";
 
 export const TTS_VOICE = "tr-TR-EmelNeural";
-const RATE = "+22%"; // snappier — retention (izleyici 4.6sn'de kaçıyordu, tempo artır)
+const RATE = "+12%"; // snappier — retention (izleyici 4.6sn'de kaçıyordu, tempo artır)
 const PITCH = "+0Hz"; // doğal ton (kalın değil)
 
 /** Metni seslendirip outPath'e mp3 yazar; süreyi (saniye) döndürür. */
@@ -32,5 +32,6 @@ export async function synth(
   });
   await pipeline(audioStream, createWriteStream(outPath));
   const meta = await parseFile(outPath);
+  if(!meta.format.duration || meta.format.duration<0.15) throw Error("Empty speech");
   return meta.format.duration ?? 0;
 }

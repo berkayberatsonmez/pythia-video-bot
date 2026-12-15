@@ -33,6 +33,8 @@ import { themeFor, voiceFor } from "./variety";
 import { dateToDay } from "./sky-events";
 import { buildInstagramCaption, buildTikTokMetadata } from "./metadata";
 import { istanbulDate } from "./slot-guard";
+import {finish} from "./finish";
+import {renameSync} from "node:fs";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
 import { buildStoryVoice } from "./story-voice";
@@ -118,6 +120,8 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
     /* ignore */
   }
   if (r.status !== 0) throw new Error(`Render başarısız: ${v.category}/${v.id}`);
+  const final=finish(outPath,"tiktok",v.category,"morning",date,Boolean(voiceover || props.voice));
+  renameSync(final,outPath);
   return outPath;
 }
 

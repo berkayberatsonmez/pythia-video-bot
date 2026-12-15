@@ -1,0 +1,102 @@
+{
+  "dream0": [
+    "Emel",
+    "Rüyanın en net hatırladığın anı hangisi?"
+  ],
+  "dream1": [
+    "Emel",
+    "Rüyanda hissettiğin duyguyu hatırla."
+  ],
+  "dream2": [
+    "Emel",
+    "Aynı rüyayı iki kez gördün mü?"
+  ],
+  "tarot0": [
+    "Emel",
+    "İlk hangi ayrıntı dikkatini çekti?"
+  ],
+  "tarot1": [
+    "Emel",
+    "Bu kart sana kimi hatırlattı?"
+  ],
+  "number0": [
+    "Emel",
+    "Bu sayıyı en son nerede gördün?"
+  ],
+  "number1": [
+    "Emel",
+    "Aynı sayıya yine mi denk geldin?"
+  ],
+  "zodiac0": [
+    "Emel",
+    "Burcunu söylemeden kendini tarif edebilir misin?"
+  ],
+  "zodiac1": [
+    "Emel",
+    "Bu özelliklerden hangisi sana uyuyor?"
+  ],
+  "manifest0": [
+    "Emel",
+    "Bir an dur. Bugün kendin için ne istiyorsun?"
+  ],
+  "manifest1": [
+    "Emel",
+    "Bugün aklındaki tek bir dileği düşün."
+  ],
+  "ranking0": [
+    "Emel",
+    "Sence ilk sırada hangi burç var?"
+  ],
+  "ranking1": [
+    "Emel",
+    "Sıralamayı görmeden tahmin et."
+  ],
+  "behavior0": [
+    "Emel",
+    "Bu davranış sana kimi hatırlattı?"
+  ],
+  "behavior1": [
+    "Emel",
+    "Sence neden böyle davranıyor?"
+  ],
+  "compat0": [
+    "Emel",
+    "Bu ikili anlaşır mı, sence?"
+  ],
+  "compat1": [
+    "Emel",
+    "Bu iki burç yan yana gelirse ne olur?"
+  ],
+  "name0": [
+    "Emel",
+    "Bu isim sana kimi hatırlattı?"
+  ],
+  "name1": [
+    "Emel",
+    "İsminde en sevdiğin harf hangisi?"
+  ],
+  "story0": [
+    "Emel",
+    "Sen bu durumda ne yapardın?"
+  ],
+  "story1": [
+    "Emel",
+    "Bu konuşma sana da tanıdık geliyor mu?"
+  ],
+  "sky0": [
+    "Emel",
+    "Bugün gökyüzünde neler oluyor?"
+  ],
+  "sky1": [
+    "Emel",
+    "Bugün gökyüzünde ne değişti?"
+  ],
+  "finish0": [
+    "Emel",
+    "Sen nasıl yorumlardın?"
+  ],
+  "finish1": [
+    "Emel",
+    "En çok hangisi sana uydu?"
+  ]
+}

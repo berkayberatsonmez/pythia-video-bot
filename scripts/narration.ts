@@ -105,13 +105,16 @@ export function buildNarration(category: string, id: string): Narration | null {
       if (!s) return null;
       const intro = pick(
         [
-          `Rüyanda ${s.symbolName} gördüysen, bu bir tesadüf değil.`,
-          `Rüyanda ${s.symbolName} görmek aslında ne anlatıyor? Çoğu kişi yanlış biliyor.`,
-          `Dün gece rüyanda ${s.symbolName} gördüysen, bilinçaltın sana üç şey söylüyor.`,
+          `Rüyanda ${s.symbolName} gördün. Peki ne hissettin?`,
+          `Rüyanda ${s.symbolName} görmek aslında ne anlatıyor? Üç farklı yorumu var.`,
+          `Dün gece rüyanda ${s.symbolName} gördüysen, bu üç yorumdan hangisi sana yakın?`,
         ],
         id,
       );
-      return fromMeanings(intro, s.meanings, `Seninki nasıldı? ${CLOSE_CTA}`);
+      const focus=process.env.REEL_THEME;
+      const lead=focus==="repeat" ? `Rüyanda yine ${s.symbolName} mi gördün? Bu kez ne değişti?` :
+        focus==="emotion" ? `Rüyanda ${s.symbolName} gördüğünde korktun mu, rahatladın mı?` : intro;
+      return fromMeanings(lead, s.meanings, `Seninki nasıldı? ${CLOSE_CTA}`);
     }
     case "tarot": {
       const c = getTarotById(id);
@@ -120,7 +123,7 @@ export function buildNarration(category: string, id: string): Narration | null {
         [
           `Bugün kartın ${c.cardName} çıktı. Söyleyeceği şey hoşuna gitmeyebilir.`,
           `${c.cardName} kartını çektiysen, evren bugün seninle konuşuyor.`,
-          `Bu kart bugün yalan söylemiyor: ${c.cardName}.`,
+          `Bugün bu kart sana ne düşündürüyor? ${c.cardName}.`,
         ],
         id,
       );
