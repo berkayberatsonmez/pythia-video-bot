@@ -27,12 +27,19 @@ export const SceneBox: React.FC<{ children: React.ReactNode }> = ({ children }) 
 export const Person: React.FC<{ x: number; y: number; s?: number; fill?: string; stroke?: string; arms?: boolean; lean?: number; stride?: number }> = ({
   x, y, s = 1, fill = DARK, stroke = STROKE, arms = false, lean = 0, stride = 0,
 }) => (
-  <g transform={`translate(${x} ${y}) rotate(${lean}) scale(${s})`} stroke={stroke} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round">
-    <circle cx={0} cy={-64} r={21} fill={fill} />
-    <path d="M-24 -38 Q0 -50 24 -38 L28 28 L-28 28 Z" fill={fill} />
-    <path d={`M-12 26 L${-12 + stride} 84`} strokeWidth={17} fill="none" />
-    <path d={`M12 26 L${12 - stride} 84`} strokeWidth={17} fill="none" />
-    {arms && <path d="M-22 -30 L-92 -58 M22 -30 L92 -58" strokeWidth={13} fill="none" />}
+  // Tek renk dolu siluet; kontur yalnız koyu dolguda (arka plandan ayırmak için) kullanılır.
+  <g transform={`translate(${x} ${y}) rotate(${lean}) scale(${s})`} fill={fill === DARK ? stroke : fill} stroke={fill === DARK ? stroke : fill} strokeLinejoin="round" strokeLinecap="round">
+    <circle cx={0} cy={-70} r={22} stroke="none" />
+    <path d="M-19 -78 Q-26 -100 0 -97 Q28 -99 21 -72 Q12 -86 -19 -78 Z" stroke="none" />
+    <rect x={-7} y={-54} width={14} height={16} stroke="none" />
+    <path d="M-25 -32 Q-22 -43 0 -43 Q22 -43 25 -32 L19 4 L22 34 L-22 34 L-19 4 Z" strokeWidth={5} />
+    <path d={`M-11 30 Q${-12 + stride * 0.7} 58 ${-12 + stride} 92`} strokeWidth={19} fill="none" />
+    <path d={`M11 30 Q${12 - stride * 0.2} 58 ${12 - stride} 92`} strokeWidth={19} fill="none" />
+    {arms ? (
+      <path d="M-22 -32 Q-58 -36 -96 -60 M22 -32 Q58 -36 96 -60" strokeWidth={13} fill="none" />
+    ) : (
+      <path d="M-24 -32 Q-37 -4 -30 24 M24 -32 Q37 -4 30 24" strokeWidth={12} fill="none" />
+    )}
   </g>
 );
 
@@ -59,7 +66,7 @@ const Fly: React.FC<{ t: number }> = ({ t }) => {
       <rect x={0} y={760} width={1080} height={100} fill="#0a0518" />
       {Array.from({ length: 16 }, (_, i) => <rect key={i} x={mod(i * 90 - off * 1.4, 1200) - 60} y={720 + rnd(i, 5) * 40} width={60} height={110} fill="#150c30" />)}
       {Array.from({ length: 46 }, (_, i) => <circle key={i} cx={mod(i * 41 - off * 1.4, 1200) - 60} cy={775 + rnd(i, 9) * 70} r={3 + rnd(i, 4) * 3} fill={i % 3 ? GOLD : "#ffe9a8"} />)}
-      <Person x={540 + Math.sin(t * 1.6) * 40} y={720 - rise} s={1.5} arms lean={-12 + Math.sin(t * 2) * 4} stride={10} />
+      <Person x={540 + Math.sin(t * 1.6) * 40} y={720 - rise} s={2.1} arms lean={-12 + Math.sin(t * 2) * 4} stride={10} />
     </>
   );
 };

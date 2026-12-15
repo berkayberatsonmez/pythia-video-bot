@@ -40,7 +40,8 @@ function clean(s: string): string {
 
 const ORD = ["Birincisi", "İkincisi", "Üçüncüsü"];
 // NOT: "Paytia" = TTS'in "Pythia"yı doğru okuması için fonetik yazım (ekranda "Pythia").
-const CLOSE_CTA = "Devamı Paytia'da, profildeki linkte."; // kısa CTA (retention: sonu uzatma)
+// Profil bağlantısı doğrulanmadığı için kapanışta anılmaz.
+const CLOSE_CTA = "Devamı Paytia'da."; // kısa CTA (retention: sonu uzatma)
 
 // Konuşmayı kısa tut → ilk cümle (ekranda tam metin zaten görünüyor)
 function firstSentence(s: string): string {
@@ -191,7 +192,7 @@ export function buildNarration(category: string, id: string): Narration | null {
           `En çok hissedebilecek üç burç. ${c.affected.map((a) => `${a.signName}: ${a.line}`).join(" ")}`,
         ),
         m3: clean(`Sakin bir ipucu. ${c.tip}`),
-        close: clean(`${c.question} Günlük burç yorumunu Paytia'da oku, profildeki linkte.`),
+        close: clean(`${c.question} Günlük burç yorumunu Paytia'da oku.`),
       };
     }
     case "number": {
