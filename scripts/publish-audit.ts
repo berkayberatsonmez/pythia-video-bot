@@ -5,7 +5,7 @@
 //
 // Beklenen yayınlar mevcut rotasyon/zamanlama kurallarından çıkarılır
 // (Instagram: planlayıcının sabah/akşam yuvaları; YouTube: günde 1; TikTok:
-// tiktok-auto.yml "0 9 */2 * *" → ayın tek günleri) ve yayın günlüğü
+// tiktok-auto.yml "0 9 */2 * *" → ayın tek günleri, gecikme payıyla) ve yayın günlüğü
 // (out/analytics/events.jsonl) + okunabiliyorsa Instagram'ın gerçek listesiyle
 // karşılaştırılır. Sonuç türleri:
 //   var · eksik · mükerrer · doğrulanamadı
@@ -20,7 +20,7 @@ import { latestPublications, readEvents, type Event } from "./analytics/ledger";
 
 export type Plat = "instagram" | "youtube" | "tiktok";
 export type Slot = "morning" | "evening";
-export type RowState = "var" | "eksik" | "mükerrer" | "doğrulanamadı";
+export type RowState = "var" | "eksik" | "mükerrer" | "doğrulanamadı" | "gecikti";
 export type Row = { platform: Plat; slot: Slot | "gün"; state: RowState; note: string };
 
 const IST_MS = 3 * 3600 * 1000;
@@ -39,8 +39,23 @@ export type Expected = { platform: Plat; slot: Slot | "gün" }[];
 export function expectedFor(date: string, igSlots: Slot[]): Expected {
   const out: Expected = igSlots.map((slot) => ({ platform: "instagram" as const, slot }));
   out.push({ platform: "youtube", slot: "gün" });
-  if (Number(date.slice(8, 10)) % 2 === 1) out.push({ platform: "tiktok", slot: "gün" }); // "0 9 */2 * *"
+  out.push({ platform: "tiktok", slot: "gün" }); // hangi güne baktığı: tiktokWindow
   return out;
+}
+
+/**
+ * TikTok penceresi. Zamanlayıcı ayın TEK günleri 09:00 UTC'de kurulu (tiktok-auto.yml) ama GitHub onu bu
+ * depoda 13-17 saat geç başlatıyor (11, 13 Aralık 2026 ölçümü): yayın çoğu kez ERTESİ TR gününe düşer.
+ * O yüzden takvim gününe değil, son beklenen zamandan bir sonraki zamana kadar olan aralığa bakılır.
+ */
+export const TIKTOK_GRACE_MS = 30 * 3600 * 1000;
+export function tiktokWindow(date: string): { fromMs: number; toMs: number; day: string } {
+  const at = (ms: number) => Date.parse(new Date(ms).toISOString().slice(0, 10) + "T09:00:00Z");
+  let from = at(Date.parse(date + "T00:00:00Z"));
+  while (new Date(from).getUTCDate() % 2 === 0) from -= 86400000;
+  let to = from + 86400000;
+  while (new Date(to).getUTCDate() % 2 === 0) to += 86400000;
+  return { fromMs: from, toMs: to, day: new Date(from).toISOString().slice(0, 10) };
 }
 
 export type PlatformList = { ok: boolean; timestamps?: string[] };
@@ -49,6 +64,7 @@ export type Input = {
   expected: Expected;
   ledger: { ok: boolean; events: Event[] };
   lists: Partial<Record<Plat, PlatformList>>;
+  nowMs?: number; // gecikme payı için; verilmezse günün sonu + 1 gün
 };
 
 /** Olayın ait olduğu TR günü: zamanlanmış yayında publishAt, değilse publishedAt, değilse kayıt anı. */
@@ -64,9 +80,12 @@ const norm = (s: string | undefined) => (s ?? "").toLocaleLowerCase("tr").replac
 
 export function audit(i: Input): Row[] {
   const rows: Row[] = [];
+  const tw = tiktokWindow(i.date);
+  const nowMs = i.nowMs ?? Date.parse(i.date + "T00:00:00Z") + 2 * 86400000;
   const pubs = latestPublications(i.ledger.events).filter((e) => {
     const ms = eventMs(e);
-    return Number.isFinite(ms) && istDate(ms) === i.date;
+    if (!Number.isFinite(ms)) return false;
+    return e.platform === "tiktok" ? ms >= tw.fromMs && ms < tw.toMs : istDate(ms) === i.date;
   });
   for (const platform of ["instagram", "youtube", "tiktok"] as Plat[]) {
     const want = i.expected.filter((x) => x.platform === platform);
@@ -85,13 +104,18 @@ export function audit(i: Input): Row[] {
     }
     const dupContent = [...seen.values()].some((n) => n > 1);
 
+    // Platformun kendi listesi okunduysa günlükten üstündür: günlük "yayınlandı" dese de listede yoksa eksiktir.
+    if (listCount !== null && listCount < want.length && present.length >= want.length) {
+      rows.push({ platform, slot: "gün", state: "eksik", note: `günlükte ${present.length} kayıt var, platformda ${listCount} gönderi görünüyor` });
+      continue;
+    }
     for (const w of want) {
       const slotPresent = w.slot === "gün" ? present : present.filter((e) => eventSlot(e) === w.slot);
       const slotAmbiguous = w.slot === "gün" ? ambiguous : ambiguous.filter((e) => eventSlot(e) === w.slot);
       if (slotPresent.length > 1) {
         rows.push({ platform, slot: w.slot, state: "mükerrer", note: `aynı yuvada ${slotPresent.length} kayıt` });
       } else if (slotPresent.length === 1) {
-        rows.push({ platform, slot: w.slot, state: dupContent ? "mükerrer" : "var", note: dupContent ? "aynı başlık/içerik iki kez" : "günlükte var" });
+        rows.push({ platform, slot: w.slot, state: dupContent ? "mükerrer" : "var", note: dupContent ? "aynı başlık/içerik iki kez" : (listCount !== null ? "platformda görüldü" : platform === "tiktok" ? `günlükte var (${tw.day} yayını)` : "günlükte var, platformdan doğrulanmadı") });
       } else if (slotAmbiguous.length) {
         rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "deneme kaydı var, sonucu belirsiz" });
       } else if (listCount !== null && listCount >= want.length) {
@@ -100,6 +124,8 @@ export function audit(i: Input): Row[] {
         rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "yayın günlüğü okunamadı" });
       } else if (list && !list.ok) {
         rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "platform listesi okunamadı" });
+      } else if (platform === "tiktok" && !mine.some((e) => e.state === "failed") && nowMs - tw.fromMs < TIKTOK_GRACE_MS) {
+        rows.push({ platform, slot: w.slot, state: "gecikti", note: `${tw.day} yayını henüz başlamadı; GitHub zamanlayıcısı bu işi geç çalıştırıyor` });
       } else {
         const failed = mine.some((e) => e.state === "failed");
         rows.push({ platform, slot: w.slot, state: "eksik", note: failed ? "yayın denemesi başarısız" : "günlükte kayıt yok" });
@@ -118,7 +144,7 @@ export const exitCode = (rows: Row[]): number => (rows.some((r) => r.state === "
 
 const PLAT_TR: Record<Plat, string> = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
 const SLOT_TR: Record<string, string> = { morning: "sabah", evening: "akşam", gün: "gün" };
-const ICON: Record<RowState, string> = { var: "✅ var", eksik: "❌ eksik", mükerrer: "⚠️ mükerrer", doğrulanamadı: "❔ doğrulanamadı" };
+const ICON: Record<RowState, string> = { var: "✅ var", eksik: "❌ eksik", mükerrer: "⚠️ mükerrer", doğrulanamadı: "❔ doğrulanamadı", gecikti: "⏳ gecikti" };
 
 export function renderSummary(date: string, rows: Row[]): string {
   const lines = [
@@ -130,7 +156,7 @@ export function renderSummary(date: string, rows: Row[]): string {
     "",
   ];
   const n = (s: RowState) => rows.filter((r) => r.state === s).length;
-  lines.push(`Özet: ${n("var")} var · ${n("eksik")} eksik · ${n("mükerrer")} mükerrer · ${n("doğrulanamadı")} doğrulanamadı.`);
+  lines.push(`Özet: ${n("var")} var · ${n("eksik")} eksik · ${n("mükerrer")} mükerrer · ${n("doğrulanamadı")} doğrulanamadı · ${n("gecikti")} gecikti.`);
   if (n("doğrulanamadı")) lines.push("", "> Doğrulanamayanlar eksik sayılmadı; kaynak okunamadı. Yalnız okuma yapıldı, otomatik tekrar paylaşım yapılmadı.");
   if (exitCode(rows)) lines.push("", "> Eksik ya da mükerrer yayın var; iş kasıtlı olarak başarısız bitti (GitHub bildirimi). Otomatik yeniden paylaşım yapılmaz.");
   return lines.join("\n") + "\n";
@@ -167,7 +193,13 @@ async function main() {
       lists.instagram = { ok: false };
     }
   }
-  const rows = audit({ date, expected: expectedFor(date, igSlots), ledger, lists });
+  try {
+    // Herkese açık kanal akışı; videoyu gerçekten yayında gösterir.
+    const { getYoutubeFeed } = await import("./analytics/providers");
+    const feed = await getYoutubeFeed();
+    if (feed && feed.size) lists.youtube = { ok: true, timestamps: [...feed.values()].map((x) => x.publishedAt ?? "").filter(Boolean) };
+  } catch { /* okunamadı → yalnız günlük */ }
+  const rows = audit({ nowMs: Date.now(), date, expected: expectedFor(date, igSlots), ledger, lists });
   const md = renderSummary(date, rows);
   console.log(md);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
