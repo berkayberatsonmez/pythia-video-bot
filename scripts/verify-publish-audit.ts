@@ -1,7 +1,7 @@
 // verify-publish-audit.ts — günlük yayın denetimi birim testleri (ağ yok).
 import { readFileSync } from "node:fs";
 import type { Event } from "./analytics/ledger";
-import { audit, exitCode, expectedFor, renderSummary, yesterdayIst, type Input, type Row } from "./publish-audit";
+import { audit, exitCode, expectedFor, renderSummary, tiktokWindow, yesterdayIst, type Input, type Row } from "./publish-audit";
 
 let fail = 0;
 const check = (ok: boolean, msg: string) => {
@@ -27,7 +27,18 @@ const full = [
 ];
 let rows = audit(base(full));
 check(rows.length === 4 && rows.every((r) => r.state === "var") && exitCode(rows) === 0, "her şey yerinde → 4 var, exit 0");
-check(expectedFor("2027-01-06", ["morning"]).length === 2 && expectedFor("2027-01-06", ["morning"]).every((x) => x.platform !== "tiktok"), "TikTok yalnız ayın tek günlerinde beklenir; tek IG yuvası");
+check(expectedFor("2027-01-06", ["morning"]).length === 3, "tek IG yuvası + YouTube + son beklenen TikTok");
+check(tiktokWindow("2027-01-06").day === "2027-01-05" && tiktokWindow("2027-01-05").day === "2027-01-05" && tiktokWindow("2027-02-01").day === "2027-02-01" && tiktokWindow("2027-01-31").toMs === Date.parse("2027-02-01T09:00:00Z"), "TikTok penceresi tek günden bir sonraki tek güne");
+{
+  const gec = full.map((e) => (e.platform === "tiktok" ? { ...e, at: "2027-01-06T01:57:00Z" } : e)); // GitHub 17 saat geç başlattı
+  check(state(audit(base(gec)), "tiktok", "gün") === "var", "ertesi güne sarkan TikTok → var (yanlış alarm yok)");
+  const yok = full.filter((e) => e.platform !== "tiktok");
+  const erken = audit(base(yok, { nowMs: Date.parse("2027-01-05T23:00:00Z") }));
+  check(state(erken, "tiktok", "gün") === "gecikti" && exitCode(erken) === 0, "30 saat dolmadan TikTok yok → gecikti, hata değil");
+  check(state(audit(base(yok, { nowMs: Date.parse("2027-01-07T07:37:00Z") })), "tiktok", "gün") === "eksik", "30 saat geçti, TikTok yok → eksik");
+  check(state(audit(base([...yok, ev("tiktok", { at: D + "T10:00:00Z", state: "failed" })], { nowMs: Date.parse("2027-01-05T12:00:00Z") })), "tiktok", "gün") === "eksik", "TikTok denemesi başarısız → beklemeden eksik");
+  check(audit(base(full, { lists: { youtube: { ok: true, timestamps: [] } } })).some((r) => r.platform === "youtube" && r.state === "eksik"), "günlük 'yayınlandı' diyor ama platformda yok → eksik");
+}
 check(yesterdayIst(Date.parse("2027-01-06T00:30:00Z")) === "2027-01-05" && yesterdayIst(Date.parse("2027-01-05T21:30:00Z")) === "2027-01-05", "dün = TR günü (UTC+3)");
 
 rows = audit(base(full.filter((e) => e.content.slot !== "evening")));
