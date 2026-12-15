@@ -35,9 +35,8 @@ def scan(token,app):
     return k if votes[k]>=2 and list(votes.values()).count(votes[k])==1 else None
 if __name__=='__main__':
     try:
-        creds=json.loads(base64.b64decode(os.environ['CLIENT_B64']))
-        client=creds.get('installed') or creds['web']
-        refresh=json.loads(base64.b64decode(os.environ['GRANT_B64']))['refresh_token']
+        client=json.loads(base64.b64decode(os.environ['TREND_READ_B64']))
+        refresh=client['refresh_token']
         token=read('https://oauth2.googleapis.com/token',dict(client_id=client['client_id'],client_secret=client['client_secret'],refresh_token=refresh,grant_type='refresh_token'))['access_token']
         cue=scan(token,APP)
         if cue and cue in CONFIG[APP][2]:

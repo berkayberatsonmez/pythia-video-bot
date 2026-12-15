@@ -55,8 +55,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 2
         env:
-          CLIENT_B64: ${{ secrets.GOOGLE_CREDENTIALS_B64 }}
-          GRANT_B64: ${{ secrets.GOOGLE_TOKEN_B64 }}
+          TREND_READ_B64: ${{ secrets.TREND_READ_B64 }}
         run: python3 scripts/scan-reels.py
 
       - name: Remotion tarayıcısını hazırla
