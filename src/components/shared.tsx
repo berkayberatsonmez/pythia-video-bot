@@ -490,3 +490,29 @@ export const LogoCta: React.FC<{ subtitle?: string }> = ({
     </AbsoluteFill>
   );
 };
+
+// ─── Eğlence notu — ESKİ kompozisyonlarda sürekli görünen küçük satır ──────
+// Kurallar: 1080 genişlikte ≥30px; düşük kontrast ama okunur; alt %20'nin
+// (y > 1536) ve sağ %12'nin (x > 950) DIŞINDA; altyazıyla (altta) çakışmaz.
+// Üst güvenli bölgede, ortalı. Yeni formatlara (src/new-formats) EKLENMEZ.
+export const ENTERTAINMENT_NOTE = "Eğlence amaçlı yorum";
+export const EntertainmentNote: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <div
+      style={{
+        position: "absolute",
+        top: 205,
+        left: 70,
+        width: 880, // sağ kenar x=950 (sağ %12'ye girmez)
+        textAlign: "center",
+        fontFamily: "Georgia, serif",
+        fontSize: 32,
+        letterSpacing: 1,
+        color: "rgba(255,255,255,0.58)",
+        textShadow: "0 1px 8px rgba(0,0,0,0.7)",
+      }}
+    >
+      {ENTERTAINMENT_NOTE}
+    </div>
+  </AbsoluteFill>
+);

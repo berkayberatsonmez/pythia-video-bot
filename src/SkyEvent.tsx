@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { BackgroundMusic, profileLinkOk } from "./components/shared";
+import { BackgroundMusic, EntertainmentNote, profileLinkOk } from "./components/shared";
 import { type Voiceover, getSegs, VoiceTrack } from "./components/voiceover";
 import type { SkyAccent, SkyCard } from "./data/sky-types";
 
@@ -484,6 +484,7 @@ export const SkyEvent: React.FC<SkyEventProps> = ({ sky, voiceover, tiktokClean 
     <AbsoluteFill style={{ background: BG }}>
       <Backdrop accent={sky.accent} retro={sky.kind.startsWith("retro") && sky.kind !== "retro-end"} />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       <Sequence durationInFrames={g.hook.dur} layout="none">

@@ -144,7 +144,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "Sakin. Önce şunu söyle: **ağrıyor** muydu?", emotion: "dusunceli" },
       { speaker: "insan", text: "Hayır… ama hepsi avucumdaydı!", emotion: "saskin" },
-      { speaker: "pi", text: "Ağrısızsa iş **diş hekiminde** değil, **kafanda**.", emotion: "mutlu" },
+      { speaker: "pi", text: "Ağrısızsa iş belki **diş hekiminde** değil, **kafandadır**.", emotion: "mutlu" },
     ],
     meaningIntro: "Diş rüyası genelde ağızla ilgili değildir.",
     meaningIndexes: [0, 2],
@@ -166,7 +166,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "Seni **ısırdı** mı, yoksa öylece bakıştınız mı?", emotion: "saskin" },
       { speaker: "insan", text: "Bakıştık. Çok uzun bakıştık.", emotion: "korkmus" },
-      { speaker: "pi", text: "Uzun bakışma iyidir. Yılan **değişimin** habercisi.", emotion: "mutlu" },
+      { speaker: "pi", text: "Uzun bakışma güzel sayılır. Yılan genelde **değişimle** anılır.", emotion: "mutlu" },
     ],
     meaningIntro: "Yılan her rüyada kötü haber değildir.",
     meaningIndexes: [0, 2],
@@ -188,7 +188,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "Güzel. **Yükseldin** mi, yoksa yere mi çakıldın?", emotion: "mutlu" },
       { speaker: "insan", text: "Yükseldim! Sonra alarm çaldı.", emotion: "saskin" },
-      { speaker: "pi", text: "Alarm her zaman en güzel yerde çalar. **Kural** bu.", emotion: "gulen" },
+      { speaker: "pi", text: "Alarm genelde en güzel yerde çalar. **Kural** bu.", emotion: "gulen" },
     ],
     meaningIntro: "Uçmak, rüyaların en sevilen kısmı.",
     meaningIndexes: [0, 1],
@@ -210,7 +210,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "O zıplamanın bir adı var: **uyku sarsıntısı**. Çok yaygın.", emotion: "dusunceli" },
       { speaker: "insan", text: "Yere çarpmadan uyandım ama!", emotion: "saskin" },
-      { speaker: "pi", text: "Herkes öyle uyanır. **Çarpma** kısmını rüyalar sansürler.", emotion: "mutlu" },
+      { speaker: "pi", text: "Çoğu kişi öyle uyanır. **Çarpma** kısmını rüyalar sansürler.", emotion: "mutlu" },
     ],
     meaningIntro: "Düşmek, çoğu zaman bir şeyi bırakamamakla ilgilidir.",
     meaningIndexes: [0, 2],
@@ -229,11 +229,11 @@ export const STORY_SCRIPTS: StoryScript[] = [
     meanings: [
       {
         title: "KAÇTIĞIN ŞEY",
-        desc: "Ertelediğin bir konuşma,\nbir karar ya da bir duygu\nseni arkandan izliyor.",
+        desc: "Ertelenen bir konuşma,\nbir karar ya da bir duygu\narkandan geliyor olabilir.",
       },
       {
         title: "YORGUNLUK",
-        desc: "Gün içinde sürekli bir\nyerlere yetişiyorsun.\nBeden dinlenmek istiyor.",
+        desc: "Gün içinde sürekli bir\nyerlere yetişiyor olabilirsin.\nBeden dinlenmek istiyor olabilir.",
       },
     ],
     hook: "Rüyamda biri beni **kovalıyordu**!",
@@ -242,9 +242,9 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "Kimdi? **Yüzünü** gördün mü?", emotion: "saskin" },
       { speaker: "insan", text: "Görmedim. Ama koşamıyordum, bacaklarım jöle gibiydi.", emotion: "korkmus" },
-      { speaker: "pi", text: "Rüyada koşmak hep **ağır çekimdir**. Kimse kaçamaz, rahat ol.", emotion: "mutlu" },
+      { speaker: "pi", text: "Rüyada koşmak çoğu zaman **ağır çekimdir**. Rahat ol, yaygındır.", emotion: "mutlu" },
     ],
-    meaningIntro: "Kovalanmak, kaçtığın bir şeyin peşini bırakmadığını söyler.",
+    meaningIntro: "Kovalanmak, kaçılan bir şeyin peşi bırakmadığı gibi yorumlanır.",
     meaningIndexes: [0, 1],
     punchline: [
       { speaker: "insan", text: "Yani durup yüzüne mi bakayım?", emotion: "saskin" },
@@ -261,11 +261,11 @@ export const STORY_SCRIPTS: StoryScript[] = [
     meanings: [
       {
         title: "HAZIR HİSSETMEMEK",
-        desc: "Önünde bir sınav var:\nbelki iş, belki ilişki.\nYeterli miyim diye soruyorsun.",
+        desc: "Önünde bir sınav olabilir:\nbelki iş, belki ilişki.\nYeterli miyim diye soruyor olabilirsin.",
       },
       {
         title: "ESKİ BASKI",
-        desc: "Okul bitse de baskı\nhissi kalır. Bilinçaltın\nstresi tanıdık sahneye taşır.",
+        desc: "Okul bitse de baskı\nhissi kalabilir. Stres,\ntanıdık sahneye taşınabilir.",
       },
     ],
     hook: "Rüyamda **sınava** geç kaldım, kalemim de yoktu!",
@@ -321,7 +321,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
       },
       {
         title: "TESELLİ",
-        desc: "Huzurlu bir karşılaşma\nçoğu zaman içindeki\nyasın yumuşadığını gösterir.",
+        desc: "Huzurlu bir karşılaşma\nçoğu zaman içindeki\nyasın yumuşaması gibi okunur.",
       },
     ],
     hook: "Rüyamda **babaannemi** gördüm. Gülümsüyordu.",
@@ -349,7 +349,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     meanings: [
       {
         title: "BÜYÜYEN FİKİR",
-        desc: "İçinde olgunlaşan bir plan,\nbir proje ya da yeni bir\nyön var. Zamanı yaklaşıyor.",
+        desc: "İçinde olgunlaşan bir plan,\nbir proje ya da yeni bir\nyön olabilir. Zamanı yaklaşıyor olabilir.",
       },
       {
         title: "SABIR",
@@ -384,9 +384,9 @@ export const STORY_SCRIPTS: StoryScript[] = [
     dialog: [
       { speaker: "pi", text: "Su **berrak** mıydı, bulanık mı?", emotion: "dusunceli" },
       { speaker: "insan", text: "Masmaviydi. Ama çok büyüktü!", emotion: "korkmus" },
-      { speaker: "pi", text: "Berrak su iyidir. **Büyüklük** ise duygularının boyutu.", emotion: "mutlu" },
+      { speaker: "pi", text: "Berrak su güzel sayılır. **Büyüklük** ise duyguların boyutu gibi okunur.", emotion: "mutlu" },
     ],
-    meaningIntro: "Su, rüyalarda neredeyse hep duyguları anlatır.",
+    meaningIntro: "Su, rüyalarda çoğu zaman duyguları anlatır.",
     meaningIndexes: [0, 1],
     punchline: [
       { speaker: "insan", text: "Peki boğuldum mu?", emotion: "saskin" },
@@ -408,7 +408,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
       { speaker: "insan", text: "Gülüyordu. Ama kimin bebeği bilmiyorum!", emotion: "saskin" },
       { speaker: "pi", text: "Rüyada bebek çoğu zaman **yeni bir başlangıç** demek.", emotion: "mutlu" },
     ],
-    meaningIntro: "Bebek, hayatında filizlenen bir şeyin sembolüdür.",
+    meaningIntro: "Bebek, hayatında filizlenen bir şeyin sembolü diye yorumlanır.",
     meaningIndexes: [0, 2],
     punchline: [
       { speaker: "insan", text: "Yani bebeğe bakmam mı gerekiyor?", emotion: "saskin" },
@@ -537,7 +537,7 @@ export const STORY_SCRIPTS: StoryScript[] = [
     symbolId: "burc-oglak-patron",
     meanings: [
       { title: "DİSİPLİN", desc: "Oğlak hedef koyar ve\nadım adım ilerler. Takdiri\nde sonuçla gösterir." },
-      { title: "GÜVEN", desc: "Söz verdiğin işi teslim\nettiğinde Oğlak'ın en\nsadık müttefiki olursun." },
+      { title: "GÜVEN", desc: "Söz verdiğin işi teslim\nettiğinde Oğlak'ın en\nsadık müttefiki olabilirsin." },
     ],
     hook: "Patronum **Oğlak** çıktı, şimdi her şey anlaşıldı!",
     prop: "paper",

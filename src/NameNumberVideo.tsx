@@ -14,6 +14,7 @@ import {
   BG_GRADIENT,
   ThemedBackdrop,
   BackgroundMusic,
+  EntertainmentNote,
 } from "./components/shared";
 import { NUMBERS } from "./data/numbers";
 import { getNameById } from "./data/names";
@@ -780,6 +781,7 @@ export const NameNumberVideo: React.FC<NameNumberProps> = ({ nameId, name }) => 
     <AbsoluteFill style={{ background: BG_GRADIENT }}>
       <ThemedBackdrop />
       <BackgroundMusic maxVolume={0.32} />
+      <EntertainmentNote />
       <Sequence durationInFrames={seg.hook.dur} layout="none">
         <Hook dur={seg.hook.dur} name={nn.upper} hook={hook} />
       </Sequence>

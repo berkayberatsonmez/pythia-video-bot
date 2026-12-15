@@ -14,6 +14,7 @@ import {
   BG_GRADIENT,
   ThemedBackdrop,
   BackgroundMusic,
+  EntertainmentNote,
   MeaningCard,
   Question,
   LogoCta,
@@ -222,6 +223,7 @@ export const ZodiacVideo: React.FC<ZodiacVideoProps> = ({ sign, voiceover, tikto
     <AbsoluteFill style={{ background: BG_GRADIENT }}>
       <ThemedBackdrop />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       <Sequence durationInFrames={g.hook.dur} layout="none">

@@ -123,7 +123,7 @@ export function buildNarration(category: string, id: string): Narration | null {
       const intro = pick(
         [
           `Bugün kartın ${c.cardName} çıktı. Söyleyeceği şey hoşuna gitmeyebilir.`,
-          `${c.cardName} kartını çektiysen, evren bugün seninle konuşuyor.`,
+          `${c.cardName} kartını çektiysen, bugün ona bir kulak ver.`,
           `Bugün bu kart sana ne düşündürüyor? ${c.cardName}.`,
         ],
         id,
@@ -135,9 +135,9 @@ export function buildNarration(category: string, id: string): Narration | null {
       if (!z) return null;
       const intro = pick(
         [
-          `${z.signName} burcuysan, kimsenin bilmediği üç gizli yönün var.`,
-          `${z.signName} burcu hakkında herkesin yanıldığı üç şey.`,
-          `Bu video karşına çıktıysa tesadüf değil. ${z.signName} burcusun ve bunu bilmen gerek.`,
+          `${z.signName} burcuysan, pek fark edilmeyen üç yönün olabilir.`,
+          `${z.signName} burcu hakkında çoğu kişinin yanıldığı üç şey.`,
+          `Bu video karşına çıktıysa bir bak: ${z.signName} burcusan, bu üç şey seni anlatıyor olabilir.`,
         ],
         id,
       );
@@ -202,15 +202,15 @@ export function buildNarration(category: string, id: string): Narration | null {
         n.kind === "lifepath"
           ? pick(
               [
-                `Yaşam yolu sayın ${n.number} ise, gerçek karakterin bu.`,
-                `Doğum tarihindeki bu sayı kimseye söylemediğin şeyi biliyor: ${n.number}.`,
+                `Yaşam yolu sayın ${n.number} ise, numerolojide seni şöyle anlatırlar.`,
+                `Doğum tarihindeki bu sayı hakkında neler söylenir? ${n.number}.`,
               ],
               id,
             )
           : pick(
               [
-                `Sürekli ${n.number} görüyorsan, bu bir tesadüf değil.`,
-                `${n.number} sayısı karşına çıkıyorsa, evren sana bir mesaj gönderiyor.`,
+                `Sürekli ${n.number} görüyorsan, melek sayısı yorumlarında anlamı şöyle okunur.`,
+                `${n.number} sayısı karşına çıkıyorsa, bunu bir mesaj gibi okuyanlar var.`,
                 `Her yerde ${n.number} görüyorsan, videoyu kapatma.`,
               ],
               id,
@@ -224,8 +224,8 @@ export function buildNarration(category: string, id: string): Narration | null {
       const intro = pick(
         [
           `${m.theme} istiyorsan bu üç cümleyi yüksek sesle tekrarla.`,
-          `Bunu yüksek sesle söyle, ${m.theme} senin olacak.`,
-          `Bu video karşına çıktıysa tesadüf değil. ${m.theme} yolda.`,
+          `Bunu yüksek sesle söyle, ${m.theme} niyetini tazele.`,
+          `Bu video karşına çıktıysa, ${m.theme} niyetine bir an ayır.`,
         ],
         id,
       );
@@ -234,7 +234,7 @@ export function buildNarration(category: string, id: string): Narration | null {
         m1: clean(lines[0] ?? ""),
         m2: clean(lines[1] ?? lines[0] ?? ""),
         m3: clean(lines[2] ?? lines[lines.length - 1] ?? ""),
-        close: clean(`Niyetini gerçeğe çağır. ${CLOSE_CTA}`),
+        close: clean(`Niyetini bugün bir kez söyle. ${CLOSE_CTA}`),
       };
     }
   }

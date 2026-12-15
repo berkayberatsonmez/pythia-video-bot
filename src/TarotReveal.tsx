@@ -9,6 +9,7 @@ import {
   useVideoConfig,
   spring,
 } from "remotion";
+import { EntertainmentNote } from "./components/shared";
 
 // ─── Star field — kozmik atmosfer ───────────────────────────────────────────
 const StarField: React.FC = () => {
@@ -246,7 +247,7 @@ const Interpretation: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const fullText = "Karanlıktan sonra\nışık geliyor.\nHayallerine güven.";
+  const fullText = "Karanlıktan sonra ışık\nteması vardır.\nUmudu hatırlat.";
   const charsPerSecond = 20;
   const totalChars = fullText.length;
   const charsRevealed = Math.min(
@@ -415,6 +416,7 @@ export const TarotReveal: React.FC = () => {
     >
       {/* Yıldızlar — sürekli görünür */}
       <StarField />
+      <EntertainmentNote />
 
       {/* [0-2s] Hook */}
       <Sequence durationInFrames={2 * fps} layout="none">

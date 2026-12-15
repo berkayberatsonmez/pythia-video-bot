@@ -14,7 +14,7 @@ export type Compatibility = {
   id: string;
   sign1Id: string;
   sign2Id: string;
-  verdict: string; // punchy sonuç: "YA HEP YA HİÇ 🔥" / "RUH EŞİ 💫"
+  verdict: string; // punchy sonuç: "YA HEP YA HİÇ 🔥" / "RUH EŞİ HAVASI 💫"
   beats: [string, string, string]; // ilişki dinamiği
   question: string;
 };
@@ -29,7 +29,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Koç sert, Balık yumuşak — iki ayrı dünya.",
       "Koç korur, Balık ilham verir.",
-      "Dengelerse Koç ısınır, Balık güçlenir.",
+      "Dengelerse Koç ısınabilir, Balık güçlenebilir.",
     ],
     question: "Sertlik mi, şefkat mi?",
   },
@@ -41,7 +41,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki sabit burç — ikisi de fikrinden dönmez.",
       "Boğa gelenekçi, Kova devrimci.",
-      "Köprü kurarlarsa istikrar + vizyon olur.",
+      "Köprü kurarlarsa istikrar + vizyon olabilir.",
     ],
     question: "Bu duvar yıkılır mı?",
   },
@@ -53,7 +53,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İkizler oyuncu, Oğlak ciddi.",
       "Biri anı yaşar, diğeri geleceği kurar.",
-      "Dengelerlerse Oğlak gülmeyi, İkizler durmayı öğrenir.",
+      "Dengelerlerse Oğlak gülmeyi, İkizler durmayı öğrenebilir.",
     ],
     question: "Bu fark kapanır mı?",
   },
@@ -65,7 +65,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Yengeç yuva ister, Yay dünyayı gezmek.",
       "Biri kök salar, diğeri kanat çırpar.",
-      "Saygı duyarlarsa birbirini büyütür.",
+      "Saygı duyarlarsa birbirini büyütebilir.",
     ],
     question: "Yuva mı, macera mı?",
   },
@@ -75,9 +75,9 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     sign2Id: "scorpio",
     verdict: "GÜÇ SAVAŞI 👑",
     beats: [
-      "İkisi de hükmetmek ister, kimse pes etmez.",
+      "İkisi de hükmetmek ister, pes etmek kolay değil.",
       "Aşkı da kavgası da yüksek voltaj.",
-      "Ya imparatorluk kurarlar ya saray yıkılır.",
+      "Ya imparatorluk kurarlar ya saray sallanır, derler.",
     ],
     question: "Sence hangisi kazanır?",
   },
@@ -102,7 +102,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Ateş ve hava — ikisi de özgür ruh.",
       "Sıra dışı fikirler, durmayan enerji.",
-      "Bağımsızlık şart — kimse kimseyi sahiplenemez.",
+      "Bağımsızlık önemli — sahiplenmek zor.",
     ],
     question: "Özgür aşk yürür mü?",
   },
@@ -114,7 +114,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Oğlak ayakları yerde, Balık bulutlarda.",
       "Biri güven verir, diğeri şefkat.",
-      "Tamamlarlarsa hem sağlam hem romantik.",
+      "Tamamlarlarsa hem sağlam hem romantik olabilir.",
     ],
     question: "Gerçek mi, hayal mi?",
   },
@@ -150,7 +150,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İkisi de uyum ve sevgi ister.",
       "Ama Yengeç duygusal, Terazi mantıklı.",
-      "İletişim olursa zarif bir aşk doğar.",
+      "İletişim olursa zarif bir aşk doğabilir.",
     ],
     question: "Duygu mu, denge mi?",
   },
@@ -162,7 +162,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Aslan övgü ister, Başak eleştirir.",
       "Biri sahnede, diğeri kulis ister.",
-      "Takdir ederlerse mükemmel tamamlanırlar.",
+      "Takdir ederlerse birbirini tamamlayabilirler.",
     ],
     question: "Bu egolar uyuşur mu?",
   },
@@ -175,7 +175,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki lider, iki güçlü irade.",
       "Koç hızlı atılır, Oğlak hesap yapar.",
-      "Saygı duyarlarsa yenilmez bir ekip olurlar.",
+      "Saygı duyarlarsa güçlü bir ekip olabilirler.",
     ],
     question: "Kim kuralları koyar?",
   },
@@ -187,7 +187,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Ateş ve hava — bağımsızlık ortak.",
       "Sıra dışı fikirler, sürekli macera.",
-      "Kimse kimseyi kafeslemez — en özgür aşk.",
+      "Kimse kimseyi kafeslemek istemez — özgür bir aşk.",
     ],
     question: "Bağ kurabilirler mi?",
   },
@@ -222,7 +222,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "ZİHİN OYUNU 🧠",
     beats: [
       "İki Merkür burcu — keskin zekâ ortak.",
-      "Konuşmaları bitmez, analiz severler.",
+      "Konuşmaları uzar, analiz severler.",
       "Ama İkizler dağınık, Başak kuralcı — sürtüşür.",
     ],
     question: "Zekâ aşka yeter mi?",
@@ -235,7 +235,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Yengeç besler, Aslan ışıldar.",
       "Biri sıcacık yuva, diğeri gurur ister.",
-      "İlgi ve şefkat dengelenirse altın çift.",
+      "İlgi ve şefkat dengelenirse güzel bir çift.",
     ],
     question: "Ay mı, Güneş mi?",
   },
@@ -247,8 +247,8 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "ALEV ALEV 🔥",
     beats: [
       "İki ateş burcu — macera ve özgürlük.",
-      "Birlikte dünyayı fethederler.",
-      "Asla sıkılmazlar ama ikisi de bağımsız.",
+      "Birlikte dünyayı fethetmeye meraklılar.",
+      "Sıkılmaları zor ama ikisi de bağımsız.",
     ],
     question: "En eğlenceli çift bu mu?",
   },
@@ -260,7 +260,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Su ve toprak — hırs ve sadakat.",
       "İkisi de kontrollü, hedef odaklı.",
-      "Sessiz ama yenilmez bir birliktelik.",
+      "Sessiz ama güçlü bir birliktelik olabilir.",
     ],
     question: "En güçlü çift bu mu?",
   },
@@ -268,11 +268,11 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     id: "terazi-kova",
     sign1Id: "libra",
     sign2Id: "aquarius",
-    verdict: "RUH EŞİ 💫",
+    verdict: "RUH EŞİ HAVASI 💫",
     beats: [
       "İki hava burcu, zihinleri aynı frekansta.",
-      "Konuşmaları hiç bitmez, asla sıkılmazlar.",
-      "Sürtünmesiz, akıp giden bir aşk.",
+      "Konuşmaları uzayıp gider, sıkılmaları zor.",
+      "Sürtünmesi az, akıp giden bir aşk gibi.",
     ],
     question: "En uyumlu çift bu mu?",
   },
@@ -284,7 +284,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Karşıt burçlar — mantık ve hayal.",
       "Başak düzenler, Balık ilham verir.",
-      "Birbirinin eksiğini tam tamamlar.",
+      "Birbirinin eksiğini tamamlayabilir.",
     ],
     question: "Tamamlar mı, çarpışır mı?",
   },
@@ -296,7 +296,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki sabit burç — ikisi de pes etmez.",
       "Aslan ilgi ister, Boğa konfor.",
-      "Anlaşırlarsa lüks bir krallık kurarlar.",
+      "Anlaşırlarsa konforlu bir krallık kurabilirler.",
     ],
     question: "Kim taviz verir?",
   },
@@ -308,7 +308,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İkizler mantıkla, Yengeç duyguyla yaşar.",
       "Biri konuşmak ister, diğeri hissetmek.",
-      "Anlaşırlarsa zihin ve kalp birleşir.",
+      "Anlaşırlarsa zihin ve kalp birleşebilir.",
     ],
     question: "Mantık mı, duygu mu?",
   },
@@ -320,8 +320,8 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "YANGINLA OYUN 🔥",
     beats: [
       "İki Mars enerjisi — tutku da öfke de yüksek.",
-      "Çekim güçlü ama güç savaşı kaçınılmaz.",
-      "Ya tutkulu bir aşk ya yıkıcı bir fırtına.",
+      "Çekim güçlü ama güç savaşı çıkabilir.",
+      "Ya tutkulu bir aşk ya sert bir fırtına.",
     ],
     question: "Bu ateş kontrol edilir mi?",
   },
@@ -344,8 +344,8 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "SAĞLAM EKİP 🏛️",
     beats: [
       "İki toprak burcu — disiplin ve hedef ortak.",
-      "Birlikte plan yapar, geleceği kurarlar.",
-      "Tutkudan çok güven — ama o güven sarsılmaz.",
+      "Birlikte plan yapmayı, gelecek kurmayı severler.",
+      "Tutkudan çok güven — ve o güven güçlüdür derler.",
     ],
     question: "Mantık mı, tutku mu kazanır?",
   },
@@ -357,7 +357,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Karşıt sabit burçlar — ikisi de inatçı.",
       "Aslan ilgi ister, Kova mesafe sever.",
-      "Anlaşırlarsa efsane, anlaşmazsa duvar.",
+      "Anlaşırlarsa güzel, anlaşmazsa duvar.",
     ],
     question: "Bu çift yürür mü?",
   },
@@ -369,7 +369,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki su burcu, sözsüz anlaşırlar.",
       "Empati o kadar güçlü ki birbirini hisseder.",
-      "Masal gibi ama fazla duygusal — boğulabilirler.",
+      "Masal gibi ama fazla duygusal olabilir.",
     ],
     question: "Bu kadar uyum gerçek mi?",
   },
@@ -381,7 +381,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Boğa yavaş ve sabit, İkizler uçucu.",
       "Biri kök salmak ister, diğeri uçmak.",
-      "Sabır olursa zenginleşir, yoksa yorar.",
+      "Sabır olursa zenginleşir, yoksa yorabilir.",
     ],
     question: "Bu tempo tutar mı?",
   },
@@ -394,7 +394,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Karşıt burçlar — biri 'ben', diğeri 'biz' der.",
       "Tam zıtlıkları birbirini deli gibi çeker.",
-      "Dengelerlerse mükemmel, dengelemezlerse savaş.",
+      "Dengelerlerse güzel, dengelemezlerse sürtüşme.",
     ],
     question: "Zıtlıklar çeker mi sence?",
   },
@@ -406,7 +406,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Toprak ve su — derin ve sadık.",
       "İkisi de gözlemci ve gizemli.",
-      "Güven kurulursa kopmaz bir bağ olur.",
+      "Güven kurulursa güçlü bir bağ olabilir.",
     ],
     question: "Bu derinlik korkutur mu?",
   },
@@ -417,7 +417,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "KIVILCIM 🎆",
     beats: [
       "İki ateş burcu — macera ve kahkaha dolu.",
-      "Birbirini asla sıkmaz, hep heyecan ararlar.",
+      "Birbirini pek sıkmaz, heyecan ararlar.",
       "Özgürlük ikisine de şart, bağlanmak zaman alır.",
     ],
     question: "Eğlence aşka döner mi?",
@@ -441,7 +441,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "ZİHİN FIRTINASI 🌀",
     beats: [
       "İki hava burcu — fikirler havada uçuşur.",
-      "Asla sıkılmaz, sürekli yeni şeyler keşfederler.",
+      "Sıkılmaları zor, yeni şeyler keşfederler.",
       "Özgürlükçü ama duygusal derinlik ister.",
     ],
     question: "En özgür aşk bu mu?",
@@ -467,7 +467,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Koç aceleci, Başak titiz — tempolar zıt.",
       "Biri 'hemen' der, diğeri 'önce planla'.",
-      "Öğrenirlerse Koç odaklanır, Başak cesurlaşır.",
+      "Öğrenirlerse Koç odaklanabilir, Başak cesurlaşabilir.",
     ],
     question: "Kim kimi değiştirir?",
   },
@@ -479,7 +479,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Ateş ve hava — cazibe ve zarafet.",
       "İkisi de sosyal, gösterişli ve romantik.",
-      "Birlikte göz kamaştıran bir çift olurlar.",
+      "Birlikte göz kamaştıran bir çift olabilirler.",
     ],
     question: "En şık ikili mi?",
   },
@@ -487,11 +487,11 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     id: "akrep-yengec",
     sign1Id: "scorpio",
     sign2Id: "cancer",
-    verdict: "TAKINTILI AŞK 🦂",
+    verdict: "YOĞUN AŞK 🦂",
     beats: [
       "İki su burcu — duygular dipsiz kuyu.",
       "Sadakat ve tutku had safhada.",
-      "Ama kıskançlık ikisini de yiyip bitirebilir.",
+      "Ama kıskançlık ikisini de yorabilir.",
     ],
     question: "Bu yoğunluk fazla mı?",
   },
@@ -514,7 +514,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "İMPARATORLUK 👑",
     beats: [
       "İki toprak burcu — istikrar ve hırs.",
-      "Birlikte hem servet hem huzur kurarlar.",
+      "Birlikte istikrar ve huzur arayabilirler.",
       "Tutku biraz düşük ama güven tavan.",
     ],
     question: "Güven mi, heyecan mı?",
@@ -539,8 +539,8 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "ATEŞ TOPU 🔥",
     beats: [
       "İki ateş burcu — tutku ve enerji tavan.",
-      "İkisi de lider, kimse geri adım atmaz.",
-      "Ya destansı bir aşk ya ego savaşı.",
+      "İkisi de lider, geri adım atmak zor.",
+      "Ya güçlü bir aşk ya ego savaşı.",
     ],
     question: "Bu kadar ateş taşınır mı?",
   },
@@ -552,7 +552,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Su ve toprak — biri sezgi, biri mantık.",
       "Birbirine çok özen gösterirler.",
-      "Sessiz, sadık ve şifa veren bir bağ.",
+      "Sessiz, sadık ve iyi gelen bir bağ.",
     ],
     question: "En huzurlu çift bu mu?",
   },
@@ -562,7 +562,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     sign2Id: "libra",
     verdict: "ZİHİN İKİZİ 🪶",
     beats: [
-      "İki hava burcu — sohbetleri hiç bitmez.",
+      "İki hava burcu — sohbetleri uzayıp gider.",
       "Aynı frekansta düşünür, anında anlaşırlar.",
       "Hafif ve akıcı ama derinlikten kaçabilirler.",
     ],
@@ -575,8 +575,8 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     verdict: "YA HEP YA HİÇ 🔥",
     beats: [
       "İkisi de inatçı, ikisi de sahiplenici.",
-      "Kıskançlık tavan yapar, kıvılcımlar uçuşur.",
-      "Ya ölene kadar severler ya birbirini yer bitirir.",
+      "Kıskançlık yükselebilir, kıvılcımlar uçuşur.",
+      "Ya ömür boyu severler ya sert sürtüşürler.",
     ],
     question: "Bu çift tanıdık geldi mi?",
   },
@@ -600,7 +600,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Oğlak kuralları sever, Kova yıkar.",
       "Biri geçmişe, diğeri geleceğe bakar.",
-      "Saygı olursa istikrar + vizyon doğar.",
+      "Saygı olursa istikrar + vizyon doğabilir.",
     ],
     question: "Eski mi, yeni mi?",
   },
@@ -613,7 +613,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Koç hızlı, Yengeç duygusal — tempolar tutmaz.",
       "Biri savaşmak ister, diğeri küser.",
-      "Anlaşırlarsa Koç ısınır, Yengeç cesurlaşır.",
+      "Anlaşırlarsa Koç ısınabilir, Yengeç cesurlaşabilir.",
     ],
     question: "Sen hangisisin?",
   },
@@ -661,7 +661,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki sabit burç — ikisi de inatçı.",
       "Akrep duygusal derinlik, Kova özgürlük ister.",
-      "Anlaşırlarsa eşsiz, yoksa duvar örerler.",
+      "Anlaşırlarsa özel, yoksa duvar örebilirler.",
     ],
     question: "Bu zıtlık çözülür mü?",
   },
@@ -673,7 +673,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Yay özgür, Oğlak disiplinli.",
       "Biri keşfeder, diğeri kurar.",
-      "Dengelerlerse hayalleri gerçeğe çevirirler.",
+      "Dengelerlerse hayalleri gerçeğe çevirebilirler.",
     ],
     question: "Hayal mi, plan mı?",
   },
@@ -686,7 +686,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Ateş ve hava — enerji ikiye katlanır.",
       "Sürekli hareket, sürekli yeni fikir.",
-      "Eğlence biter mi? Asla — ama derinlik ister.",
+      "Eğlence biter mi? Zor — ama derinlik ister.",
     ],
     question: "Bu tempoya kim yetişir?",
   },
@@ -694,7 +694,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     id: "boga-yengec",
     sign1Id: "taurus",
     sign2Id: "cancer",
-    verdict: "YUVA KURAR 🏡",
+    verdict: "YUVA HAVASI 🏡",
     beats: [
       "Toprak ve su — besleyici ve sıcak.",
       "İkisi de güven, sadakat ve huzur ister.",
@@ -759,7 +759,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "Ateş ve toprak — biri hızlı, biri sabit.",
       "Koç iter, Boğa yerinden kıpırdamaz.",
-      "Sabırla buluşursa tutku istikrara döner.",
+      "Sabırla buluşursa tutku istikrara dönebilir.",
     ],
     question: "Hız mı, sabır mı?",
   },
@@ -795,7 +795,7 @@ export const ZODIAC_COMPATIBILITY: Compatibility[] = [
     beats: [
       "İki güç odaklı burç — ikisi de zirve ister.",
       "Aslan gösterir, Oğlak sessizce kurar.",
-      "Hedef birleşirse imparatorluk kurarlar.",
+      "Hedef birleşirse imparatorluk kurmaya yakınlar.",
     ],
     question: "Kim hükmeder?",
   },

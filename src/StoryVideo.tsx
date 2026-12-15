@@ -28,7 +28,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { BackgroundMusic, GOLD } from "./components/shared";
+import { BackgroundMusic, EntertainmentNote, GOLD } from "./components/shared";
 import {
   lineSeconds,
   storyAppLine,
@@ -1294,6 +1294,8 @@ export const StoryVideo: React.FC<{
       ))}
 
       {!tiktokClean && <BackgroundMusic maxVolume={voice ? 0.14 : 0.3} />}
+
+      <EntertainmentNote />
     </AbsoluteFill>
   );
 };

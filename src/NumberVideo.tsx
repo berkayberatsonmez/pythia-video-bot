@@ -13,6 +13,7 @@ import {
   BG_GRADIENT,
   ThemedBackdrop,
   BackgroundMusic,
+  EntertainmentNote,
   MeaningCard,
   Question,
   LogoCta,
@@ -188,6 +189,7 @@ export const NumberVideo: React.FC<NumberVideoProps> = ({
     <AbsoluteFill style={{ background: BG_GRADIENT }}>
       <ThemedBackdrop />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       {/* Hook */}

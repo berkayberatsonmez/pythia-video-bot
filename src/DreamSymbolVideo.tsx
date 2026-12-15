@@ -11,7 +11,7 @@ import {
 } from "remotion";
 import type { DreamSymbol } from "./data/dream-symbols";
 import { SymbolIcon } from "./components/SymbolIcon";
-import { BackgroundMusic, ThemedBackdrop } from "./components/shared";
+import { BackgroundMusic, EntertainmentNote, ThemedBackdrop } from "./components/shared";
 import { type Voiceover, getSegs, VoiceTrack } from "./components/voiceover";
 
 const GOLD = "#D4A843";
@@ -468,6 +468,7 @@ export const DreamSymbolVideo: React.FC<DreamSymbolVideoProps> = ({
     >
       <ThemedBackdrop base={<StarField />} />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       {/* Hook */}

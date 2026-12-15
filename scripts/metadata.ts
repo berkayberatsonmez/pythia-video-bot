@@ -194,8 +194,8 @@ function tarotMeta(id: string, o?: MetaOpts): VideoMeta | null {
   const T = topicalFor("tarot", id, o);
   const title = leadTitle(
     T.titleLead,
-    `Bugün Senin Kartın: ${c.cardName} 🔮 Evren Sana Bunu Söylüyor #shorts`,
-    (l) => `${l} Bugün Senin Kartın: ${c.cardName} 🔮 Evren Sana Bunu Söylüyor #shorts`,
+    `Bugün Senin Kartın: ${c.cardName} 🔮 Kart Ne Düşündürüyor? #shorts`,
+    (l) => `${l} Bugün Senin Kartın: ${c.cardName} 🔮 Kart Ne Düşündürüyor? #shorts`,
   );
   const desc = withTopicalLine([
     `Bugün senin tarot kartın: ${c.cardName} (${c.cardNameSub}) 🔮`,
@@ -240,10 +240,10 @@ function numberMeta(id: string, o?: MetaOpts): VideoMeta | null {
 
   if (n.kind === "lifepath") {
     const title = clampTitle(
-      `Yaşam Yolu ${n.number} İsen 🔢 ${n.title} Olduğunu Biliyor muydun? #shorts`,
+      `Yaşam Yolu ${n.number} İsen 🔢 Numerolojide ${n.title} Diye Anılırsın #shorts`,
     );
     const desc = withTopicalLine([
-      `Yaşam yolu sayın ${n.number} ise, sen bir ${n.title.toLowerCase()}sın 🔢`,
+      `Yaşam yolu sayın ${n.number} ise, numerolojide ${n.title.toLocaleLowerCase("tr")} diye anılırsın 🔢`,
       "",
       ...n.meanings.map((m, i) => `${i + 1}️⃣ ${m.title}\n${m.desc.replace(/\n/g, " ")}`),
       "",
@@ -277,10 +277,10 @@ function numberMeta(id: string, o?: MetaOpts): VideoMeta | null {
 
   // angel
   const title = clampTitle(
-    `Sürekli ${n.number} Görüyorsan 👁️ Melekler Sana Bunu Söylüyor #shorts`,
+    `Sürekli ${n.number} Görüyorsan 👁️ Melek Sayısı Yorumu #shorts`,
   );
   const desc = withTopicalLine([
-    `Sürekli ${n.number} görüyorsan bu tesadüf değil — ${n.title} ✨`,
+    `Sürekli ${n.number} görüyorsan, melek sayısı yorumlarında: ${n.title} ✨`,
     "",
     ...n.meanings.map((m, i) => `${i + 1}️⃣ ${m.title}\n${m.desc.replace(/\n/g, " ")}`),
     "",
@@ -320,11 +320,11 @@ function zodiacMeta(id: string, o?: MetaOpts): VideoMeta | null {
   const subLower = z.signNameSub.toLowerCase();
   const title = leadTitle(
     T.titleLead,
-    `${z.signName} Burcuysan 🔮 Kimsenin Bilmediği 3 Gizli Özelliğin #shorts`,
-    (l) => `${l} ${z.signName} Burcuysan 🔮 Kimsenin Bilmediği 3 Gizli Özelliğin #shorts`,
+    `${z.signName} Burcuysan 🔮 Pek Bilinmeyen 3 Özelliğin #shorts`,
+    (l) => `${l} ${z.signName} Burcuysan 🔮 Pek Bilinmeyen 3 Özelliğin #shorts`,
   );
   const desc = withTopicalLine([
-    `${z.signName} (${z.signNameSub}) burcunun kimsenin bilmediği gizli yüzü 🔮`,
+    `${z.signName} (${z.signNameSub}) burcunun pek bilinmeyen gizli yüzü 🔮`,
     `Element: ${z.element} · ${z.dateRange}`,
     "",
     ...z.meanings.map((m, i) => `${i + 1}️⃣ ${m.title}\n${m.desc.replace(/\n/g, " ")}`),
@@ -372,7 +372,7 @@ function manifestMeta(id: string, o?: MetaOpts): VideoMeta | null {
     "",
     ...m.lines.map((l) => `✨ ${l}`),
     "",
-    "Yüksek sesle söyle, niyetini gerçeğe çağır.",
+    "Yüksek sesle söyle, niyetini tazele.",
     "Pythia sana niyetine özel manifesto yazar.",
     "",
     "Sen neyi manifest ediyorsun? 👇 Yorumlara yaz 🌙",
@@ -879,7 +879,7 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       const c = getTarotById(id);
       if (!c) break;
       return igAssemble({
-        hook: `${c.cardName} kartı ne anlama gelir? 🔮 Bugün sana diyor ki:`,
+        hook: `${c.cardName} kartı ne anlama gelir? 🔮 Kartın üç teması:`,
         body: meaningsBlock(c.meanings),
         reflection: `${c.questionBody.replace(/\n/g, " ")} — ${c.questionFooter}`,
         save: "Kaydet — günün kartı",
@@ -893,7 +893,7 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       const z = getZodiacById(id);
       if (!z) break;
       return igAssemble({
-        hook: `${z.signName} burcu özellikleri 🔮 Kimsenin bilmediği 3 gizli yön:`,
+        hook: `${z.signName} burcu özellikleri 🔮 Pek bilinmeyen 3 gizli yön:`,
         body: meaningsBlock(z.meanings),
         reflection: `${z.questionBody.replace(/\n/g, " ")} — ${z.questionFooter}`,
         save: "Kaydet — sonra oku",
@@ -908,7 +908,7 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       if (!n) break;
       if (n.kind === "lifepath") {
         return igAssemble({
-          hook: `Yaşam yolu ${n.number} kimdir? 🔢 Gerçek karakterin:`,
+          hook: `Yaşam yolu ${n.number} kimdir? 🔢 Numerolojideki karakteri:`,
           body: meaningsBlock(n.meanings),
           reflection: `${n.questionBody.replace(/\n/g, " ")} — ${n.questionFooter}`,
           save: "Kaydet — kendini tanı",
@@ -936,10 +936,10 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
       return igAssemble({
         hook: `${t} istiyorsan bunu yüksek sesle oku 🌙✨`,
         body: m.lines.map((l) => `✨ ${l}`),
-        reflection: "Niyetini gerçeğe çağır 🌙",
+        reflection: "Niyetini bugün bir kez söyle 🌙",
         save: "Kaydet — her sabah oku",
         share: "Bunu duyması gereken birine gönder",
-        comment: 'İnanıyorsan "geliyor" yaz 💫',
+        comment: 'Niyetini bir kelimeyle yaz 💫',
         hashtags: tags,
         captionLine,
       });
@@ -1079,7 +1079,7 @@ export function buildFirstComment(category: string, id: string): string {
       return "Senin yaşam yolu sayın kaç? 🔢 Doğum tarihini yaz, hesaplayayım 👇";
     }
     case "manifest":
-      return "Şu an neyi manifest ediyorsun? Yorumlara yaz — evren duysun 🌙✨";
+      return "Şu an neyi niyet ediyorsun? Yorumlara yaz 🌙✨";
     case "ranking": {
       const r = getRankingById(id);
       return `${r ? r.question : "Seninki var mı?"} 👇 Bence sıralama doğru — sence? 🔥`;
@@ -1147,7 +1147,7 @@ function ttAssemble(
     if (tags.length === 5) break;
   }
   const first = oneLine(line1);
-  const caption = [first, captionLine ? oneLine(captionLine) : "", oneLine(teaser), oneLine(question), tags.join(" ")]
+  const caption = [first, captionLine ? oneLine(captionLine) : "", oneLine(teaser), oneLine(question), "Eğlence amaçlıdır.", tags.join(" ")]
     .filter((l) => l.length > 0)
     .join("\n");
   return { caption, line1: first };
@@ -1170,7 +1170,7 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
       if (s)
         return asm(
           `${dreamQuery(s.symbolName)} ne demek?`,
-          `Çoğu kişi korkar ama bilinçaltın "${s.meanings[0].title}" diyor.`,
+          `Çoğu kişi korkar ama yorumlarda "${s.meanings[0].title}" diye okunur.`,
           "Seninki nasıldı? 👇",
         );
       break;
@@ -1180,7 +1180,7 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
       if (c)
         return asm(
           `Bugünün kartı: ${c.cardName}`,
-          `${c.meanings[0].title} enerjisi bugün seninle.`,
+          `${c.meanings[0].title} teması bugün ilgini çekebilir.`,
           "Sana ne söylüyor sence? 👇",
         );
       break;
@@ -1190,13 +1190,13 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
       if (n && n.kind === "angel")
         return asm(
           `${n.number} sürekli karşına mı çıkıyor?`,
-          `Melekler "${n.title}" mesajını fısıldıyor.`,
+          `Melek sayısı yorumlarında "${n.title}" mesajı okunur.`,
           "Sen de mi görüyorsun? 👇",
         );
       if (n)
         return asm(
           `Yaşam yolu ${n.number}: ${n.title}`,
-          `${n.meanings[0].title} — seni sen yapan şey bu.`,
+          `${n.meanings[0].title} — bu sayıyla anılan özellik.`,
           "Senin sayın kaç? 👇",
         );
       break;

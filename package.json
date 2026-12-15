@@ -44,6 +44,7 @@
     "verify:variety": "tsx scripts/verify-variety.ts",
     "verify:planner": "tsx scripts/verify-planner.ts",
     "verify:weights": "tsx scripts/verify-weights.ts",
+    "verify:claims": "tsx scripts/verify-claims.ts",
     "verify:new-formats": "tsx scripts/verify-new-formats.ts",
     "verify:new-format-rotation": "tsx scripts/verify-new-format-rotation.ts",
     "verify:publish-audit": "tsx scripts/verify-publish-audit.ts",

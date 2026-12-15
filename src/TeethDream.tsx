@@ -9,6 +9,7 @@ import {
   spring,
   Img,
 } from "remotion";
+import { EntertainmentNote } from "./components/shared";
 
 const GOLD = "#D4A843";
 const IVORY = "#F8F0DA";
@@ -244,17 +245,17 @@ const MEANINGS: Meaning[] = [
   {
     number: "1",
     title: "KAYIP / DEĞİŞİM",
-    desc: "Hayatında bir dönem kapanıyor.\nKayıp gibi gözüken şey,\naslında bırakman gereken.",
+    desc: "Bir dönemin kapanışı diye\nyorumlanır. Kayıp gibi görünen,\nbırakılması gereken şey olabilir.",
   },
   {
     number: "2",
     title: "KONTROL KAYBI",
-    desc: "Bilinçaltında bir kaygı var.\nGüç veya kontrolü kaybetme\nkorkusu seninle konuşuyor.",
+    desc: "Rüya yorumlarında kaygıyla\nilişkilendirilir. Güç veya kontrolü\nkaybetme korkusu olarak okunur.",
   },
   {
     number: "3",
     title: "YENİLENME",
-    desc: "Süt dişi gider, yenisi gelir.\nEski sen kabuk değiştiriyor,\nyeni bir başlangıç yaklaşıyor.",
+    desc: "Süt dişi gider, yenisi gelir.\nEski benliğin kabuk değiştirmesi,\nyeni bir başlangıç gibi okunur.",
   },
 ];
 
@@ -492,6 +493,7 @@ export const TeethDream: React.FC = () => {
       }}
     >
       <StarField />
+      <EntertainmentNote />
 
       {/* [0-2.5s] Hook */}
       <Sequence durationInFrames={2.5 * fps} layout="none">

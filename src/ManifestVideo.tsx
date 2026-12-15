@@ -13,6 +13,7 @@ import {
   BG_GRADIENT,
   ThemedBackdrop,
   BackgroundMusic,
+  EntertainmentNote,
   LogoCta,
 } from "./components/shared";
 import { type Voiceover, getSegs, VoiceTrack } from "./components/voiceover";
@@ -343,6 +344,7 @@ export const ManifestVideo: React.FC<ManifestVideoProps> = ({
     <AbsoluteFill style={{ background: BG_GRADIENT }}>
       <ThemedBackdrop />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       {/* Hook (intro) */}

@@ -15,6 +15,7 @@ import {
   BG_GRADIENT,
   ThemedBackdrop,
   BackgroundMusic,
+  EntertainmentNote,
   Question,
   LogoCta,
 } from "./components/shared";
@@ -245,6 +246,7 @@ export const CompatibilityVideo: React.FC<CompatibilityVideoProps> = ({ compat, 
     <AbsoluteFill style={{ background: BG_GRADIENT }}>
       <ThemedBackdrop />
       {!tiktokClean && <BackgroundMusic maxVolume={voiceover ? 0.12 : 0.45} />}
+      <EntertainmentNote />
       {voiceover && <VoiceTrack vo={voiceover} />}
 
       <Sequence durationInFrames={g.hook.dur} layout="none">

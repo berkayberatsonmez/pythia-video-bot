@@ -9,6 +9,7 @@ import {
   spring,
   Img,
 } from "remotion";
+import { EntertainmentNote } from "./components/shared";
 
 const GOLD = "#D4A843";
 
@@ -226,17 +227,17 @@ const MEANINGS: Meaning[] = [
   {
     number: "1",
     title: "DÖNÜŞÜM",
-    desc: "Eski benliğinden ayrılıyorsun.\nYılan kabuğunu değiştirir,\nsen de değişiyorsun.",
+    desc: "Eski benlikten ayrılma diye\nyorumlanır. Yılan kabuk\ndeğiştirir, sen de değişebilirsin.",
   },
   {
     number: "2",
     title: "GİZLİ KORKU",
-    desc: "Yüzleşmediğin bir şey var.\nBilinçaltın o şeyi sembolize\nediyor — görmek istiyor.",
+    desc: "Yüzleşilmemiş bir konuya\nişaret ediyor olabilir. Yorumlarda\nbilinçaltının uyarısı sayılır.",
   },
   {
     number: "3",
-    title: "ŞİFA",
-    desc: "Kadim bilgelik, tıp sembolü.\nİyileşme süreci başladı,\nsabırlı ol.",
+    title: "YENİLENME",
+    desc: "Kadim bilgelik, tıp sembolü.\nYenilenme anlamında\nyorumlanır; acele etme.",
   },
 ];
 
@@ -484,6 +485,7 @@ export const SnakeDream: React.FC = () => {
       }}
     >
       <StarField />
+      <EntertainmentNote />
 
       {/* [0-2.5s] Hook */}
       <Sequence durationInFrames={2.5 * fps} layout="none">

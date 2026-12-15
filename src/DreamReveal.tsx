@@ -10,6 +10,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { EntertainmentNote } from "./components/shared";
 
 const GOLD = "#D4A843";
 const DREAM_BLUE = "#9ec5ff";
@@ -351,7 +352,7 @@ const Interpretation: React.FC = () => {
   const headlineOpacity = interpolate(headlineSpring, [0, 1], [0, 1]);
   const headlineY = interpolate(headlineSpring, [0, 1], [40, 0]);
 
-  const lines = ["Berrak su, içsel bir", "arınmanın işareti —", "duygularına güven."];
+  const lines = ["Berrak su, içsel bir", "arınma gibi yorumlanır —", "sezgilerini dinle."];
 
   const fadeOut = interpolate(frame, [4.4 * fps, 5 * fps], [1, 0], {
     extrapolateLeft: "clamp",
@@ -537,6 +538,7 @@ export const DreamReveal: React.FC = () => {
       }}
     >
       <StarField />
+      <EntertainmentNote />
       <DreamParticles />
       {/* Vignette — derinlik */}
       <AbsoluteFill
