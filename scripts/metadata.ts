@@ -10,6 +10,8 @@
 //   • Açıklama = 3 anlam + soru (yorum yemi) + CTA + hashtag satırı + disclaimer
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { profileLinkVerified } from "./config";
+import { entryOf, ytTitle, ytDescription, tagsOf, beatLines, firstComment as nfFirstComment } from "./new-format-meta";
 import { getSymbolById } from "../src/data/dream-symbols";
 import { getTarotById } from "../src/data/tarot-cards";
 import { getNumberById } from "../src/data/numbers";
@@ -46,6 +48,10 @@ export interface MetaOpts {
 /** Kategorinin eski sabit etiketleri → topical.ts'te "seed" kaynağı (video-özel etiketlerden sonra). */
 function seedsFor(category: string, id: string): string[] {
   switch (category) {
+    case "newformat": {
+      const e = entryOf(id);
+      return e ? tagsOf(e) : [];
+    }
     case "dream":
       return ["#rüyayorumu", "#bilinçaltı", "#rüya"];
     case "tarot":
@@ -105,11 +111,12 @@ export type VideoMeta = {
   tags: string[];
 };
 
-const PYTHIA_CTA = [
+// "Profildeki/kanal profilindeki bağlantı" yalnız PROFILE_LINK_VERIFIED=true iken yazılır.
+const pythiaCta = (): string[] => [
   "",
   "📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji",
   "🌍 8 dilde, 175 ülkede",
-  "Pythia’yı kanal profilinde bulabilirsin.",
+  profileLinkVerified() ? "Pythia’yı kanal profilinde bulabilirsin." : "Pythia’yı App Store ve Google Play’de bulabilirsin.",
   "",
 ];
 
@@ -154,7 +161,7 @@ function dreamMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `${s.questionBody.replace(/\n/g, " ")} ${s.questionFooter}`,
     "",
     "Seninki nasıldı? 👇 Yorumlara yaz, beraber yorumlayalım 🌙",
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -199,7 +206,7 @@ function tarotMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `${c.questionBody.replace(/\n/g, " ")} ${c.questionFooter}`,
     "",
     "Sen bugün hangi kartı çekiyorsun? 👇 Yorumlara yaz 🔮",
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -243,7 +250,7 @@ function numberMeta(id: string, o?: MetaOpts): VideoMeta | null {
       `${n.questionBody.replace(/\n/g, " ")} ${n.questionFooter}`,
       "",
       "Senin yaşam yolu sayın kaç? 👇 Yorumlara yaz 🔢",
-      ...PYTHIA_CTA,
+      ...pythiaCta(),
       ytHashtags(T),
       "",
       DISCLAIMER,
@@ -280,7 +287,7 @@ function numberMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `${n.questionBody.replace(/\n/g, " ")} ${n.questionFooter}`,
     "",
     "Sen hangi sayıyı sürekli görüyorsun? 👇 Yorumlara yaz ✨",
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -325,7 +332,7 @@ function zodiacMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `${z.questionBody.replace(/\n/g, " ")} ${z.questionFooter}`,
     "",
     `${z.signName} olan var mı? 👇 Yorumlara yaz, etiketle 🔮`,
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -369,7 +376,7 @@ function manifestMeta(id: string, o?: MetaOpts): VideoMeta | null {
     "Pythia sana niyetine özel manifesto yazar.",
     "",
     "Sen neyi manifest ediyorsun? 👇 Yorumlara yaz 🌙",
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -414,7 +421,7 @@ function rankingMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `🥇 1. ${nm(r.ranks[2].signId)} — ${r.ranks[2].blurb}`,
     "",
     `${r.question} 👇 Yorumlara yaz`,
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -452,7 +459,7 @@ function behaviorMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `3️⃣ ${b.beats[2]}`,
     "",
     `${b.question} 👇 Yorumlara yaz`,
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -496,7 +503,7 @@ function compatMeta(id: string, o?: MetaOpts): VideoMeta | null {
     `3️⃣ ${c.beats[2]}`,
     "",
     `${c.question} 👇 O kişiyi etiketle`,
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -551,7 +558,7 @@ function skyMeta(id: string, o?: MetaOpts): VideoMeta | null {
       `💡 ${c.tip}`,
       "",
       "Senin burcun listede mi? Yorumlara yaz 👇",
-      ...PYTHIA_CTA,
+      ...pythiaCta(),
       ytHashtags(T),
       "",
       DISCLAIMER,
@@ -601,7 +608,7 @@ function nameMeta(id: string, o?: MetaOpts): VideoMeta | null {
     "",
     "Senin sayın kaç? 👇 Yorumlara yaz",
     "Adını Pythia'ya yaz, sayını ve anlamını hesaplasın.",
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -716,7 +723,7 @@ function storyMeta(id: string, o?: MetaOpts): VideoMeta | null {
     "",
     `${x.cta} 👇 Yorumlara yaz`,
     x.kind === "ruya" ? "Rüyanı Pythia'ya anlat, sana özel yorumlasın." : x.appLine,
-    ...PYTHIA_CTA,
+    ...pythiaCta(),
     ytHashtags(T),
     "",
     DISCLAIMER,
@@ -772,6 +779,11 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
     case "sky":
       meta = skyMeta(id, opts);
       break;
+    case "newformat": {
+      const e = entryOf(id);
+      if (e) meta = { title: ytTitle(e), description: ytDescription(e), tags: clampTags([...tagsOf(e).map((t) => t.slice(1)), "Pythia", "burç", "rüya tabiri"]) };
+      break;
+    }
   }
   if (!meta) {
     throw new Error(`Metadata üretilemedi: ${category}/${id}`);
@@ -787,9 +799,9 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
 //   • 5 hashtag (2026: 5'ten fazlası reach DÜŞÜRÜR): topical.ts seçer (video > gök/takvim > evergreen)
 // ═══════════════════════════════════════════════════════════════════════════
 
-const IG_BRAND = [
+const igBrand = (): string[] => [
   "🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji",
-  "📱 Pythia — bağlantı bio'da",
+  profileLinkVerified() ? "📱 Pythia — bağlantı bio'da" : "📱 Pythia — App Store ve Google Play'de",
 ];
 
 function meaningsBlock(meanings: { title: string; desc: string }[]): string[] {
@@ -820,7 +832,7 @@ function igAssemble(p: {
     `📤 ${p.share}`,
     `💬 ${p.comment}`,
     "",
-    ...IG_BRAND,
+    ...igBrand(),
     "",
     p.hashtags.join(" "),
     "",
@@ -835,6 +847,20 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
   const tags = topicalHashtags(T, TAG_CAP.instagram, true);
   const captionLine = T.captionLine;
   switch (category) {
+    case "newformat": {
+      const e = entryOf(id);
+      if (!e) break;
+      return igAssemble({
+        hook: e.hook,
+        body: beatLines(e),
+        reflection: e.question,
+        save: "Kaydet — sonra tekrar bak",
+        share: "Bu burçlardan birine gönder",
+        comment: e.question,
+        hashtags: tags,
+        captionLine,
+      });
+    }
     case "dream": {
       const s = getSymbolById(id);
       if (!s) break;
@@ -1034,6 +1060,10 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
 // ─── İlk yorum — paylaşımdan hemen sonra otomatik bırakılır (etkileşim) ────
 // Cevabı kolay soru → çok yorum gelir. Sabitlemeyi (pin) kullanıcı elle yapar.
 export function buildFirstComment(category: string, id: string): string {
+  if (category === "newformat") {
+    const e = entryOf(id);
+    if (e) return nfFirstComment(e);
+  }
   switch (category) {
     case "dream":
       return "Sen bu rüyayı gördün mü? 👀 Detayını yaz — beraber çözelim 🌙";
@@ -1130,6 +1160,11 @@ export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpt
   const asm = (line1: string, teaser: string, question: string): TikTokMeta =>
     ttAssemble(line1, teaser, question, tags, T.captionLine);
   switch (category) {
+    case "newformat": {
+      const e = entryOf(id);
+      if (e) return asm(e.hook, e.beats[0], e.question + " 👇");
+      break;
+    }
     case "dream": {
       const s = getSymbolById(id);
       if (s)

@@ -45,6 +45,7 @@
     "verify:planner": "tsx scripts/verify-planner.ts",
     "verify:weights": "tsx scripts/verify-weights.ts",
     "verify:new-formats": "tsx scripts/verify-new-formats.ts",
+    "verify:new-format-rotation": "tsx scripts/verify-new-format-rotation.ts",
     "verify:publish-audit": "tsx scripts/verify-publish-audit.ts",
     "new-format:render": "tsx scripts/render-new-format.ts",
     "sky:preview": "tsx scripts/sky-events.ts",

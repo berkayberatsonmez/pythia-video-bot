@@ -92,3 +92,7 @@ Branş: `video/yeni-formatlar`. **Canlı rotasyonda KAPALI**: `scripts/rotation.
 
 ### Sahneler (yeni biçimler)
 Rüya kaydı `scene` ile 12 SVG sahneden birine bağlanır (uçmak, düşmek, dalga, yağmur, kapı, koridor, ev, kovalanmak, saat, merdiven, ayna, hayvan); sahnesi olmayan rüya kaydı hata verir. İlişki kayıtları sohbet / iki siluet / yörünge döngüsü, uyum kayıtları iki simgenin yaklaşıp tepki verdiği koreografi kullanır. Olay 0. karede başlar; açılışta beyaz/parlak kare yoktur. Altyazı en az 56 px, "Eğlence amaçlı yorum" en az 34 px.
+
+### Canlı seçime bağlama (NEW_FORMATS)
+`scripts/new-format-rotation.ts` yeni biçimi `getVideosForDay`a (Instagram, TikTok) bağlar. **Yalnız** `NEW_FORMATS=1` (workflow'larda `vars.NEW_FORMATS`) **ve** gün >= 29 Aralık 2026 **ve** gün A/B planında (29 Ara–11 Oca) iken seçim değişir; aksi hâlde taban seçim (`baseVideosForDay`) birebir döner. Plan slotunda Gök Gündemi varsa diğer slot kullanılır; YouTube seçimi değişmez; TikTok'ta plan gününde günlük gönderi yeni biçim olur. Kategori adı `newformat` (yayın kaydı `format=newformat`, açılış türü/varyant `props`ta). Ses yalnız `audio/bank`tan; eksikse render açık hatayla durur. Açmak/kapatmak: depo değişkeni `NEW_FORMATS` = `1` / boş. Test: `npm run verify:new-format-rotation`.
+Profil bağlantısı: "profildeki bağlantı/link bio'da" ifadeleri (caption, YouTube açıklaması, yorum yanıtı sistem talimatı, `render-daily`) yalnız `PROFILE_LINK_VERIFIED=true` iken yazılır; aksi hâlde "App Store ve Google Play'de".

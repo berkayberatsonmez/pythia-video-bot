@@ -1,4 +1,5 @@
 // verify-reply.ts — yorum botu yardımcılarının değişmezleri (ağ yok).
+import { buildSystemPrompt } from "./reply-comments";
 import { detectSigns, parseBirthDate, lifePath, sanitizeReply, onlyMentions } from "./reply-helpers";
 
 let fail = 0;
@@ -91,6 +92,23 @@ check(onlyMentions("@a @b.c 🤍"), "@a @b.c emoji yalnız etiket");
 check(!onlyMentions("@a bak buna"), "metinli yorum etiket değil");
 check(!onlyMentions("Koç"), "Koç etiket değil");
 check(!onlyMentions("🤍"), "tek emoji yanıtlanır (etiket değil)");
+
+// ── profil bağlantısı: yalnız PROFILE_LINK_VERIFIED=true iken ──
+{
+  const off = buildSystemPrompt(false);
+  const on = buildSystemPrompt(true);
+  const ex = (t: string) => t.slice(t.indexOf("ÖRNEKLER"), t.indexOf("YASAKLAR"));
+  const replies = (t: string) => ex(t).split("\n").filter((l) => l.startsWith("Yanıt:"));
+  check(replies(off).length === 5, "örnek yanıt sayısı korunur (5)");
+  check(replies(off).every((l) => !/profil|bio/i.test(l)), "bayraksız: örnek yanıtlarda 'link profilde/bio' yok");
+  check(replies(off).filter((l) => /App Store ve Google Play/.test(l)).length === 4, "bayraksız: 4 yönlendirme örneği 'App Store ve Google Play'de' der");
+  check(/App Store ve Google Play'de Pythia/.test(off), "bayraksız: talimat 'App Store ve Google Play'de Pythia' der");
+  check(/ASLA deme/.test(off) && !/"link profilde" demek yeterli/.test(off), "bayraksız: 'link profilde demek yeterli' talimatı yok");
+  check(replies(on).filter((l) => /link profilde/.test(l)).length === 4 && /"link profilde" demek yeterli/.test(on), "bayraklı: eski yönlendirme geri gelir");
+  const strip = (t: string) => t.replace(/\$\{[^}]*\}/g, "");
+  check(strip(off).length > 1500 && off.includes("ÇIKTI: Yalnızca yanıt metni"), "yanıt mantığı/kurallar metni korunur");
+  for (const k of ["1–2 cümle", "en fazla ~220 karakter", "YASAKLAR", "YAŞAM YOLU SAYISI", "URL YAZMA"]) check(off.includes(k) && on.includes(k), `ortak kural duruyor: ${k}`);
+}
 
 if (fail) {
   console.log(`\n${fail} kontrol BAŞARISIZ`);

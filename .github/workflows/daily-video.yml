@@ -38,6 +38,7 @@ env:
   SLOT_GUARD: "1"
   FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
   ADAPTIVE: ${{ vars.ADAPTIVE || '1' }}
+  NEW_FORMATS: ${{ vars.NEW_FORMATS }}
 
 jobs:
   daily:

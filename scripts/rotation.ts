@@ -25,6 +25,7 @@ import { SEASON_RANKINGS } from "../src/data/zodiac-season-rankings";
 import { NAMES } from "../src/data/names";
 import { STORY_SCRIPTS } from "../src/data/story-scripts";
 import { buildSkyCard, dateToDay, dayToDate, skyEventForDay } from "./sky-events";
+import { applyNewFormats } from "./new-format-rotation";
 import { gundemFocus } from "./gundem";
 import { readWeightFile } from "./pool-weights";
 
@@ -142,7 +143,7 @@ export const POOLS: Record<PoolKey, Pool> = {
 
 export type SelectedVideo = {
   slot: "morning" | "evening";
-  poolKey: PoolKey | "sky";
+  poolKey: PoolKey | "sky" | "newformat";
   /** Render'a ek prop (Gök Gündemi: tam `sky` kartı). */
   extraProps?: Record<string, unknown>;
   label: string;
@@ -728,6 +729,12 @@ let defaultPlanner: ReturnType<typeof createPlanner> | null = null;
  * PLANNER_START öncesi: eski dizi (geçmiş yayınlar aynen). Sonrası: planlayıcı.
  */
 export function getVideosForDay(day: number, network: Network="instagram"): SelectedVideo[] {
+  // NEW_FORMATS=1 ve gün >= 29 Ara 2026 (A/B planı) değilse taban seçim AYNEN döner (new-format-rotation.ts).
+  return applyNewFormats(day, network, baseVideosForDay(day, network));
+}
+
+/** Yeni biçim katmanından ÖNCEKİ seçim (karşılaştırma testi için dışa açık). */
+export function baseVideosForDay(day: number, network: Network="instagram"): SelectedVideo[] {
   if(process.env.ADAPTIVE==="1" && day>=startDay) {
     const base:Record<PoolKey,number>={...POOL_WEIGHTS,story:4,...({
       instagram:{compat:9,behavior:8,dream:7},

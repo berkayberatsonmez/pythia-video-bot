@@ -10,6 +10,7 @@
 //   0 6 * * * cd /path/to/remotion && npx tsx scripts/render-daily.ts
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { profileLinkVerified } from "./config";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, existsSync, writeFileSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
@@ -169,7 +170,7 @@ function generateYouTubeDescription(symbol: DreamSymbol): string {
     "📱 Pythia uygulaması — AI ile detaylı rüya tabiri",
     "🌍 8 dilde, 175 ülkede",
     "🎁 3 gün ücretsiz dene",
-    "👇 Profil bio'da link",
+    profileLinkVerified() ? "👇 Profil bio'da link" : "👇 App Store ve Google Play'de Pythia",
     "",
     `#rüyatabiri #rüya ${symbol.hashtag} #mistik #bilinçaltı #ruyayorumu #Shorts`,
   ];

@@ -34,6 +34,8 @@ import { dateToDay } from "./sky-events";
 import { buildInstagramCaption, buildTikTokMetadata } from "./metadata";
 import { istanbulDate } from "./slot-guard";
 import {finish} from "./finish";
+import { loadLiveVoiceover } from "./new-format-live";
+import { profileLinkVerified } from "./config";
 import {renameSync} from "node:fs";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
@@ -81,7 +83,7 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
 
   // Seslendirme: render-rotation.ts ile aynı mantık (ses/tema sabah slotundan).
   let voiceover: Voiceover | null = null;
-  try {
+  if (v.category !== "newformat") try {
     let voice: string = voiceFor(day, "morning");
     try {
       voiceover = await buildVoiceover(v.category, v.id, voice);
@@ -95,6 +97,11 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
   }
 
   const props: Record<string, unknown> = { [v.propKey]: v.id };
+  if (v.category === "newformat") {
+    // Yeni biçim: ses yalnız bankadan (eksikse açık hata); profil bağlantısı bayrağı.
+    props.voiceover = await loadLiveVoiceover(v.id);
+    props.profileLinkVerified = profileLinkVerified();
+  }
   if (v.extraProps) Object.assign(props, v.extraProps);
   props.theme = themeFor(day, "morning");
   if (voiceover) props.voiceover = voiceover;
@@ -120,7 +127,7 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
     /* ignore */
   }
   if (r.status !== 0) throw new Error(`Render başarısız: ${v.category}/${v.id}`);
-  const final=finish(outPath,"tiktok",v.category,"morning",date,Boolean(voiceover || props.voice));
+  const final=finish(outPath,"tiktok",v.category,"morning",date,Boolean(voiceover || props.voice || props.voiceover));
   renameSync(final,outPath);
   return outPath;
 }

@@ -23,6 +23,7 @@ import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
 import { buildNarration } from "./narration";
 import { assertVoiced } from "./voice-guard";
+import { loadLiveVoiceover } from "./new-format-live";
 import { profileLinkVerified } from "./config";
 import { TTS_VOICE } from "./tts";
 import { buildStoryVoice } from "./story-voice";
@@ -177,6 +178,13 @@ async function main() {
   for (const v of picks) {
     // Seslendirme üret (başarısızsa sessiz fallback — videoyu bozma)
     let voiceover: Voiceover | null = null;
+    if (v.category === "newformat") {
+      // Yeni biçim: ses yalnız bankadan; eksikse hata fırlar (sessiz yayın YOK).
+      const nv = await loadLiveVoiceover(v.id);
+      const path = renderOne(v, nv as unknown as Voiceover, null);
+      rendered.push({ v, path, spoken: true });
+      continue;
+    }
     try {
       let voice: string = voiceFor(dayNumber(), v.slot);
       try {
@@ -229,6 +237,7 @@ async function main() {
         await uploadVideoFile(auth, finish(path, "youtube", v.category, v.slot, publishAt ?? istanbulDay(started), spoken), v.category, v.id, PRIVACY, publishAt, {
           slot: v.slot,
           format: v.poolKey,
+          ...(v.extraProps && v.category === "newformat" ? { props: v.extraProps } : {}),
         });
       } catch (e) {
         console.error(`❌ Upload başarısız (${v.label} ${v.id}):`, e);
@@ -257,6 +266,7 @@ async function main() {
         const mediaId = await postReelFromFile(finish(path, "instagram", v.category, v.slot, istanbulDay(started), spoken), v.category, v.id, "reels", {
           slot: v.slot,
           format: v.poolKey,
+          ...(v.extraProps && v.category === "newformat" ? { props: v.extraProps } : {}),
         });
         if (mediaId === "skipped") {
           console.log(`   ⏭️ ${v.label} → atlandı (mükerrer koruması)`);
