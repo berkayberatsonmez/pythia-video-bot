@@ -39,16 +39,21 @@ export async function reserve(key:string, request=fetch) {
   const {GH_TOKEN,GITHUB_REPOSITORY,GITHUB_SHA}=process.env;
   if(!GH_TOKEN || !GITHUB_REPOSITORY || !GITHUB_SHA || !/^[a-z0-9-]+$/.test(key))
     throw Error("Missing publication lock configuration");
-  const res=await request("https://api.github.com/repos/"+GITHUB_REPOSITORY+"/git/refs",{
-    method:"POST",headers:{Authorization:"Bearer "+GH_TOKEN,"Content-Type":"application/json"},
+  // Only retry atomic create-ref. A lost success produces 422, never a second publication.
+  const create=()=>request("https://api.github.com/repos/"+GITHUB_REPOSITORY+"/git/refs",{
+    method:"POST",headers:{Authorization:"Bearer "+GH_TOKEN,"Content-Type":"application/json",Connection:"close"},
     body:JSON.stringify({ref:"refs/tags/publication/"+key,sha:GITHUB_SHA}),signal:AbortSignal.timeout(15000)
+  });
+  const res=await create().catch(async()=>{
+    await new Promise(resolve=>setTimeout(resolve,800));
+    return create();
   });
   if(res.status!==201)throw Error("Publication blocked ("+res.status+"): check slot "+key+" before retry");
 }
 export async function taken(key:string) {
   if(process.env.SLOT_GUARD!=="1") return false;
   const res=await fetch("https://api.github.com/repos/"+process.env.GITHUB_REPOSITORY+"/git/ref/tags/publication/"+key,{
-    headers:{Authorization:"Bearer "+process.env.GH_TOKEN},signal:AbortSignal.timeout(15000)
+    headers:{Authorization:"Bearer "+process.env.GH_TOKEN,Connection:"close"},signal:AbortSignal.timeout(15000)
   });
   if(res.status===404)return false;
   if(!res.ok)throw Error("Cannot check scheduled publication");

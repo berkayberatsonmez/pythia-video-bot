@@ -38,5 +38,14 @@ async function run(){
  const request=async()=>new Response(null,{status:n++?422:201});
  await reserve("youtube-2026-12-15-10",request);
  await assert.rejects(()=>reserve("youtube-2026-12-15-10",request));
+ for(const status of [201,422]){
+   let calls=0;
+   const retry=()=>reserve("youtube-2026-12-15-10",async()=>{
+     if(++calls===1)throw Error("Socket closed");
+     return new Response(null,{status});
+   });
+   if(status===201)await retry();else await assert.rejects(retry,/blocked/);
+   assert.equal(calls,2);
+ }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
