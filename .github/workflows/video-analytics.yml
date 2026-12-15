@@ -86,3 +86,10 @@ jobs:
         if: always() && steps.deps.outcome == 'success'
         continue-on-error: true
         run: npm run analytics:push
+      - name: Dünkü yayın denetimi (yalnız okur)
+        # Eksik/mükerrer varsa BU adım kırmızı biter (GitHub kendi bildirimini gönderir);
+        # önceki adımların kaydettikleri etkilenmez. Otomatik yeniden paylaşım YOK.
+        if: always()
+        env:
+          IG_ACCESS_TOKEN: ${{ env.IG_TOKEN_RESOLVED || secrets.IG_ACCESS_TOKEN }}
+        run: npx tsx scripts/publish-audit.ts

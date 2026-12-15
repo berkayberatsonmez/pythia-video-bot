@@ -68,7 +68,7 @@ jobs:
         run: npm ci
 
       - name: Video araçları
-        run: sudo apt-get install -y ffmpeg python3-qrcode python3-pil fonts-dejavu-core
+        run: sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
 
       - name: Kısa video eğilimleri
         if: github.ref == 'refs/heads/main'

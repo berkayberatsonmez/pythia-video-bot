@@ -9,7 +9,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { BackgroundMusic } from "./components/shared";
+import { BackgroundMusic, profileLinkOk } from "./components/shared";
 import { type Voiceover, getSegs, VoiceTrack } from "./components/voiceover";
 import type { SkyAccent, SkyCard } from "./data/sky-types";
 
@@ -467,11 +467,11 @@ const Cta: React.FC<{ sky: SkyCard }> = ({ sky }) => {
           boxShadow: `0 0 ${24 + glow * 24}px ${a.main}`,
         }}
       >
-        ÜCRETSİZ DENE
+        App Store ve Google Play'de
       </div>
-      <div style={{ fontFamily: FONT, fontSize: 32, color: INK, marginTop: 24, transform: `translateY(${Math.sin(frame * 0.2) * 8}px)` }}>
-        Profildeki linke dokun
-      </div>
+      {profileLinkOk() && (
+        <div style={{ fontFamily: FONT, fontSize: 32, color: INK, marginTop: 24 }}>Profildeki bağlantıdan ulaş</div>
+      )}
     </AbsoluteFill>
   );
 };

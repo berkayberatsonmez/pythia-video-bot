@@ -21,6 +21,9 @@ import { postReelFromFile, recentPostTimestamps } from "./upload-instagram";
 import { slotSkipReason } from "./slot-guard";
 import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
+import { buildNarration } from "./narration";
+import { assertVoiced } from "./voice-guard";
+import { profileLinkVerified } from "./config";
 import { TTS_VOICE } from "./tts";
 import { buildStoryVoice } from "./story-voice";
 import type { StoryVoice } from "../src/data/story-scripts";
@@ -92,6 +95,7 @@ function renderOne(
   const props: Record<string, unknown> = { [v.propKey]: v.id };
   if (v.extraProps) Object.assign(props, v.extraProps);
   props.theme = themeFor(dayNumber(), v.slot); // arka plan teması + müzik ofseti (shared.tsx)
+  props.profileLinkVerified = profileLinkVerified(); // 'profildeki bağlantı' yalnız doğrulanınca (varsayılan kapalı)
   if (voiceover) props.voiceover = voiceover;
   if (storyVoice) props.voice = storyVoice; // animasyonlu hikâye: iki sesli diyalog
   writeFileSync(propsFile, JSON.stringify(props));
@@ -191,6 +195,8 @@ async function main() {
         e instanceof Error ? e.message : e,
       );
     }
+    // Konuşmalı biçim seslendirmesiz (sessiz) yayına ÇIKMAZ: açık hatayla durur.
+    if (v.category !== "story") assertVoiced(`${v.category}/${v.id}`, buildNarration(v.category, v.id) !== null, Boolean(voiceover));
     // Animasyonlu hikâye: anlatıcı yerine iki sesli diyalog (Pi + "sen")
     let storyVoice: StoryVoice | null = null;
     if (v.category === "story") {

@@ -20,7 +20,7 @@ jobs:
           cache: npm
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg python3-qrcode python3-pil fonts-dejavu-core fonts-noto-color-emoji libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64
+          sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core fonts-noto-color-emoji libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64
           npm ci
           npx remotion browser ensure
       - name: Trend scan

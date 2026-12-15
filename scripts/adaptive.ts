@@ -2,7 +2,10 @@
 export const DAY = 86400000;
 export const startDay = Date.parse("2026-12-15") / DAY;
 export type Network = "instagram" | "youtube" | "tiktok";
-type Row = {topics?:string[]; from: number; scores: Record<string, number>};
+// counts (isteğe bağlı): biçim başına OLGUNLAŞMIŞ (≥72 sa) video sayısı. Verilmişse ve
+// MIN_MATURED'ın altındaysa o biçimin skoru yok sayılır — az veriyle kazanan ilan edilmez.
+export const MIN_MATURED = 10;
+type Row = {topics?:string[]; from: number; scores: Record<string, number>; counts?: Record<string, number>};
 export function history(network: Network, raw=process.env.FORMAT_MODEL): Row[] {
   try {
     const rows = JSON.parse(raw || "{}")[network];
@@ -12,6 +15,8 @@ export function history(network: Network, raw=process.env.FORMAT_MODEL): Row[] {
   } catch { return []; }
 }
 export function factor(row:Row|undefined, key:string) {
+  const n=row?.counts?.[key];
+  if(row?.counts && !(typeof n==="number" && n>=MIN_MATURED)) return 1;
   const v=row?.scores[key];
   return typeof v==="number" && Number.isFinite(v) ? Math.min(1.3,Math.max(.7,v)) : 1;
 }

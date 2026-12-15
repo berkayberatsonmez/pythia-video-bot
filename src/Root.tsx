@@ -25,6 +25,9 @@ import { ZODIAC_BEHAVIORS, getBehaviorById } from "./data/zodiac-behaviors";
 import { CompatibilityVideo } from "./CompatibilityVideo";
 import { ZODIAC_COMPATIBILITY, getCompatibilityById } from "./data/zodiac-compatibility";
 import { SkyEvent } from "./SkyEvent";
+import { NewFormatVideo, durationsFromVoice, type NewFormatProps } from "./new-formats/NewFormatVideo";
+import { getEntry, ALL_ENTRIES } from "./new-formats/content";
+import { buildTimeline } from "./new-formats/timeline";
 import { SKY_SAMPLE } from "./data/sky-sample";
 import { StoryVideo, storyDurationFrames } from "./StoryVideo";
 import { STORY_SCRIPTS, getStoryById, type StoryVoice } from "./data/story-scripts";
@@ -119,9 +122,32 @@ const CompatibilityWrapper: React.FC<{
   return <CompatibilityVideo compat={compat} voiceover={voiceover} tiktokClean={tiktokClean} />;
 };
 
+// ─── Yeni biçimler (uyum / ilişki / rüya) — canlı rotasyona BAĞLI DEĞİL ─────
+const NewFormatWrapper: React.FC<{
+  entryId: string;
+  opening: NewFormatProps["opening"];
+  voiceover?: NewFormatProps["voiceover"];
+  profileLinkVerified?: boolean;
+}> = ({ entryId, opening, voiceover, profileLinkVerified }) => (
+  <NewFormatVideo entry={getEntry(entryId) ?? ALL_ENTRIES[0]} opening={opening} voiceover={voiceover} profileLinkVerified={profileLinkVerified} />
+);
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="NewFormatVideo"
+        component={NewFormatWrapper}
+        durationInFrames={14 * 30}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ entryId: ALL_ENTRIES[0].id, opening: "warp" as NewFormatProps["opening"] }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: buildTimeline(durationsFromVoice(props.voiceover)).total,
+        })}
+      />
+
       {/* ═══ RÜYA — 10 sembol ═══════════════════════════════════════ */}
       {/* Render: npx remotion render src/index.ts DreamSymbolVideo \
                   out/v.mp4 --props='{"symbolId":"snake"}'                */}

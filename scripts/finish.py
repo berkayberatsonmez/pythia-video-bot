@@ -46,30 +46,12 @@ def mix(src,net,fmt,slot,day,spoken=False):
                 '[1:a]aresample=44100,volume=1.4,adelay=100:all=1[hook]',
                 f'[2:a]aresample=44100,volume=1.25,adelay={start}:all=1[tail]',
                 '[bed][hook][tail]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.88:level=false[a]']
-        if net!='tiktok':
-            from PIL import Image,ImageDraw,ImageFont
-            import qrcode
-            code=qrcode.QRCode(border=4)
-            code.add_data(url(net,day,slot,fmt))
-            code.make(fit=True)
-            code.box_size=max(2,int(w*.34)//(code.modules_count+8))
-            qr=code.make_image().convert('RGB')
-            pad=w//56
-            bw=qr.width+pad*2
-            card=Image.new('RGB',(bw,qr.height+pad*2+w//15),'white')
-            card.paste(qr,(pad,pad))
-            font=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf' if os.name=='nt' else '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',w//36)
-            ImageDraw.Draw(card).text((bw//2,qr.height+pad+w//36),'Google Play • Tara',fill='#12182b',anchor='mm',font=font)
-            png=Path(tmp)/'qr.png'
-            card.save(png)
-            args+=['-i',str(png)]
-            filters.append(f"[0:v][{1 if spoken else 3}:v]overlay=x=W*0.08:y=H*0.57:enable='gte(t,{dur-2.65})'[video]")
         if filters:args+=['-filter_complex',';'.join(filters)]
-        args+=['-map','0:v' if net=='tiktok' else '[video]','-map','0:a' if spoken else '[a]']
-        args+=['-c:v','copy'] if net=='tiktok' else ['-c:v','libx264','-preset','veryfast','-crf','17','-threads','2','-pix_fmt','yuv420p']
+        args+=['-map','0:v','-map','0:a' if spoken else '[a]']
+        args+=['-c:v','copy']  # QR kaplaması kaldırıldı: görüntü yeniden kodlanmaz
         args+=['-c:a','copy'] if spoken else ['-c:a','aac','-b:a','160k']
         subprocess.run(args+['-movflags','+faststart','-t',str(dur),str(out)],check=True,timeout=360)
-        print(net,fmt,'existing narration' if spoken else intro,'QR' if net!='tiktok' else 'clean',flush=True)
+        print(net,fmt,'existing narration' if spoken else intro,'clean',flush=True)
     return out
 if __name__=='__main__':
     if sys.argv[1]=='postpeer':

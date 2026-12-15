@@ -393,6 +393,16 @@ export const Question: React.FC<{
 // ═══════════════════════════════════════════════════════════════════════════
 // LogoCta — Pythia logo + CTA (tüm kategoriler ortak kapanış)
 // ═══════════════════════════════════════════════════════════════════════════
+// Profil bağlantısı ifadesi YALNIZ PROFILE_LINK_VERIFIED=true iken (render betiği
+// profileLinkVerified girdisini geçirir; varsayılan kapalı).
+export const profileLinkOk = (): boolean => {
+  try {
+    return (getInputProps() as { profileLinkVerified?: unknown }).profileLinkVerified === true;
+  } catch {
+    return false;
+  }
+};
+
 export const LogoCta: React.FC<{ subtitle?: string }> = ({
   subtitle = "AI ile detaylı mistik yorum",
 }) => {
@@ -408,7 +418,6 @@ export const LogoCta: React.FC<{ subtitle?: string }> = ({
   const opacity = interpolate(enter, [0, 1], [0, 1]);
   const scale = interpolate(enter, [0, 1], [0.5, 1]);
   const glow = (Math.sin(frame * 0.1) + 1) * 0.5;
-  const bounce = Math.sin(frame * 0.2) * 8; // CTA "indir" oku zıplatma
 
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
@@ -470,21 +479,13 @@ export const LogoCta: React.FC<{ subtitle?: string }> = ({
             boxShadow: `0 0 ${24 + glow * 24}px ${GOLD}`,
           }}
         >
-          🔮 ÜCRETSİZ İNDİR
+          App Store ve Google Play'de
         </div>
-        <div
-          style={{
-            fontSize: 34,
-            color: "#ffffff",
-            marginTop: 22,
-            fontFamily: "Georgia, serif",
-            letterSpacing: 1,
-            transform: `translateY(${bounce}px)`,
-            textShadow: "0 0 20px rgba(168,85,247,0.7)",
-          }}
-        >
-          👇 Profildeki linke dokun
-        </div>
+        {profileLinkOk() && (
+          <div style={{ fontSize: 34, color: "#ffffff", marginTop: 22, fontFamily: "Georgia, serif" }}>
+            Profildeki bağlantıdan ulaş
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

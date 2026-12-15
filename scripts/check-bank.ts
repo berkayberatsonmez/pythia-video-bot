@@ -4,6 +4,8 @@ import { STORY_SCRIPTS, storySpeech } from "../src/data/story-scripts";
 import { speechText } from "./story-voice";
 import { skyEventForDay } from "./sky-events";
 import { createHash } from "node:crypto";
+import { ALL_ENTRIES } from "../src/new-formats/content";
+import { spokenLines } from "./new-format-voice";
 import { existsSync } from "node:fs";
 
 const missing:Record<string,string[]>={};
@@ -25,6 +27,7 @@ for(const p of Object.values(POOLS)) for(const id of p.ids) {
 }
 for(const story of STORY_SCRIPTS) for(const part of storySpeech(story))
   add(speechText(part.text),part.speaker==="pi"?"Emel":"Ahmet");
+for(const e of ALL_ENTRIES) for(const t of Object.values(spokenLines(e))) add(t,e.voice);
 const today=Math.floor(Date.now()/86400000);
 for(let day=today;day<today+45;day++){
   const event=skyEventForDay(day);
