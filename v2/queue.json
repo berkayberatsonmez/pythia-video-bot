@@ -107,6 +107,27 @@
       }
     },
     {
+      "id": "ruyani-sec",
+      "file": "v2/ruyani-sec.mp4",
+      "sha256": "715160094b68618a75838398982eae0651e7023758dfdf34fdd6b046e7b43636",
+      "format": "B seçenek-düşünme-sonuç",
+      "topic": "rüya manzaraları",
+      "hook": "Düşünmeden seç",
+      "hookType": "düşünmeden seç",
+      "lang": "tr",
+      "voice": "konusmali",
+      "cta": "kart",
+      "durationSec": 14.9,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Düşünmeden seç\nBu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\n\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #rüyatabiri #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Düşünmeden seç\nSen de gördün mü? Rüyanı yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #rüyatabiri",
+        "youtubeTitle": "Düşünmeden seç #shorts",
+        "youtubeDescription": "Bu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
       "id": "uyudun-mu-0317",
       "file": "v2/uyudun-mu-0317.mp4",
       "sha256": "215c31b3da5500ad53b03bd6cf5972c4df5b5fbf99c4e94da962aac3c1157c84",
