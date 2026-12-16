@@ -1,0 +1,42 @@
+name: V3 ses denemesi (yayın yok)
+on:
+  push:
+    branches: ['v3/tts-deneme']
+permissions:
+  contents: read
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci && sudo apt-get install -y -qq ffmpeg && npx tsx scripts/verify-speech.ts
+      - run: |
+          cat > scripts/tmp-tts.ts <<'T'
+          import { writeFileSync } from "node:fs";
+          import { synthWithFallback } from "./tts-fallback";
+          const L: [string, string, string[]][] = [
+            ["tr", "tr-TR-EmelNeural", ["Rüyanda deniz gördüysen bir duygu büyüyor olabilir.", "Akrep ve Balık, uyum yüzde doksan üç.", "Sen hangi kapıyı seçerdin?"]],
+            ["tr", "tr-TR-AhmetNeural", ["Uçtum ama düştüm. Bu ne demek şimdi?"]],
+            ["en", "en-US-AriaNeural", ["Which package would you grab first?", "Two seconds left. Drop it in the blue box."]],
+          ];
+          (async () => {
+            const out: object[] = [];
+            for (const engine of ["msedge-tts", "edge-tts", "piper"]) { process.env.TTS_ENGINE = engine; let i = 0;
+              for (const [dil, v, T] of L) for (const t of T) { const f = `/tmp/ses-${engine}-${dil}-${i++}.mp3`; const s = Date.now();
+                try { const d = await synthWithFallback(t, f, v, { rate: "+12%", pitch: "+0Hz" }); out.push({ engine, dil, v, t, f, d, ms: Date.now() - s }); } catch (e) { console.log("SONUC", engine, dil, "HATA", String(e).slice(0, 300)); } } }
+            writeFileSync("/tmp/ses.json", JSON.stringify(out)); process.exit(0);
+          })();
+          T
+          npx tsx scripts/tmp-tts.ts
+      - run: |
+          pip install -q faster-whisper
+          python3 - <<'P'
+          import json,re,difflib
+          from faster_whisper import WhisperModel
+          m=WhisperModel('small',compute_type='int8');s=lambda x:re.sub(r'[^\w]','',x.lower().replace('93','doksanüç').replace('%','yüzde'))
+          for x in json.load(open('/tmp/ses.json')):
+              d=' '.join(q.text for q in m.transcribe(x['f'],language=x['dil'])[0]).strip();print('SONUC',x['engine'],x['dil'],x['v'],'%.1fsn'%x['d'],x['ms'],'ms','hata %.2f'%(1-difflib.SequenceMatcher(None,s(x['t']),s(d)).ratio()),'|',x['t'],'→',d,flush=True)
+          P
