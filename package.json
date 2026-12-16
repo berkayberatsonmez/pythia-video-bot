@@ -35,6 +35,7 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "video": "tsx scripts/render-one.ts",
+    "verify:speech": "tsx scripts/verify-speech.ts",
     "verify:rotation": "tsx scripts/verify-rotation.ts",
     "verify:sky": "tsx scripts/verify-sky.ts",
     "verify:tiktok": "tsx scripts/verify-tiktok.ts",
