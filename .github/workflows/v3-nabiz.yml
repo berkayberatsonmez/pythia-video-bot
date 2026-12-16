@@ -1,0 +1,26 @@
+name: V3 nabız (geciken işi başlatır)
+# Dakik gelen "Pythia Günlük Video" işi bitince çalışır; GitHub saatini beklemez. V3_NABIZ=1 olmadan hiçbir şey yapmaz. Başlattığı YouTube işi günde birdir; kanal koruması ve gün kaydı ikinci yüklemeyi keser.
+on:
+  workflow_run:
+    workflows: ['Pythia Günlük Video']
+    types: [completed]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: v3-nabiz
+  cancel-in-progress: false
+jobs:
+  nabiz:
+    if: vars.V3_NABIZ == '1' && github.event.workflow_run.event == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/nabiz.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V3_NABIZ: ${{ vars.V3_NABIZ }}
+          NABIZ_KURAL: '[{"is":"daily-video.yml","girdi":{"mode":"youtube"},"sonra":"20:30"}]'
