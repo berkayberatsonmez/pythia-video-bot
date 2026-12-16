@@ -27,6 +27,7 @@ import { existsSync, readFileSync, statSync, copyFileSync, mkdirSync } from "nod
 import { basename, dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { history } from "./adaptive";
+import { gundemGate, gundemNote, gundemWhy, loadGundem, pinnedMatches, type GundemFile, type GundemMatch, type GundemNote } from "./v2-trend";
 
 export const V2_BRAND = "pythia" as const;
 /** İlk canlı gün: 2026-12-29 (sabit 14 günlük pilotun bittiği gün). */
@@ -75,6 +76,8 @@ export type V2Decision = {
   format: string;
   role: V2Role;
   neden: string;
+  /** Yalnız seçimi gündem DEĞİŞTİRDİYSE: konu kimliği, kaynak, tarih, güven (v2-trend.ts). */
+  gundem?: GundemNote;
 };
 export type V2Pick = V2Decision & { record: V2Record; path: string; slot: "morning" | "evening"; contentId: string; category: string };
 
@@ -204,6 +207,8 @@ export type DecideCtx = {
   root: string;
   healthy: (rec: V2Record) => boolean;
   scoresFor: ScoresFor;
+  /** Gün için SABİTLENMİŞ gündem eşleşmeleri (v2-trend.pinnedMatches); yoksa gündem etkisiz. */
+  gundemFor?: (date: string) => GundemMatch[];
 };
 const fmtScore = (n: number | null) => (n === null ? "null" : n.toFixed(2));
 
@@ -280,10 +285,33 @@ function decideDay(platform: V2Platform, day: number, hist: V2Decision[], ctx: D
     langWhy += " (tercih edilen dilde aday yok, dil gevşetildi)";
   }
   if (!rec) return null;
+  // Gündem: yalnız sıralama. Aday havuzu (cands) dışına çıkılmaz; dil dengesi korunur (aynı dil); kota kapalıysa hiçbir şey değişmez.
+  let gundem: GundemMatch | undefined;
+  let gundemWhyText = "";
+  const gm = ctx.gundemFor?.(date) ?? [];
+  if (gm.length) {
+    const gate = gundemGate(hist, day);
+    if (gate.open) {
+      const base = rec;
+      for (const m of gm) {
+        const pool = cands.filter((r) => m.video.includes(r.id) && r.lang === base.lang);
+        if (!pool.length) continue;
+        const hookRank = (r: V2Record) => (m.kanca.includes((r.hookType ?? "").toLowerCase()) ? 0 : 1);
+        pool.sort((a, b) => hookRank(a) - hookRank(b) || usesOf(a.id) - usesOf(b.id) || a.id.localeCompare(b.id));
+        if (pool[0].id !== base.id) {
+          rec = pool[0];
+          gundem = m;
+          gundemWhyText = `; ${gundemWhy(m)}`;
+        }
+        break;
+      }
+    } else if (gm.some((m) => cands.some((r) => m.video.includes(r.id)))) gundemWhyText = `; gündem eşleşmesi var ama uygulanmadı: ${gate.why}`;
+  }
   const skipped = order[0] !== formatSlug(rec.format) ? ` — "${order[0]}" formatında uygun aday kalmadığı için "${formatSlug(rec.format)}"` : "";
   return {
     day, platform, id: rec.id, hook: rec.hook, lang: rec.lang, format: rec.format, role,
-    neden: `${why}${langWhy ? `; ${langWhy}` : ""}${skipped}; seçilen ${rec.id} (${rec.lang}, ${cands.length} uygun aday)`,
+    neden: `${why}${langWhy ? `; ${langWhy}` : ""}${skipped}; seçilen ${rec.id} (${rec.lang}, ${cands.length} uygun aday)${gundemWhyText}`,
+    ...(gundem ? { gundem: gundemNote(gundem) } : {}),
   };
 }
 
@@ -299,7 +327,11 @@ export function replay(platform: V2Platform, day: number, ctx: DecideCtx): { tod
   return { today: last && last.day === day ? last : null, history: hist };
 }
 
-export type V2Options = { env?: Record<string, string | undefined>; root?: string; scoresFor?: ScoresFor; healthy?: (rec: V2Record) => boolean };
+export type V2Options = {
+  env?: Record<string, string | undefined>; root?: string; scoresFor?: ScoresFor; healthy?: (rec: V2Record) => boolean;
+  /** Test: gündem dosyası (varsayılan <root>/gundem.json; yok/bozuksa sinyalsiz). */
+  gundem?: GundemFile | null;
+};
 /** Ana giriş: kapı kapalıysa / uygun video yoksa null → çağıran mevcut seçimi AYNEN sürdürür. */
 export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
   const env = opts.env ?? process.env;
@@ -311,6 +343,10 @@ export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}):
     queue, root,
     healthy: opts.healthy ?? ((r) => recordHealth(r, root).ok),
     scoresFor: opts.scoresFor ?? defaultScoresFor,
+    gundemFor: (() => {
+      const g = opts.gundem !== undefined ? opts.gundem : loadGundem(root);
+      return (date: string) => pinnedMatches(g, date);
+    })(),
   };
   const dec = replay(platform, day, ctx).today;
   if (!dec) return null;
@@ -320,7 +356,7 @@ export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}):
 
 /** Günlük kayıt (analytics) için: seçimin nedenini ve dilini taşıyan props. */
 export const v2Props = (p: V2Pick) => ({
-  v2: { id: p.id, role: p.role, neden: p.neden, lang: p.lang, format: p.format, sha256: p.record.sha256, platform: p.platform },
+  v2: { id: p.id, role: p.role, neden: p.neden, lang: p.lang, format: p.format, sha256: p.record.sha256, platform: p.platform, ...(p.gundem ? { gundem: p.gundem } : {}) },
 });
 
 // ─── CLI ────────────────────────────────────────────────────────────────────

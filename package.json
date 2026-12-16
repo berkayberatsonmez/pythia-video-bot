@@ -48,6 +48,7 @@
     "verify:new-formats": "tsx scripts/verify-new-formats.ts",
     "verify:new-format-rotation": "tsx scripts/verify-new-format-rotation.ts",
     "verify:v2-queue": "TZ=Europe/Istanbul tsx scripts/verify-v2-queue.ts",
+    "verify:v2-trend": "TZ=Europe/Istanbul tsx scripts/verify-v2-trend.ts",
     "v2:import": "tsx scripts/v2-import.ts",
     "v2:preview": "tsx scripts/v2-queue.ts preview",
     "verify:publish-audit": "tsx scripts/verify-publish-audit.ts",

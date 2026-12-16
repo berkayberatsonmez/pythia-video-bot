@@ -39,6 +39,22 @@ jobs:
       - name: Bağımlılıklar
         id: deps
         run: npm ci
+      # V2 gündem sinyali: mevcut günlük analiz işinin içinde (yeni zamanlayıcı yok). Depo değişkeni V2_GUNDEM=1 değilse ATLANIR.
+      # Ağ/ayrıştırma hatası işi düşürmez (script çıkış 0). Dosya v2/gundem.json: yarının günü için bir kez yazılan sabit kayıtlar
+      # (scripts/v2-trend.ts neden sabit olduğunu anlatır). Değişirse main'e tek commit (yalnız bu dosya).
+      - name: V2 gündem sinyali (yalnız V2_GUNDEM=1)
+        if: vars.V2_GUNDEM == '1'
+        continue-on-error: true
+        run: |
+          python3 scripts/gundem-v2.py
+          if [ -n "$(git status --porcelain -- v2/gundem.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add v2/gundem.json
+            git commit -m "chore(v2): gündem sinyali [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: Kayıt ve rapor testleri
         run: npm run verify:analytics
       - name: Arşivi indir
