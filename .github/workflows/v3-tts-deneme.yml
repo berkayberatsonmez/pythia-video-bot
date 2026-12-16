@@ -1,0 +1,23 @@
+name: V3 ses denemesi (yayın yok)
+on:
+  push:
+    branches: ['v3/tts-deneme']
+permissions:
+  contents: read
+jobs:
+  ses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: |
+          cat > scripts/tmp-tts.ts <<'T'
+          import { synth } from "./tts";
+          (async () => { for (let i = 0; i < 3; i++) try { console.log("SONUC", process.env.AD, await synth(`Deneme cümlesi ${i} ${Date.now()}`, `/tmp/a${i}.mp3`)); } catch (e) { console.log("SONUC", process.env.AD, "HATA", String(e).slice(0, 120)); } process.exit(0); })();
+          T
+          AD=$(node -p "require('./node_modules/msedge-tts/package.json').version") npx tsx scripts/tmp-tts.ts
+          npm i --no-save msedge-tts@2.1.1
+          AD=$(node -p "require('./node_modules/msedge-tts/package.json').version") npx tsx scripts/tmp-tts.ts
