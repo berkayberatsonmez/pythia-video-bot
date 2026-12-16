@@ -29,6 +29,7 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       NEW_FORMATS: ${{ vars.NEW_FORMATS }}
+      V2_QUEUE: ${{ vars.V2_QUEUE }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

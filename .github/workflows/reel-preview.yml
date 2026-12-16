@@ -10,6 +10,7 @@ jobs:
     env:
       ADAPTIVE: '1'
       NEW_FORMATS: ${{ vars.NEW_FORMATS }}
+      V2_QUEUE: ${{ vars.V2_QUEUE }}
       FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
     steps:
       - uses: actions/checkout@v4
@@ -34,8 +35,13 @@ jobs:
           npx tsx scripts/verify-adaptive.ts
           npx tsx scripts/tiktok-rotation.ts
           FMT=$(node -p 'require("fs").readdirSync("out/tiktok").find(f=>f.endsWith(".mp4")).split("-")[0]')
-          python3 scripts/finish.py out/tiktok/*.mp4 instagram "$FMT" morning 00000000 1
-          cp out/tiktok/*-instagram.mp4 preview.mp4
+          if [ "$FMT" = "v2" ]; then
+            # V2 hazır video: kaplama/finish uygulanmaz, olduğu gibi önizlenir
+            cp out/tiktok/*.mp4 preview.mp4
+          else
+            python3 scripts/finish.py out/tiktok/*.mp4 instagram "$FMT" morning 00000000 1
+            cp out/tiktok/*-instagram.mp4 preview.mp4
+          fi
           ffprobe -v error -show_entries stream=codec_name,width,height,duration preview.mp4
       - uses: actions/upload-artifact@v4
         with:

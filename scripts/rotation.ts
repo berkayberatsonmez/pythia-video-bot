@@ -24,6 +24,7 @@ import { ZODIAC_COMPATIBILITY } from "../src/data/zodiac-compatibility";
 import { SEASON_RANKINGS } from "../src/data/zodiac-season-rankings";
 import { NAMES } from "../src/data/names";
 import { STORY_SCRIPTS } from "../src/data/story-scripts";
+import { applyV2Queue } from "./v2-rotation";
 import { buildSkyCard, dateToDay, dayToDate, skyEventForDay } from "./sky-events";
 import { applyNewFormats } from "./new-format-rotation";
 import { gundemFocus } from "./gundem";
@@ -143,7 +144,7 @@ export const POOLS: Record<PoolKey, Pool> = {
 
 export type SelectedVideo = {
   slot: "morning" | "evening";
-  poolKey: PoolKey | "sky" | "newformat";
+  poolKey: PoolKey | "sky" | "newformat" | "v2";
   /** Render'a ek prop (Gök Gündemi: tam `sky` kartı). */
   extraProps?: Record<string, unknown>;
   label: string;
@@ -730,7 +731,9 @@ let defaultPlanner: ReturnType<typeof createPlanner> | null = null;
  */
 export function getVideosForDay(day: number, network: Network="instagram"): SelectedVideo[] {
   // NEW_FORMATS=1 ve gün >= 29 Ara 2026 (A/B planı) değilse taban seçim AYNEN döner (new-format-rotation.ts).
-  return applyNewFormats(day, network, baseVideosForDay(day, network));
+  const picks = applyNewFormats(day, network, baseVideosForDay(day, network));
+  // V2_QUEUE=1 ve gün >= 29 Ara 2026 ve onaylı, sağlam, 30 günde tekrarsız video varsa V2; yoksa aynı dizi (v2-rotation.ts).
+  return applyV2Queue(day, network, picks);
 }
 
 /** Yeni biçim katmanından ÖNCEKİ seçim (karşılaştırma testi için dışa açık). */

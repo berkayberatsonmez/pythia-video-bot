@@ -28,6 +28,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { isV2Category, recordForContentId, copyVerified, probeMedia } from "./v2-queue";
 import { getVideosForDay, type SelectedVideo } from "./rotation";
 import { themeFor, voiceFor } from "./variety";
 import { dateToDay } from "./sky-events";
@@ -71,7 +72,8 @@ export function buildPick(date: string) {
   const v = pickMorning(date);
   const opts = { date, slot: "morning" as const };
   const igCaption = buildInstagramCaption(v.category, v.id, opts);
-  const caption = tiktokCaptionFromIg(igCaption);
+  // V2: açıklama kuyruk kaydının TikTok metnidir (IG'den türetilmez).
+  const caption = isV2Category(v.category) ? buildTikTokMetadata(v.category, v.id, opts).caption : tiktokCaptionFromIg(igCaption);
   const line1 = buildTikTokMetadata(v.category, v.id, opts).line1; // dedup/günlük anahtarı
   return { v, date, caption, line1, hook: igCaption.split("\n")[0] };
 }
@@ -80,6 +82,14 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
   const day = dateToDay(date);
   mkdirSync(OUT_DIR, { recursive: true });
   const outPath = join(OUT_DIR, `${v.category}-${v.id}.mp4`);
+  if (isV2Category(v.category)) {
+    // V2: önceden üretilmiş, onaylı video → Remotion render ve finish YOK; sha256 + ses/format doğrulanarak kopyalanır.
+    const rec = recordForContentId(v.id);
+    if (!rec) throw new Error(`V2 kaydı bulunamadı: ${v.id}`);
+    copyVerified(rec, outPath);
+    if (!probeMedia(outPath, rec.durationSec).ok) throw new Error(`V2 çıktısı doğrulanamadı: ${v.id}`);
+    return outPath;
+  }
 
   // Seslendirme: render-rotation.ts ile aynı mantık (ses/tema sabah slotundan).
   let voiceover: Voiceover | null = null;

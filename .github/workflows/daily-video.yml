@@ -39,6 +39,7 @@ env:
   FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
   ADAPTIVE: ${{ vars.ADAPTIVE || '1' }}
   NEW_FORMATS: ${{ vars.NEW_FORMATS }}
+  V2_QUEUE: ${{ vars.V2_QUEUE }}
 
 jobs:
   daily:

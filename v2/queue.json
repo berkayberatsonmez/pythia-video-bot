@@ -1,0 +1,131 @@
+{
+  "surum": 1,
+  "kayitlar": [
+    {
+      "id": "akrep-guven",
+      "file": "v2/akrep-guven.mp4",
+      "sha256": "f1ae77833e7331a2bfc9cb5dc646e40c81cf54ba73c9c1bda04e2463b0d6cb5a",
+      "format": "H karakter-çatışma-komik sonuç",
+      "topic": "burç/ilişki",
+      "hook": "Akrep sana güvenmeye başlayınca…",
+      "hookType": "günlük hayattan",
+      "lang": "tr",
+      "voice": "konusmasiz",
+      "cta": "kart",
+      "durationSec": 12.4,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Akrep sana güvenmeye başlayınca…\nBurç mizahı: herkes içinden kendinden bir parça bulabilir.\n\nBu videoyu o burca gönder.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #burçlar #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Akrep sana güvenmeye başlayınca…\nBu videoyu o burca gönder.\nEğlence amaçlıdır.\n#pythia #burç #burçlar",
+        "youtubeTitle": "Akrep sana güvenmeye başlayınca… #shorts",
+        "youtubeDescription": "Burç mizahı: herkes içinden kendinden bir parça bulabilir.\nBu videoyu o burca gönder.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
+      "id": "aslan-kova-kac",
+      "file": "v2/aslan-kova-kac.mp4",
+      "sha256": "6f61200523581bffcaf5c0c9183355d6b94088b4a60913164408de009cc51764",
+      "format": "C gerçek uygulama deneyimi",
+      "topic": "burç uyumu",
+      "hook": "Aslan + Kova: yüzde kaç?",
+      "hookType": "sayı tahmini",
+      "lang": "tr",
+      "voice": "konusmali",
+      "cta": "kart",
+      "durationSec": 9.8,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Aslan + Kova: yüzde kaç?\nPythia'da bir bakış: yorum olarak oku, eğlen.\n\nAklındaki burç çiftini yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #burçuyumu #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Aslan + Kova: yüzde kaç?\nAklındaki burç çiftini yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #burçuyumu",
+        "youtubeTitle": "Aslan + Kova: yüzde kaç? #shorts",
+        "youtubeDescription": "Pythia'da bir bakış: yorum olarak oku, eğlen.\nAklındaki burç çiftini yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
+      "id": "duserken-uyanmak",
+      "file": "v2/duserken-uyanmak.mp4",
+      "sha256": "211f1206ddc712de1d4daaedd364fd3578e2e0a7d5ab6ea74bea29628ed722c8",
+      "format": "B sinematik rüya",
+      "topic": "düşme rüyası",
+      "hook": "Tam düşecekken uyandın mı?",
+      "hookType": "yarım kalan an",
+      "lang": "tr",
+      "voice": "konusmasiz",
+      "cta": "kart",
+      "durationSec": 8.2,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Tam düşecekken uyandın mı?\nBu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\n\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #rüyatabiri #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Tam düşecekken uyandın mı?\nSen de gördün mü? Rüyanı yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #rüyatabiri",
+        "youtubeTitle": "Tam düşecekken uyandın mı? #shorts",
+        "youtubeDescription": "Bu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
+      "id": "koridordaki-kapi",
+      "file": "v2/koridordaki-kapi.mp4",
+      "sha256": "3fb038cc7068b6429257031dd74f0b92569cc88bbd5c85afe210866e300e933a",
+      "format": "B sinematik rüya",
+      "topic": "kapı rüyası",
+      "hook": "Bu koridoru gördün mü?",
+      "hookType": "tanıdık rüya",
+      "lang": "tr",
+      "voice": "konusmali",
+      "cta": "kart",
+      "durationSec": 10.1,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Bu koridoru gördün mü?\nBu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\n\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #rüyatabiri #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Bu koridoru gördün mü?\nSen de gördün mü? Rüyanı yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #rüyatabiri",
+        "youtubeTitle": "Bu koridoru gördün mü? #shorts",
+        "youtubeDescription": "Bu sahne sana tanıdık geldi mi? Rüyalar farklı okunabilir.\nSen de gördün mü? Rüyanı yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
+      "id": "ruyada-ucmak-ekran",
+      "file": "v2/ruyada-ucmak-ekran.mp4",
+      "sha256": "21ca65b66829042c9bdadb51d22d7da82cdae60cd3305f0407f8b1e5754feeae",
+      "format": "C gerçek uygulama deneyimi",
+      "topic": "rüyada uçmak",
+      "hook": "Rüyanda uçtun ve düşmekten korktun mu?",
+      "hookType": "ortak deneyim",
+      "lang": "tr",
+      "voice": "konusmali",
+      "cta": "kart",
+      "durationSec": 11,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Rüyanda uçtun ve düşmekten korktun mu?\nPythia'da bir bakış: yorum olarak oku, eğlen.\n\nAklındaki burç çiftini yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #burçuyumu #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Rüyanda uçtun ve düşmekten korktun mu?\nAklındaki burç çiftini yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #burçuyumu",
+        "youtubeTitle": "Rüyanda uçtun ve düşmekten korktun mu? #shorts",
+        "youtubeDescription": "Pythia'da bir bakış: yorum olarak oku, eğlen.\nAklındaki burç çiftini yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    },
+    {
+      "id": "uyudun-mu-0317",
+      "file": "v2/uyudun-mu-0317.mp4",
+      "sha256": "3d3823c69191b5b50989fd007321c512be104650717d94ba7ffa3a87cc5f4dcb",
+      "format": "A kurgu sohbet",
+      "topic": "ilişki",
+      "hook": "Saat 03.17",
+      "hookType": "yarım kalan mesaj",
+      "lang": "tr",
+      "voice": "konusmasiz",
+      "cta": "yok",
+      "durationSec": 10,
+      "approved": false,
+      "approvedAt": null,
+      "captions": {
+        "instagram": "Saat 03.17\nGece yarısı gelen bir mesaj. Sen ne yapardın?\n\nSen olsan ne yazardın? Yorumlara yaz.\n\n🔮 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n📱 Pythia — App Store ve Google Play'de\n\n#pythia #burç #ilişki #mistik #rüya\n\n* Yalnızca eğlence amaçlıdır.",
+        "tiktok": "Saat 03.17\nSen olsan ne yazardın? Yorumlara yaz.\nEğlence amaçlıdır.\n#pythia #burç #ilişki",
+        "youtubeTitle": "Saat 03.17 #shorts",
+        "youtubeDescription": "Gece yarısı gelen bir mesaj. Sen ne yapardın?\nSen olsan ne yazardın? Yorumlara yaz.\n\n📱 Pythia — AI ile rüya tabiri, tarot, burç, numeroloji\n🌍 8 dilde, 175 ülkede\nPythia’yı App Store ve Google Play’de bulabilirsin.\n\n#Shorts #Pythia #burç\n\n* Yalnızca eğlence amaçlıdır."
+      }
+    }
+  ]
+}

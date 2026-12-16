@@ -33,6 +33,7 @@ import {
   type Slot,
   type TopicalContext,
 } from "./topical";
+import { isV2Category, recordForContentId, v2FirstComment } from "./v2-queue";
 
 /**
  * Güncel bağlam seçenekleri. Verilmezse tarih = bugün (İstanbul), slot = sabah.
@@ -744,6 +745,16 @@ function storyMeta(id: string, o?: MetaOpts): VideoMeta | null {
 
 // ─── Dispatcher ──────────────────────────────────────────────────────────
 export function buildMetadata(category: string, id: string, opts?: MetaOpts): VideoMeta {
+  if (isV2Category(category)) {
+    // V2 (onaylı hazır video): metin kuyruk kaydından gelir; bitmiş video, kaplama yok.
+    const rec = recordForContentId(id);
+    if (!rec) throw new Error(`V2 kaydı bulunamadı: ${id}`);
+    return {
+      title: clampTitle(rec.captions.youtubeTitle),
+      description: rec.captions.youtubeDescription.slice(0, 5000),
+      tags: clampTags(["Pythia", "shorts", "rüya tabiri", "burç", "mistik"]),
+    };
+  }
   let meta: VideoMeta | null = null;
   switch (category) {
     case "dream":
@@ -843,6 +854,11 @@ function igAssemble(p: {
 }
 
 export function buildInstagramCaption(category: string, id: string, opts?: MetaOpts): string {
+  if (isV2Category(category)) {
+    const rec = recordForContentId(id);
+    if (!rec) throw new Error(`V2 kaydı bulunamadı: ${id}`);
+    return rec.captions.instagram.slice(0, 2150);
+  }
   const T = topicalFor(category, id, opts);
   const tags = topicalHashtags(T, TAG_CAP.instagram, true);
   const captionLine = T.captionLine;
@@ -1060,6 +1076,7 @@ export function buildInstagramCaption(category: string, id: string, opts?: MetaO
 // ─── İlk yorum — paylaşımdan hemen sonra otomatik bırakılır (etkileşim) ────
 // Cevabı kolay soru → çok yorum gelir. Sabitlemeyi (pin) kullanıcı elle yapar.
 export function buildFirstComment(category: string, id: string): string {
+  if (isV2Category(category)) return v2FirstComment(recordForContentId(id));
   if (category === "newformat") {
     const e = entryOf(id);
     if (e) return nfFirstComment(e);
@@ -1154,6 +1171,11 @@ function ttAssemble(
 }
 
 export function buildTikTokMetadata(category: string, id: string, opts?: MetaOpts): TikTokMeta {
+  if (isV2Category(category)) {
+    const rec = recordForContentId(id);
+    if (!rec) throw new Error(`V2 kaydı bulunamadı: ${id}`);
+    return { caption: rec.captions.tiktok, line1: rec.captions.tiktok.split("\n")[0].trim() };
+  }
   const T = topicalFor(category, id, opts);
   // TikTok: marka etiketi yok (eski kural), en çok 5 niş etiket; line1 (dedup anahtarı) tarihten BAĞIMSIZ.
   const tags = topicalHashtags(T, TAG_CAP.tiktok, false);

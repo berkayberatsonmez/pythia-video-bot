@@ -14,6 +14,7 @@ import { spawnSync } from "node:child_process";
 import { writeFileSync, unlinkSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { isV2Category, recordForContentId, copyVerified } from "./v2-queue";
 import { getVideosForDay, dayNumber, getTodaysVideos, type SelectedVideo } from "./rotation";
 import { themeFor, voiceFor } from "./variety";
 import { authorize, uploadVideoFile } from "./upload-youtube";
@@ -83,6 +84,14 @@ function todayStamp(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
+/** Yayın günlüğü bağlamı: yeni biçim ve V2 için props (V2'de ayrıca hook metni). */
+function ctxExtra(v: SelectedVideo): { props?: Record<string, unknown>; hook?: string } {
+  if (!v.extraProps) return {};
+  if (v.category === "newformat") return { props: v.extraProps };
+  if (isV2Category(v.category)) return { props: v.extraProps, hook: String(v.extraProps.hook ?? "") || undefined };
+  return {};
+}
+
 function renderOne(
   v: SelectedVideo,
   voiceover: Voiceover | null,
@@ -92,6 +101,14 @@ function renderOne(
     OUTPUT_DIR,
     `${todayStamp()}_${v.slot}_${v.category}-${v.id}.mp4`,
   );
+  if (isV2Category(v.category)) {
+    // V2: video önceden üretildi ve onaylandı → Remotion render YOK; sha256 + ses/format doğrulanarak kopyalanır.
+    const rec = recordForContentId(v.id);
+    if (!rec) throw new Error(`V2 kaydı bulunamadı: ${v.id}`);
+    copyVerified(rec, outPath);
+    console.log(`\n📼 V2 hazır video → ${v.label} → ${v.id}  (${v.slot})\n   ${outPath}\n   neden: ${(v.extraProps as { v2?: { neden?: string } } | undefined)?.v2?.neden ?? "-"}`);
+    return outPath;
+  }
   const propsFile = join(tmpdir(), `pythia-rot-${Date.now()}-${v.slot}.json`);
   const props: Record<string, unknown> = { [v.propKey]: v.id };
   if (v.extraProps) Object.assign(props, v.extraProps);
@@ -178,6 +195,11 @@ async function main() {
   for (const v of picks) {
     // Seslendirme üret (başarısızsa sessiz fallback — videoyu bozma)
     let voiceover: Voiceover | null = null;
+    if (isV2Category(v.category)) {
+      // V2: ses videonun içinde hazır (ffprobe ile doğrulanır); seslendirme/assertVoiced uygulanmaz.
+      rendered.push({ v, path: renderOne(v, null, null), spoken: true });
+      continue;
+    }
     if (v.category === "newformat") {
       // Yeni biçim: ses yalnız bankadan; eksikse hata fırlar (sessiz yayın YOK).
       const nv = await loadLiveVoiceover(v.id);
@@ -236,8 +258,8 @@ async function main() {
         const publishAt = UPLOAD_NOW ? undefined : youtubeOnly ? planned.toISOString() : slotPublishAt(v.slot);
         await uploadVideoFile(auth, finish(path, "youtube", v.category, v.slot, publishAt ?? istanbulDay(started), spoken), v.category, v.id, PRIVACY, publishAt, {
           slot: v.slot,
-          format: v.poolKey,
-          ...(v.extraProps && v.category === "newformat" ? { props: v.extraProps } : {}),
+          format: isV2Category(v.category) ? v.category : v.poolKey,
+          ...ctxExtra(v),
         });
       } catch (e) {
         console.error(`❌ Upload başarısız (${v.label} ${v.id}):`, e);
@@ -265,8 +287,8 @@ async function main() {
         if(guarded) process.env.IG_CURRENT_SLOT=igKey(v.slot,started);
         const mediaId = await postReelFromFile(finish(path, "instagram", v.category, v.slot, istanbulDay(started), spoken), v.category, v.id, "reels", {
           slot: v.slot,
-          format: v.poolKey,
-          ...(v.extraProps && v.category === "newformat" ? { props: v.extraProps } : {}),
+          format: isV2Category(v.category) ? v.category : v.poolKey,
+          ...ctxExtra(v),
         });
         if (mediaId === "skipped") {
           console.log(`   ⏭️ ${v.label} → atlandı (mükerrer koruması)`);
