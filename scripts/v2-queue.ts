@@ -339,7 +339,9 @@ export type V2Options = {
 };
 /** Ana giriş: kapı kapalıysa / uygun video yoksa null → çağıran mevcut seçimi AYNEN sürdürür. */
 export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
-  return v2PickQueue(platform, day, opts) ?? v3Pick(platform, day, opts);
+  const q = v2PickQueue(platform, day, opts);
+  // 30 günü dolmuş bir V2 videosunu ikinci kez göstermektense hiç yayınlanmamış V3 videosu öne geçer.
+  return (q && !q.again ? q.pick : null) ?? v3Pick(platform, day, opts) ?? q?.pick ?? null;
 }
 /** V2 havuzu o gün boşsa: güne sabitlenmiş, denetimden geçmiş V3 videosu (V3_QUEUE=1; yoksa null). */
 export function v3Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
@@ -354,7 +356,7 @@ export function v3Pick(platform: V2Platform, day: number, opts: V2Options = {}):
     record, path: recordPath(record, root), slot: v2Slot(platform, day), contentId: v2ContentId(record.id, day), category: v2Category(record.format),
   };
 }
-function v2PickQueue(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
+function v2PickQueue(platform: V2Platform, day: number, opts: V2Options = {}): { pick: V2Pick; again: boolean } | null {
   const env = opts.env ?? process.env;
   if (!v2Live(day, env)) return null;
   const root = opts.root ?? v2Root(env);
@@ -369,10 +371,11 @@ function v2PickQueue(platform: V2Platform, day: number, opts: V2Options = {}): V
       return (date: string) => pinnedMatches(g, date);
     })(),
   };
-  const dec = replay(platform, day, ctx).today;
+  const { today: dec, history: hist } = replay(platform, day, ctx);
   if (!dec) return null;
   const record = queue.kayitlar.find((r) => r.id === dec.id)!;
-  return { ...dec, record, path: recordPath(record, root), slot: v2Slot(platform, day), contentId: v2ContentId(record.id, day), category: v2Category(record.format) };
+  const pick: V2Pick = { ...dec, record, path: recordPath(record, root), slot: v2Slot(platform, day), contentId: v2ContentId(record.id, day), category: v2Category(record.format) };
+  return { pick, again: hist.some((h) => h.id === dec.id && h.day < day) };
 }
 
 /** Günlük kayıt (analytics) için: seçimin nedenini ve dilini taşıyan props. */

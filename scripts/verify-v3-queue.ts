@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { V2_BRAND, V2_PLATFORMS, loadQueue, postsOn, recordForContentId, v2Pick, v3Pick, type V2Record } from "./v2-queue";
+import { V2_BRAND, V2_PLATFORMS, dateOfDay, loadQueue, postsOn, recordForContentId, v2Pick, v3Pick, type V2Record } from "./v2-queue";
 import { buildCaptions, v3Ask } from "./v2-import";
 import { loadV3, prepare } from "./v3-queue";
 
@@ -64,6 +64,17 @@ ok("V2 kuyruğunda uygun video varken V3 devreye girmez", () => {
   const env = { ...AUTO, V2_QUEUE: "1" };
   assert.equal(v2Pick("instagram", day("2027-01-12"), { env, root, healthy })?.id, "hazir-v2");
   assert.equal(v2Pick("instagram", day("2027-01-13"), { env, root, healthy })?.id, "aile-20270113");
+});
+ok("30 gün sonra tekrar sırası gelen V2 videosunun önüne yeni V3 geçer; V3 yoksa V2 sürer", () => {
+  const days = Array.from({ length: 4 }, (_, i) => dateOfDay(day("2027-02-01") + i));
+  const { src, root } = havuz(days);
+  prepare(src, root, V2_BRAND, AUTO, cap);
+  const rec: V2Record = { ...loadV3(root)!.gunler[days[0]], id: "hazir-v2", file: "v2/hazir-v2.mp4", hook: "Başka", approved: true, approvedAt: "2026-12-29" };
+  writeFileSync(join(root, "queue.json"), JSON.stringify({ surum: 1, kayitlar: [rec] }));
+  const env = { ...AUTO, V2_QUEUE: "1" };
+  for (const d of days) assert.ok(v2Pick("instagram", day(d), { env, root, healthy })!.id.startsWith("aile-"), d);
+  const tek = Array.from({ length: 60 }, (_, i) => v2Pick("instagram", day("2026-12-29") + i, { env: { V2_QUEUE: "1" }, root, healthy })?.id).filter(Boolean);
+  assert.deepEqual(tek, ["hazir-v2", "hazir-v2"]);
 });
 ok("sahte ya da bozuk mp4 gerçek sağlık denetiminde reddedilir, çağıran eski üreticiye düşer", () => {
   const { src, root } = havuz(DAYS);
