@@ -32,6 +32,8 @@ jobs:
         working-directory: v3motor
         env:
           GH_TOKEN: ${{ github.token }}
+          YT_READ: ${{ github.ref == 'refs/heads/main' && secrets.YT_READ || '' }}   # yoksa trend etkisiz kalır
+          V3_DEFTER: ${{ github.ref == 'refs/heads/v3/deneme' && '0' || '1' }}   # kendi ölçüm defterinden öğrenir (salt okuma)
         run: |
           if [ "$GITHUB_REF" = refs/heads/v3/deneme ]; then python3 -m v3.havuz yenile --klasor /tmp/havuz --marka pythia --hazir 1 --bugun 2027-01-12; ls -la /tmp/havuz
           else python3 -m v3.havuz yenile --github --marka pythia --dakika 30; fi
