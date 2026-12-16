@@ -1,9 +1,9 @@
 name: V3 video havuzu (yayın yok)
-# Haftada bir: planı uzatır, önümüzdeki 7 günün videolarını v3motor/ ile üretir, denetler, özel "v3-havuz" release'ine koyar.
+# Haftada iki kez: planı uzatır, önümüzdeki 10 günün videolarını v3motor/ ile üretir, denetler, özel "v3-havuz" release'ine koyar.
 # V3_URET=1 depo değişkeni olmadan çalışmaz. Paylaşım yapan adım yoktur.
 on:
   schedule:
-    - cron: '23 23 * * 0'
+    - cron: '23 23 * * 0,3'
   workflow_dispatch:
   push:
     branches: ['v3/deneme']
