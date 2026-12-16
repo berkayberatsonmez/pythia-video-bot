@@ -7,7 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildNarration } from "./narration";
 import { POOLS } from "./rotation";
-import { expectsSpeech, meanVolume, requireAudible, requireSpeech, SpeechMissing, speechState } from "./speech-gate";
+import { BILEREK_KONUSMASIZ, expectsSpeech, meanVolume, requireAudible, requireSpeech, speechLines, SpeechMissing, speechState } from "./speech-gate";
+import { getStoryById, storySpeech, STORY_SCRIPTS } from "../src/data/story-scripts";
 import { ENGINES, minDuration, synthWithFallback, type Engine } from "./tts-fallback";
 
 let n = 0;
@@ -42,20 +43,50 @@ const run = (engines: Engine[], waits: number[] = []) => synthWithFallback(TXT, 
     assert.deepEqual(ENGINES.map((e) => e.name), ["msedge-tts", "edge-tts", "piper"]);
     assert.doesNotMatch(readFileSync("scripts/tts-fallback.ts", "utf8"), /API_KEY|openai|elevenlabs/i);
   });
-  await ok("konuşmalı olması gereken video sessizse durur; bilerek konuşmasız olan durmaz", () => {
-    assert.throws(() => requireSpeech("dream", "water", false, "403", {}), SpeechMissing);
-    assert.equal(requireSpeech("dream", "water", true, "", {}), "hazir");
-    const ad = Object.values(POOLS).find((p) => p.category === "name")!.ids[0];
-    assert.equal(requireSpeech("name", ad, false, "", {}), "bilerek-yok");
-    assert.equal(requireSpeech("dream", "water", false, "", { SES_ZORUNLU: "0" }), "eksik");
+  const klip = (t: string) => ({ src: "a.mp3", dur: 2, text: t });
+  const tam = () => Object.fromEntries(["intro", "m1", "m2", "m3", "close"].map((k) => [k, klip(k)]));
+  await ok("konuşmalı video sessizse durur, müzik olması ya da ayar değişkeni bunu değiştirmez", () => {
+    for (const yok of [null, undefined, false, true, {}]) assert.throws(() => requireSpeech("dream", "water", yok, "403"), SpeechMissing);
+    process.env.SES_ZORUNLU = "0";
+    assert.throws(() => requireSpeech("dream", "water", null), SpeechMissing);
+    delete process.env.SES_ZORUNLU;
+    assert.doesNotMatch(readFileSync("scripts/speech-gate.ts", "utf8"), /process\.env/);
+    assert.equal(requireSpeech("dream", "water", tam()), "hazir");
   });
-  await ok("rotasyondaki her video iki gruptan birine girer; yalnız isim videoları bilerek konuşmasız", () => {
-    const yok = new Set<string>();
-    let var_ = 0;
-    for (const p of Object.values(POOLS)) for (const id of p.ids) (expectsSpeech(p.category, id) ? var_++ : yok.add(p.category));
-    assert.deepEqual([...yok], ["name"]);
-    assert.ok(var_ > 100, String(var_));
-    assert.equal(speechState("story", "yok-boyle-hikaye", false), "bilerek-yok");
+  await ok("yarım ses: eksik ya da sıfır süreli klip yayını durdurur", () => {
+    const { close: _c, ...dort } = tam();
+    assert.throws(() => requireSpeech("dream", "water", dort), SpeechMissing);
+    assert.throws(() => requireSpeech("dream", "water", { ...tam(), m2: { ...klip("x"), dur: 0 } }), SpeechMissing);
+    const h = getStoryById(STORY_SCRIPTS[0].id)!, parca = storySpeech(h).map((p) => klip(p.text));
+    assert.equal(requireSpeech("story", h.id, { dialog: parca }), "hazir");
+    assert.throws(() => requireSpeech("story", h.id, { dialog: [...parca.slice(1), undefined] }), SpeechMissing);
+  });
+  await ok("bilinmeyen kategori ve bulunamayan kimlik 'bilerek konuşmasız' sayılmaz", () => {
+    for (const [k, i] of [["story", "yok-boyle-hikaye"], ["dream", "yok"], ["tarot", ""], ["name", "yok-boyle-isim"], ["yeni-kategori", "x"], ["", ""]]) {
+      assert.throws(() => requireSpeech(k, i, null), SpeechMissing, `${k}/${i}`);
+      assert.throws(() => requireSpeech(k, i, tam()), SpeechMissing, `${k}/${i} sesle de geçmez`);
+    }
+  });
+  await ok("bilerek konuşmasız yalnız açık listededir ve durmaz", () => {
+    assert.deepEqual(Object.keys(BILEREK_KONUSMASIZ), ["name"]);
+    const ad = Object.values(POOLS).find((p) => p.category === "name")!.ids[0];
+    assert.equal(requireSpeech("name", ad, null), "bilerek-yok");
+  });
+  await ok("rotasyondaki her kayıt tanınır: listedeki isimler konuşmasız, geri kalan hepsinin metni dolu", () => {
+    let say = 0;
+    for (const p of Object.values(POOLS)) for (const id of p.ids) {
+      assert.equal(expectsSpeech(p.category, id), p.category !== "name", `${p.category}/${id}`);
+      if (p.category !== "name") { assert.ok(speechLines(p.category, id).length >= 5); say++; }
+    }
+    assert.ok(say > 100, String(say));
+    assert.equal(speechState("dream", "water", null), "eksik");
+  });
+  await ok("bütün motorlar kapalıyken Türkçe ve İngilizce cümlede üretim durur", async () => {
+    for (const [t, v] of [[TXT, "tr-TR-EmelNeural"], ["Two seconds left. Drop it in the blue box.", "en-US-AriaNeural"]]) {
+      const d3 = mkdtempSync(join(tmpdir(), "ses-"));
+      await assert.rejects(synthWithFallback(t, join(d3, "x.mp3"), v, P, { engines: ENGINES.map((e) => fake(e.name, 1, () => new Error("403"))), measure, wait: async () => {} }), /Ses üretilemedi/);
+      assert.deepEqual(readdirSync(d3), []);
+    }
   });
   await ok("rotasyondaki anlatımların tamamı ses bankasında (ağ olmadan da konuşur)", () => {
     const eksik: string[] = [];

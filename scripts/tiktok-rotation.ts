@@ -111,7 +111,7 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
       console.error(`⚠️ Hikâye seslendirmesi üretilemedi: ${e instanceof Error ? e.message : e}`);
     }
   }
-  requireSpeech(v.category, v.id, Boolean(voiceover || props.voice), speechError); // ses yoksa burada durur, yayın adımına geçilmez
+  requireSpeech(v.category, v.id, voiceover ?? props.voice, speechError); // ses yoksa burada durur, yayın adımına geçilmez
   if (process.env.TIKTOK_CLEAN !== "0") props.tiktokClean = true;
   const propsFile = join(tmpdir(), `pythia-tt-${Date.now()}.json`);
   writeFileSync(propsFile, JSON.stringify(props));
