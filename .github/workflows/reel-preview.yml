@@ -11,6 +11,8 @@ jobs:
       ADAPTIVE: '1'
       NEW_FORMATS: ${{ vars.NEW_FORMATS }}
       V2_QUEUE: ${{ vars.V2_QUEUE }}
+      V3_QUEUE: ${{ vars.V3_QUEUE }}
+      V3_OTOMATIK: ${{ vars.V3_OTOMATIK }}
       FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +27,19 @@ jobs:
           sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core fonts-noto-color-emoji libnss3 libatk-bridge2.0-0 libgbm1 libasound2t64
           npm ci
           npx remotion browser ensure
+      # V3 havuzu: V3_QUEUE=1 değilse hiç çalışmaz; indirilemezse mevcut üretici sürer.
+      - name: V3 havuzunu hazırla
+        if: env.V3_QUEUE == '1'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/v3
+          gh release download v3-havuz -p havuz.json -D /tmp/v3 --clobber
+          gh release download v3-havuz -p "pythia-$(TZ=Europe/Istanbul date +%F)-*.mp4" -D /tmp/v3 --clobber || true
+          npx tsx scripts/v3-prepare.ts /tmp/v3
+
       - name: Trend scan
         if: github.ref == 'refs/heads/main'
         timeout-minutes: 2

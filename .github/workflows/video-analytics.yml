@@ -30,6 +30,8 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       NEW_FORMATS: ${{ vars.NEW_FORMATS }}
       V2_QUEUE: ${{ vars.V2_QUEUE }}
+      V3_QUEUE: ${{ vars.V3_QUEUE }}
+      V3_OTOMATIK: ${{ vars.V3_OTOMATIK }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,6 +44,19 @@ jobs:
       # V2 gündem sinyali: mevcut günlük analiz işinin içinde (yeni zamanlayıcı yok). Depo değişkeni V2_GUNDEM=1 değilse ATLANIR.
       # Ağ/ayrıştırma hatası işi düşürmez (script çıkış 0). Dosya v2/gundem.json: yarının günü için bir kez yazılan sabit kayıtlar
       # (scripts/v2-trend.ts neden sabit olduğunu anlatır). Değişirse main'e tek commit (yalnız bu dosya).
+      # V3 havuzu: V3_QUEUE=1 değilse hiç çalışmaz; indirilemezse mevcut üretici sürer.
+      - name: V3 havuzunu hazırla
+        if: env.V3_QUEUE == '1'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/v3
+          gh release download v3-havuz -p havuz.json -D /tmp/v3 --clobber
+          gh release download v3-havuz -p "pythia-$(TZ=Europe/Istanbul date +%F)-*.mp4" -D /tmp/v3 --clobber || true
+          npx tsx scripts/v3-prepare.ts /tmp/v3
+
       - name: V2 gündem sinyali (yalnız V2_GUNDEM=1)
         if: vars.V2_GUNDEM == '1'
         continue-on-error: true

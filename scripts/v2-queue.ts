@@ -28,6 +28,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { history } from "./adaptive";
 import { gundemGate, gundemNote, gundemWhy, loadGundem, pinnedMatches, type GundemFile, type GundemMatch, type GundemNote } from "./v2-trend";
+import { v3RecordById, v3RecordFor } from "./v3-queue";
 import { videoCampaign, type CampaignPlatform } from "./analytics/campaign";
 export { videoCampaign };
 
@@ -128,7 +129,7 @@ export function loadQueue(root: string = v2Root()): V2Queue | null {
 export const recordPath = (rec: V2Record, root: string = v2Root()) => join(root, basename(rec.file));
 export function recordForContentId(contentId: string, root: string = v2Root()): V2Record | null {
   const p = parseV2ContentId(contentId);
-  return p ? (loadQueue(root)?.kayitlar.find((r) => r.id === p.recordId) ?? null) : null;
+  return p ? (loadQueue(root)?.kayitlar.find((r) => r.id === p.recordId) ?? v3RecordById(p.recordId, root)) : null;
 }
 
 /** İlk yorum: TikTok açıklamasının soru satırı; kayıt yoksa nötr bir soru. */
@@ -338,6 +339,22 @@ export type V2Options = {
 };
 /** Ana giriş: kapı kapalıysa / uygun video yoksa null → çağıran mevcut seçimi AYNEN sürdürür. */
 export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
+  return v2PickQueue(platform, day, opts) ?? v3Pick(platform, day, opts);
+}
+/** V2 havuzu o gün boşsa: güne sabitlenmiş, denetimden geçmiş V3 videosu (V3_QUEUE=1; yoksa null). */
+export function v3Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
+  const env = opts.env ?? process.env;
+  if (!postsOn(platform, day)) return null;
+  const root = opts.root ?? v2Root(env);
+  const record = v3RecordFor(dateOfDay(day), root, env, opts.healthy ?? ((r) => recordHealth(r, root).ok));
+  if (!record) return null;
+  return {
+    day, platform, id: record.id, hook: record.hook, lang: record.lang, format: record.format, role: "dengeli-keşif",
+    neden: "V3 havuzu: güne planlanmış, otomatik denetimden geçmiş video",
+    record, path: recordPath(record, root), slot: v2Slot(platform, day), contentId: v2ContentId(record.id, day), category: v2Category(record.format),
+  };
+}
+function v2PickQueue(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
   const env = opts.env ?? process.env;
   if (!v2Live(day, env)) return null;
   const root = opts.root ?? v2Root(env);
@@ -369,7 +386,7 @@ export const v2Props = (p: V2Pick) => ({
 if (process.argv[1]?.replace(/\\/g, "/").endsWith("/v2-queue.ts")) {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "copy") {
-    const rec = loadQueue()?.kayitlar.find((r) => r.id === a);
+    const rec = loadQueue()?.kayitlar.find((r) => r.id === a) ?? v3RecordById(a ?? "", v2Root());
     if (!rec || !b) throw new Error("Kullanım: v2-queue.ts copy <kayıt-id> <hedef.mp4>");
     copyVerified(rec, b);
     console.log(`✓ V2 kopyalandı: ${rec.id} → ${b}`);

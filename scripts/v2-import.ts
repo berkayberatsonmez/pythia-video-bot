@@ -24,6 +24,8 @@ import type { V2Captions, V2Queue, V2Record } from "./v2-queue";
 export type Delivery = {
   id: string; marka?: string; format: string; konu: string; hook?: string | null; hook_metni: string; dil: string;
   seslendirme: string; muzik?: string | null; sure: number; cta: string; hedef?: string; amac?: string; deney?: string | null;
+  /** V3: senaryonun kendi sorusu (ilk etiketsiz satırlar). */
+  aciklama?: string;
 };
 export const istanbulToday = (now = Date.now()) => new Date(now + 3 * 3600000).toISOString().slice(0, 10);
 const MIN_AGE_MS = 20000;
@@ -40,8 +42,12 @@ const FORMAT_COPY: Record<string, Copy> = {
 const GENERIC: Copy = { lead: "Pythia'dan kısa bir an.", ask: "Sen ne düşünüyorsun? Yorumlara yaz.", tag: "#mistik" };
 const DISCLAIMER = "* Yalnızca eğlence amaçlıdır.";
 
+/** V3 açıklamasından etiket satırları dışındaki ilk 140 karakter. */
+export const v3Ask = (a?: string): string =>
+  (a ?? "").split("\n").map((x) => x.trim()).filter((x) => x && !x.startsWith("#")).join(" ").slice(0, 140).trim();
 export function buildCaptions(d: Delivery, env: Record<string, string | undefined> = process.env): V2Captions {
-  const c = FORMAT_COPY[d.format.trim().charAt(0).toLowerCase()] ?? GENERIC;
+  const q = v3Ask(d.aciklama);
+  const c = q ? { ...GENERIC, ask: q } : FORMAT_COPY[d.format.trim().charAt(0).toLowerCase()] ?? GENERIC;
   const hook = d.hook_metni.trim();
   const verified = profileLinkVerified(env);
   const igTags = [...new Set(["#pythia", "#burç", c.tag, "#mistik", "#rüya"])].slice(0, 5).join(" ");
