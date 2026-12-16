@@ -99,7 +99,10 @@ const run = (engines: Engine[], waits: number[] = []) => synthWithFallback(TXT, 
       const s = readFileSync(f, "utf8");
       assert.ok(s.indexOf("requireSpeech(v.category") > 0 && s.indexOf("requireSpeech(v.category") < s.lastIndexOf(r), f);
       assert.doesNotMatch(s, /sessiz render/);
+      assert.ok(s.includes('v.category === "newformat"') && s.includes("loadLiveVoiceover(v.id)"), "yeni biçim kendi ses kapısından geçer: " + f);
     }
+    assert.match(readFileSync("scripts/tiktok-rotation.ts", "utf8"), /if \(v\.category !== "newformat"\) requireSpeech\(/);
+    assert.doesNotMatch(readFileSync("scripts/voice-guard.ts", "utf8"), /process\.env|ALLOW_SILENT/);
   });
   await ok("ses kanalı olmayan, tümüyle sessiz ve sesli dosya ayırt edilir", () => {
     const mk = (ad: string, a: string[]) => { const f = join(dir, ad); assert.equal(spawnSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=64x64:d=1", ...a, "-shortest", f]).status, 0); return f; };

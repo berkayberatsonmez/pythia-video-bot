@@ -152,9 +152,11 @@ check(factor({ from: 1, scores: { x: 1.3 }, counts: { x: 9 } }, "x") === 1 && fa
 check(factor({ from: 1, scores: { x: 1.3 } }, "x") === 1.3, "adaptive: counts yoksa eski davranış");
 
 // ── 5) ses ───────────────────────────────────────────────────────────────
-check(throws(() => assertVoiced("x", true, false, {})) && !throws(() => assertVoiced("x", true, true, {})) && !throws(() => assertVoiced("x", false, false, {})), "konuşmalı biçim seslendirmesiz → hata");
-check(!throws(() => assertVoiced("x", true, false, { ALLOW_SILENT_RENDER: "1" })), "ALLOW_SILENT_RENDER=1 yalnız bilinçli atlama");
-try { assertVoiced("x", true, false, {}); } catch (e) { check(e instanceof SilentRenderError, "hata türü SilentRenderError"); }
+check(throws(() => assertVoiced("x", true, false)) && !throws(() => assertVoiced("x", true, true)) && !throws(() => assertVoiced("x", false, false)), "konuşmalı biçim seslendirmesiz → hata");
+process.env.ALLOW_SILENT_RENDER = "1";
+check(throws(() => assertVoiced("x", true, false)), "ortam değişkeni sessiz yayına izin vermez");
+delete process.env.ALLOW_SILENT_RENDER;
+try { assertVoiced("x", true, false); } catch (e) { check(e instanceof SilentRenderError, "hata türü SilentRenderError"); }
 const req = buildRequest();
 const keys = Object.keys(req);
 check(keys.every((k) => /^pythia-r14-[0-9a-f]{20}$/.test(k)) && keys.length === new Set(keys).size, `istek anahtarları pythia-r14- önekli (${keys.length})`);
