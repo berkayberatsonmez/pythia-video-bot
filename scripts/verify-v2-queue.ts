@@ -8,6 +8,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { dumpPicks } from "./testing/v2-picks-dump";
 import { getVideosForDay, baseVideosForDay, type SelectedVideo } from "./rotation";
+import { videoCampaign } from "./analytics/campaign";
+import { publicationContent } from "./analytics/content";
 import { buildInstagramCaption, buildMetadata, buildTikTokMetadata, buildFirstComment } from "./metadata";
 import { lintClaims } from "./verify-claims";
 import {
@@ -137,6 +139,23 @@ ok("V2 içeriği için metadata/caption kuyruk kaydından gelir (IG, YouTube, Ti
     assert.deepEqual(buildTikTokMetadata("v2-j-artan-zorluk", "v2-meta-x-20261229"), { caption: "Hook\nSoru?\nEğlence amaçlıdır.\n#a", line1: "Hook" });
     assert.equal(buildFirstComment("v2-j-artan-zorluk", "v2-meta-x-20261229"), "Soru? 👇");
     assert.throws(() => buildMetadata("v2-j-artan-zorluk", "v2-yok-20261229"));
+  });
+});
+
+ok("kampanya kimliği video + platform taşır: V2 YouTube açıklamasına izlenebilir Play bağlantısı, günlük aynı kimliği yazar, V2_YT_LINK=0 kapatır", () => {
+  assert.equal(videoCampaign("pythia", "akrep-guven", "youtube"), "pythia_v2_akrep-guven_yt");
+  assert.throws(() => videoCampaign("pythia", "Bad Id", "youtube"));
+  const root = makeRoot([rec({ id: "kampanya-x", lang: "tr", captions: { instagram: "H\nl\n\n#a #b\n\n* Yalnızca eğlence amaçlıdır.", tiktok: "H\nS?\nEğlence amaçlıdır.\n#a", youtubeTitle: "B #shorts", youtubeDescription: "açıklama" } })]);
+  withEnv({ V2_DIR: root }, () => {
+    const d = buildMetadata("v2-j-artan-zorluk", "v2-kampanya-x-20261229").description;
+    assert.ok(d.startsWith("Android • https://play.google.com/store/apps/details?id=com.ruyatabircisi.ai&referrer=utm_source%3Dyoutube%26utm_medium%3Dshorts%26utm_campaign%3Dpythia_v2_kampanya-x_yt"), d);
+    assert.ok(d.endsWith("\n\naçıklama"));
+    assert.equal(publicationContent("youtube", "v2-j-artan-zorluk", "v2-kampanya-x-20261229").kampanya, "pythia_v2_kampanya-x_yt");
+    assert.equal(publicationContent("instagram", "v2-j-artan-zorluk", "v2-kampanya-x-20261229").kampanya, undefined, "Instagram'da bağlantı yok: kampanya yazılmaz");
+    withEnv({ V2_YT_LINK: "0" }, () => {
+      assert.equal(buildMetadata("v2-j-artan-zorluk", "v2-kampanya-x-20261229").description, "açıklama");
+      assert.equal(publicationContent("youtube", "v2-j-artan-zorluk", "v2-kampanya-x-20261229").kampanya, undefined);
+    });
   });
 });
 

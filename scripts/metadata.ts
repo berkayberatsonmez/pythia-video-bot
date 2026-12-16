@@ -33,7 +33,8 @@ import {
   type Slot,
   type TopicalContext,
 } from "./topical";
-import { isV2Category, recordForContentId, v2FirstComment } from "./v2-queue";
+import { isV2Category, parseV2ContentId, recordForContentId, v2Campaign, v2FirstComment } from "./v2-queue";
+import { playUrl } from "./analytics/campaign";
 
 /**
  * Güncel bağlam seçenekleri. Verilmezse tarih = bugün (İstanbul), slot = sabah.
@@ -751,7 +752,10 @@ export function buildMetadata(category: string, id: string, opts?: MetaOpts): Vi
     if (!rec) throw new Error(`V2 kaydı bulunamadı: ${id}`);
     return {
       title: clampTitle(rec.captions.youtubeTitle),
-      description: rec.captions.youtubeDescription.slice(0, 5000),
+      // Kayıtlı açıklamada mağaza bağlantısı yok: indirme hiçbir videoya bağlanamıyordu. Eski (V2 öncesi) YouTube yolu
+      // "Android • <bağlantı>" satırı koyuyordu; aynı biçim, video + platform kampanyasıyla. V2_YT_LINK=0 kapatır.
+      description: (process.env.V2_YT_LINK === "0" ? rec.captions.youtubeDescription
+        : `Android • ${playUrl(v2Campaign(parseV2ContentId(id)!.recordId, "youtube"), "youtube")}\n\n${rec.captions.youtubeDescription}`).slice(0, 5000),
       tags: clampTags(["Pythia", "shorts", "rüya tabiri", "burç", "mistik"]),
     };
   }
