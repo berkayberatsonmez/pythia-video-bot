@@ -41,6 +41,7 @@
     "verify:slot-guard": "tsx scripts/verify-slot-guard.ts",
     "verify:topical": "tsx scripts/verify-topical.ts",
     "verify:reply": "tsx scripts/verify-reply.ts",
+    "verify:v3-comments": "tsx scripts/verify-v3-comments.ts",
     "verify:variety": "tsx scripts/verify-variety.ts",
     "verify:planner": "tsx scripts/verify-planner.ts",
     "verify:weights": "tsx scripts/verify-weights.ts",

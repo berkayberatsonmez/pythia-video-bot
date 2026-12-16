@@ -49,6 +49,7 @@
 import { profileLinkVerified } from "./config";
 import { createHash } from "node:crypto";
 import { detectSigns, parseBirthDate, lifePath, sanitizeReply, onlyMentions, lower } from "./reply-helpers";
+import { RULES as V3_RULES, karar as v3Karar, gecmiseEkle as v3Ekle, Gecmis as V3Gecmis } from "./v3/comment-policy";
 
 const GRAPH_BASE = "https://graph.facebook.com/v26.0";
 const DEFAULT_IG_USER_ID = "17841442281703919"; // @pythiamystic IG business id (gizli değil)
@@ -324,13 +325,71 @@ async function probeComments(mediaId: string): Promise<void> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// ─── V3 yorum politikası (V3_YORUM=1) ─────────────────────────────────────
+// Yokken yukarıdaki LLM akışı birebir çalışır. Açıkken OpenAI KULLANILMAZ: karar ve metin scripts/v3/comment-policy.ts'ten gelir.
+// KURU (varsayılan): yalnız karar sayıları yazılır, hiçbir şey gönderilmez. Gönderim için V3_YORUM_KIP=canli ve --dry olmaması gerekir.
+// Durum dosyası yok: geçmiş, kendi yanıtlarımızın metni tablodaki varyantlarla eşleştirilerek API'den çıkarılır.
+// İnsana bırakılanlar burada yalnız SAYI olarak yazılır (yorum metni ve kullanıcı adı log'a girmez).
+export async function runV3(media: any[], myName: string, dry: boolean): Promise<void> {
+  const kip = !dry && (process.env.V3_YORUM_KIP || "").trim() === "canli" ? "canli" : "kuru";
+  const lit: { [text: string]: string } = {};
+  for (const dl of Object.keys(V3_RULES.yanitlar.pythia)) for (const niyet of Object.keys(V3_RULES.yanitlar.pythia[dl])) {
+    (V3_RULES.yanitlar.pythia[dl][niyet] as any[]).forEach((x, i) => { if (x.t.indexOf("{") < 0) lit[x.t.trim()] = `pythia.${dl}.${niyet}.${i}`; });
+  }
+  const bundle: Array<{ m: any; comments: any[] }> = [];
+  let errors = 0;
+  for (const m of media) {
+    if (Number(m.comments_count || 0) === 0) continue;
+    try {
+      const comments = await igGetAll(`${m.id}/comments`, { fields: "id,text,username,timestamp,replies{username,text,timestamp}", limit: "50" }, COMMENT_PAGES, COMMENT_PAGES * 50);
+      bundle.push({ m, comments });
+    } catch (e) { errors++; }
+  }
+  const gecmis: V3Gecmis[] = [];
+  for (const b of bundle) for (const c of b.comments) for (const r of c.replies?.data ?? []) {
+    if (String(r.username || "").toLowerCase() !== myName) continue;
+    const v = lit[String(r.text || "").trim()];
+    const ts = Date.parse(r.timestamp || "") / 1000;
+    if (v && ts) gecmis.push({ id: String(c.id), v, u: String(c.username || "").toLowerCase(), ts, p: String(b.m.id) });
+  }
+  const durum: any = { gecmis, gorulen: [] };
+  const sayac: { [k: string]: number } = {};
+  let sent = 0, insan = 0, yanitlanacak = 0;
+  const limit = maxTotal();
+  for (const b of bundle) for (const c of b.comments) {
+    const y = {
+      id: String(c.id || ""), user: String(c.username || ""), text: String(c.text || ""), post: String(b.m.id),
+      ts: Date.parse(c.timestamp || "") / 1000 || null,
+      replies_users: (c.replies?.data ?? []).map((r: any) => String(r.username || "")),
+    };
+    const r = v3Karar("pythia", y, durum, Date.now() / 1000);
+    const a = `${r.sinif || "-"}/${r.karar}`;
+    sayac[a] = (sayac[a] || 0) + 1;
+    if (r.insan) insan++;
+    if (!r.yanit) continue;
+    yanitlanacak++;
+    if (kip !== "canli" || sent >= limit) continue;
+    try {
+      const receipt = await igPost(`${c.id}/replies`, { message: r.yanit });
+      if (!receipt?.id) throw Error("Missing reply ID");
+    } catch (e) { errors++; continue; }
+    v3Ekle(durum, y, r, Date.now() / 1000);
+    sent++;
+    await sleep(Number(process.env.V3_BEKLEME_MS ?? DELAY_MS));
+  }
+  console.log(`\n🎯 V3 ${kip}: gönderilen ${sent} · yanıtlanacak ${yanitlanacak} · insana bırakılan ${insan}`);
+  console.log("Toplam", { v3: sayac, errors });
+  if (errors) throw Error("Comment reads or replies incomplete. Check page authorization.");
+}
+
 // ─── Ana akış ─────────────────────────────────────────────────────────────
 async function run(dry: boolean, debug: boolean): Promise<void> {
   const hasKey = !!(process.env.OPENAI_API_KEY || "").trim();
-  if (!hasKey && !dry) {
+  const v3 = (process.env.V3_YORUM || "").trim() === "1"; // V3'te OpenAI kullanılmaz
+  if (!hasKey && !dry && !v3) {
     throw new Error("OPENAI_API_KEY tanımlı değil — gerçek modda yanıt üretilemez, hiçbir şey gönderilmedi.");
   }
-  if (!hasKey) {
+  if (!hasKey && !v3) {
     console.log("⚠️  OPENAI_API_KEY yok: kuru çalıştırma yalnızca hangi yorumlara yanıt VERİLECEĞİNİ listeler, yanıt metni üretilmez.");
   }
   const limit = maxTotal();
@@ -382,6 +441,8 @@ async function run(dry: boolean, debug: boolean): Promise<void> {
         `comments_count=${m0.comments_count ?? "?"}`,
     );
   }
+
+  if (v3) { await runV3(media, myName, dry); return; }
 
   let total = 0;
   let skipped = 0;
