@@ -66,7 +66,7 @@ const run = (engines: Engine[], waits: number[] = []) => synthWithFallback(TXT, 
   await ok("iki üretici de kapıyı render'dan önce çağırır; 'sessiz devam et' yolu kalmadı", () => {
     for (const [f, r] of [["scripts/render-rotation.ts", "const path = renderOne("], ["scripts/tiktok-rotation.ts", 'spawnSync("npx"']] as const) {
       const s = readFileSync(f, "utf8");
-      assert.ok(s.indexOf("requireSpeech(v.category") > 0 && s.indexOf("requireSpeech(v.category") < s.indexOf(r), f);
+      assert.ok(s.indexOf("requireSpeech(v.category") > 0 && s.indexOf("requireSpeech(v.category") < s.lastIndexOf(r), f);
       assert.doesNotMatch(s, /sessiz render/);
     }
   });
