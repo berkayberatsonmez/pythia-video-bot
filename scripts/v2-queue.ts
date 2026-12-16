@@ -28,6 +28,8 @@ import { basename, dirname, join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { history } from "./adaptive";
 import { gundemGate, gundemNote, gundemWhy, loadGundem, pinnedMatches, type GundemFile, type GundemMatch, type GundemNote } from "./v2-trend";
+import { videoCampaign, type CampaignPlatform } from "./analytics/campaign";
+export { videoCampaign };
 
 export const V2_BRAND = "pythia" as const;
 /** İlk canlı gün: 2026-12-29 (sabit 14 günlük pilotun bittiği gün). */
@@ -89,6 +91,8 @@ export function formatSlug(format: string): string {
 }
 export const v2Category = (format: string) => `v2-${formatSlug(format)}`;
 export const isV2Category = (category: string) => /^v2-[a-z0-9-]+$/.test(category);
+/** Video kimliğiyle izlenebilir kampanya (bir video, bir platform: tek satır). */
+export const v2Campaign = (recordId: string, platform: CampaignPlatform) => videoCampaign(V2_BRAND, recordId, platform);
 export const v2ContentId = (recordId: string, day: number) => `v2-${recordId}-${dateOfDay(day).replace(/-/g, "")}`;
 export function parseV2ContentId(id: string): { recordId: string; date: string } | null {
   const m = /^v2-([a-z0-9-]+)-(\d{8})$/.exec(id);

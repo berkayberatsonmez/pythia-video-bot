@@ -22,6 +22,7 @@ import { describeTopical, topicalHashtags, TAG_CAP } from "../topical";
 import { POOLS, type PoolKey } from "../rotation";
 import type { Content, Platform } from "./ledger";
 import { hookFor } from "./hook";
+import { isV2Category, parseV2ContentId, v2Campaign } from "../v2-queue";
 
 export type ContentContext = Partial<
   Pick<Content, "slot" | "hook" | "props" | "durationSec" | "format">
@@ -78,8 +79,10 @@ export function publicationContent(
   } catch {
     /* kanca kimliği yayını asla bozmaz */
   }
+  const v2 = platform === "youtube" && isV2Category(category) && process.env.V2_YT_LINK === "1" ? parseV2ContentId(id) : null;
   return {
     ...context,
+    ...(v2 ? { kampanya: v2Campaign(v2.recordId, "youtube") } : {}),
     props,
     contentId: id,
     format: context.format || format,

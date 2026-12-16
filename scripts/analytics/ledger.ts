@@ -40,6 +40,8 @@ export type Content = {
   hook?: string;
   props?: Record<string, unknown>;
   durationSec?: number;
+  /** Mağaza bağlantısındaki kampanya kimliği (V2: marka_v2_video_platform); ölçüm katmanı eşleştirmede okur. */
+  kampanya?: string;
 };
 export type Metrics = {
   views: number | null;
