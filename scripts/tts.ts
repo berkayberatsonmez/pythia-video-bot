@@ -3,15 +3,15 @@
 //
 // synth(text, outPath) → mp3 yazar, saniye cinsinden süreyi döndürür.
 // Süre, kompozisyon segmentlerini sese göre boyutlamak için gerekli.
+// Sıra: depodaki ses bankası → Edge (tekrar denemeli) → edge-tts → Piper (tts-fallback.ts). Hepsi ücretsiz, anahtarsız.
 // Ses: varsayılan tr-TR-EmelNeural (voice parametresiyle tr-TR-AhmetNeural da; scripts/variety.ts), hafif yavaş + kalın (mistik ton). API key YOK, bedava.
 // ═══════════════════════════════════════════════════════════════════════════
 
-import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+import { synthWithFallback } from "./tts-fallback";
 import { parseFile } from "music-metadata";
-import { createWriteStream, mkdirSync, existsSync, copyFileSync } from "node:fs";
+import { mkdirSync, existsSync, copyFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname } from "node:path";
-import { pipeline } from "node:stream/promises";
 
 export const TTS_VOICE = "tr-TR-EmelNeural";
 const RATE = "+12%"; // snappier — retention (izleyici 4.6sn'de kaçıyordu, tempo artır)
@@ -34,14 +34,5 @@ export async function synth(
       return duration;
     }
   }
-  const tts = new MsEdgeTTS();
-  await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
-  const { audioStream } = tts.toStream(text, {
-    rate: prosody.rate ?? RATE,
-    pitch: prosody.pitch ?? PITCH,
-  });
-  await pipeline(audioStream, createWriteStream(outPath));
-  const meta = await parseFile(outPath);
-  if(!meta.format.duration || meta.format.duration<0.15) throw Error("Empty speech");
-  return meta.format.duration ?? 0;
+  return synthWithFallback(text, outPath, voice, { rate: prosody.rate ?? RATE, pitch: prosody.pitch ?? PITCH });
 }

@@ -23,6 +23,7 @@ import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
 import { TTS_VOICE } from "./tts";
 import { buildStoryVoice } from "./story-voice";
+import { requireSpeech } from "./speech-gate";
 import type { StoryVoice } from "../src/data/story-scripts";
 import type { Voiceover } from "../src/components/voiceover";
 
@@ -171,8 +172,9 @@ async function main() {
   // 1) Render
   const rendered: { v: SelectedVideo; path: string; spoken: boolean }[] = [];
   for (const v of picks) {
-    // Seslendirme üret (başarısızsa sessiz fallback — videoyu bozma)
+    // Seslendirme üret. Konuşmalı olması gereken video ses olmadan render EDİLMEZ (speech-gate.ts).
     let voiceover: Voiceover | null = null;
+    let speechError = "";
     try {
       let voice: string = voiceFor(dayNumber(), v.slot);
       try {
@@ -186,8 +188,9 @@ async function main() {
       }
       if (voiceover) console.log(`   🎙 Seslendirme hazır (${v.category}/${v.id}, ${voice}, tema ${themeFor(dayNumber(), v.slot)})`);
     } catch (e) {
+      speechError = e instanceof Error ? e.message : String(e);
       console.error(
-        `   ⚠️ Seslendirme atlandı (${v.category}/${v.id}):`,
+        `   ⚠️ Seslendirme üretilemedi (${v.category}/${v.id}):`,
         e instanceof Error ? e.message : e,
       );
     }
@@ -198,11 +201,19 @@ async function main() {
         storyVoice = await buildStoryVoice(v.id);
         if (storyVoice) console.log(`   🎙 Hikâye seslendirmesi hazır (story/${v.id}, iki ses)`);
       } catch (e) {
+        speechError = e instanceof Error ? e.message : String(e);
         console.error(
-          `   ⚠️ Hikâye seslendirmesi atlandı (story/${v.id}), sessiz render:`,
+          `   ⚠️ Hikâye seslendirmesi üretilemedi (story/${v.id}):`,
           e instanceof Error ? e.message : e,
         );
       }
+    }
+    try {
+      requireSpeech(v.category, v.id, Boolean(voiceover || storyVoice), speechError);
+    } catch (e) {
+      console.error(`   ⛔ ${e instanceof Error ? e.message : e}`);
+      uploadErrors.push(`Ses ${v.label} ${v.id}: ${e instanceof Error ? e.message : e}`);
+      continue;
     }
     const path = renderOne(v, voiceover, storyVoice);
     rendered.push({ v, path, spoken: Boolean(voiceover || storyVoice) });

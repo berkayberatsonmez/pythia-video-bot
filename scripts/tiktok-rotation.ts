@@ -24,6 +24,7 @@
 // yok — eski TikTok hattıyla aynı). TIKTOK_CLEAN=0 ile IG ile birebir görünüm.
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { requireSpeech } from "./speech-gate";
 import { spawnSync } from "node:child_process";
 import { appendFileSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -81,6 +82,7 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
 
   // Seslendirme: render-rotation.ts ile aynı mantık (ses/tema sabah slotundan).
   let voiceover: Voiceover | null = null;
+  let speechError = "";
   try {
     let voice: string = voiceFor(day, "morning");
     try {
@@ -91,7 +93,8 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
       voiceover = await buildVoiceover(v.category, v.id, TTS_VOICE);
     }
   } catch (e) {
-    console.error(`⚠️ Seslendirme atlandı: ${e instanceof Error ? e.message : e}`);
+    speechError = e instanceof Error ? e.message : String(e);
+    console.error(`⚠️ Seslendirme üretilemedi: ${e instanceof Error ? e.message : e}`);
   }
 
   const props: Record<string, unknown> = { [v.propKey]: v.id };
@@ -104,9 +107,11 @@ async function render(v: SelectedVideo, date: string): Promise<string> {
       const storyVoice = await buildStoryVoice(v.id);
       if (storyVoice) props.voice = storyVoice;
     } catch (e) {
-      console.error(`⚠️ Hikâye seslendirmesi atlandı: ${e instanceof Error ? e.message : e}`);
+      speechError = e instanceof Error ? e.message : String(e);
+      console.error(`⚠️ Hikâye seslendirmesi üretilemedi: ${e instanceof Error ? e.message : e}`);
     }
   }
+  requireSpeech(v.category, v.id, Boolean(voiceover || props.voice), speechError); // ses yoksa burada durur, yayın adımına geçilmez
   if (process.env.TIKTOK_CLEAN !== "0") props.tiktokClean = true;
   const propsFile = join(tmpdir(), `pythia-tt-${Date.now()}.json`);
   writeFileSync(propsFile, JSON.stringify(props));
