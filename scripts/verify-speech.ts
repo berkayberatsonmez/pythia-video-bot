@@ -9,6 +9,9 @@ import { buildNarration } from "./narration";
 import { POOLS } from "./rotation";
 import { BILEREK_KONUSMASIZ, expectsSpeech, meanVolume, requireAudible, requireSpeech, speechLines, SpeechMissing, speechState } from "./speech-gate";
 import { getStoryById, storySpeech, STORY_SCRIPTS } from "../src/data/story-scripts";
+import { ALL_ENTRIES, type NewEntry } from "../src/new-formats/content";
+import { loadVoiceover, MissingVoiceError } from "./new-format-voice";
+import { loadLiveVoiceover } from "./new-format-live";
 import { ENGINES, minDuration, synthWithFallback, type Engine } from "./tts-fallback";
 
 let n = 0;
@@ -87,6 +90,19 @@ const run = (engines: Engine[], waits: number[] = []) => synthWithFallback(TXT, 
       await assert.rejects(synthWithFallback(t, join(d3, "x.mp3"), v, P, { engines: ENGINES.map((e) => fake(e.name, 1, () => new Error("403"))), measure, wait: async () => {} }), /Ses üretilemedi/);
       assert.deepEqual(readdirSync(d3), []);
     }
+  });
+  await ok("yeni biçim: Türkçe ya da İngilizce satırın sesi yoksa render'dan önce durur, kopya bırakmaz", async () => {
+    const e = ALL_ENTRIES[0];
+    const tr: NewEntry = { ...e, hook: "Bankada olmayan deneme cümlesi bu." };
+    const en: NewEntry = { ...e, hook: "This line has no voice yet.", beats: ["One.", "Two.", "Three."] as unknown as NewEntry["beats"], question: "Is it silent?" };
+    for (const x of [tr, en]) {
+      const d4 = mkdtempSync(join(tmpdir(), "ses-"));
+      await assert.rejects(loadVoiceover(x, d4), MissingVoiceError);
+    }
+    await assert.rejects(loadLiveVoiceover("yok-boyle-bicim"), /Bilinmeyen yeni biçim/);
+    const r = readFileSync("scripts/render-rotation.ts", "utf8");
+    const a = r.indexOf("await loadLiveVoiceover(v.id)");
+    assert.ok(a > 0 && a < r.indexOf("renderOne(v, nv"), "ses, render'dan önce istenir");
   });
   await ok("rotasyondaki anlatımların tamamı ses bankasında (ağ olmadan da konuşur)", () => {
     const eksik: string[] = [];
