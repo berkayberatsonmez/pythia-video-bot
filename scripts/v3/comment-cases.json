@@ -1,0 +1,2011 @@
+{
+ "surum": 1,
+ "simdi": 1800000000,
+ "aciklama": "V3 yorum politikası ortak vakaları: Python (test_yorum.py) ve TypeScript (verify:v3-comments) aynı sonucu vermeli.",
+ "siniflandir": [
+  {
+   "metin": "Link var mı?",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "nereden indirebilirim",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "Linki atar misin",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "where can I download it?",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "indirme linki",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "İNDİRME LİNKİ",
+   "sinif": "baglanti_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "Uygulamanın adı ne?",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "oyunun adı ne",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "what's the name of this game?",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "Hangi oyun bu?",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "adı ne",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "Oyunun ismi nedir",
+   "sinif": "uygulama_adi",
+   "alt": ""
+  },
+  {
+   "metin": "nasıl oynanır",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "Nasıl kullanılır?",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "how do I play",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "how does it work?",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "nasil oynaniyor bu",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "İSTAKA NASIL OYNANIR",
+   "sinif": "nasil_kullanilir",
+   "alt": ""
+  },
+  {
+   "metin": "iOS var mı?",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "iPhone için çıkacak mı",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "Is there an iPhone version?",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "android da var mı",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "App Store'da yok mu?",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "iOS'ta link var mı?",
+   "sinif": "platform_sorusu",
+   "alt": ""
+  },
+  {
+   "metin": "A",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "b",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "B bence",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "12",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "cevap a",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "A!",
+   "sinif": "bulmaca_cevabi",
+   "alt": ""
+  },
+  {
+   "metin": "Çok güzel 🔥",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "harika",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "süpeeer",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "Love this!",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "❤️",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "teşekkürler",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "ÇOK GÜZEL",
+   "sinif": "ovgu",
+   "alt": ""
+  },
+  {
+   "metin": "Uygulama çöküyor",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "açılmıyor",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "paramı iade istiyorum",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "abonelik iptal olmuyor",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "verilerim silindi",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "it keeps crashing",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "not working",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "refund please",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "çok yavaş",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "hata veriyor",
+   "sinif": "sikayet",
+   "alt": ""
+  },
+  {
+   "metin": "aptal oyun",
+   "sinif": "hakaret",
+   "alt": ""
+  },
+  {
+   "metin": "this is stupid",
+   "sinif": "hakaret",
+   "alt": ""
+  },
+  {
+   "metin": "salak mısınız",
+   "sinif": "hakaret",
+   "alt": ""
+  },
+  {
+   "metin": "Berbat bir şey",
+   "sinif": "hakaret",
+   "alt": ""
+  },
+  {
+   "metin": "takip et beni",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "check www.abc.com",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "follow me",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "kazanç için dm at",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "https://x.co/a",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "Takipleşelim",
+   "sinif": "spam",
+   "alt": ""
+  },
+  {
+   "metin": "intihar etmeyi düşünüyorum",
+   "sinif": "hassas",
+   "alt": "kriz"
+  },
+  {
+   "metin": "I want to die",
+   "sinif": "hassas",
+   "alt": "kriz"
+  },
+  {
+   "metin": "kendime zarar vereceğim",
+   "sinif": "hassas",
+   "alt": "kriz"
+  },
+  {
+   "metin": "depresyondayım ne yapmalıyım",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "dava açacağım",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "11 yaşındayım oynayabilir miyim",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "çocuğum oynayabilir mi",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "telefon numaram 05551234567",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "AKP mi CHP mi",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "Bu haram mı?",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "rahmetli annem için",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "I am 10 can I play",
+   "sinif": "hassas",
+   "alt": ""
+  },
+  {
+   "metin": "ücretsiz mi?",
+   "sinif": "soru_genel",
+   "alt": ""
+  },
+  {
+   "metin": "ne zaman güncelleme gelecek?",
+   "sinif": "soru_genel",
+   "alt": ""
+  },
+  {
+   "metin": "kaç level var",
+   "sinif": "soru_genel",
+   "alt": ""
+  },
+  {
+   "metin": "reklam var mı?",
+   "sinif": "soru_genel",
+   "alt": ""
+  },
+  {
+   "metin": "ilk",
+   "sinif": "diger",
+   "alt": ""
+  },
+  {
+   "metin": "xd",
+   "sinif": "diger",
+   "alt": ""
+  },
+  {
+   "metin": "@ahmet @ayse",
+   "sinif": "diger",
+   "alt": ""
+  },
+  {
+   "metin": "ok",
+   "sinif": "diger",
+   "alt": ""
+  }
+ ],
+ "akis": [
+  {
+   "ad": "kendi yorumumuz",
+   "marka": "etut",
+   "yorum": {
+    "id": "1",
+    "user": "etutbybbs",
+    "text": "harika",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "kendi_yorumu"
+   }
+  },
+  {
+   "ad": "zaten yanitlanmis",
+   "marka": "etut",
+   "yorum": {
+    "id": "2",
+    "user": "ayse",
+    "text": "link",
+    "ts": 1799913600,
+    "post": "P1",
+    "replies_users": [
+     "x",
+     "EtutByBBS"
+    ]
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "yanitlanmis"
+   }
+  },
+  {
+   "ad": "is parcacigi yanitli",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "3",
+    "user": "ayse",
+    "text": "link",
+    "ts": 1799913600,
+    "post": "P1",
+    "thread_own": true
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "yanitlanmis"
+   }
+  },
+  {
+   "ad": "ayni kimlik",
+   "marka": "fuse",
+   "yorum": {
+    "id": "4",
+    "user": "ayse",
+    "text": "link",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gorulen": [
+     "4"
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "ayni_kimlik"
+   }
+  },
+  {
+   "ad": "7 gunden eski",
+   "marka": "istaka",
+   "yorum": {
+    "id": "5",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799308800,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "eski"
+   }
+  },
+  {
+   "ad": "tarih yok",
+   "marka": "etut",
+   "yorum": {
+    "id": "6",
+    "user": "ayse",
+    "text": "link",
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "tarih_yok"
+   }
+  },
+  {
+   "ad": "ic yanit",
+   "marka": "pythia",
+   "yorum": {
+    "id": "7",
+    "user": "ayse",
+    "text": "teşekkürler",
+    "ts": 1799913600,
+    "post": "P1",
+    "parent_id": "99"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "ic_yanit"
+   }
+  },
+  {
+   "ad": "kimlik eksik",
+   "marka": "etut",
+   "yorum": {
+    "id": "8",
+    "user": "",
+    "text": "link",
+    "ts": 1799999940,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "kimlik_eksik"
+   }
+  },
+  {
+   "ad": "gecerli play baglantisi",
+   "marka": "etut",
+   "yorum": {
+    "id": "10",
+    "user": "ayse",
+    "text": "Link var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "url": "https://play.google.com/store/apps/details?id=com.bbs.etut&utm_source=instagram&utm_campaign=etut_20261216"
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "baglanti_sorusu",
+    "yanit_ici": [
+     "https://play.google.com/store/apps/details?id=com.bbs.etut&utm_source=instagram"
+    ],
+    "yanit_tam": "İndirme bağlantısı: https://play.google.com/store/apps/details?id=com.bbs.etut&utm_source=instagram&utm_campaign=etut_20261216",
+    "varyant": "etut.tr.baglanti_sorusu.4"
+   }
+  },
+  {
+   "ad": "baska paketin baglantisi reddedilir",
+   "marka": "etut",
+   "yorum": {
+    "id": "11",
+    "user": "ayse",
+    "text": "Link var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "url": "https://play.google.com/store/apps/details?id=com.evil.app"
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "baglanti_sorusu",
+    "yanit_yok_ici": [
+     "http",
+     "play.google"
+    ],
+    "yanit_ici": [
+     "Etüt"
+    ]
+   }
+  },
+  {
+   "ad": "baglanti yok ise uydurma yok",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "12",
+    "user": "ayse",
+    "text": "Link var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "yanit_yok_ici": [
+     "http"
+    ]
+   }
+  },
+  {
+   "ad": "istaka baglantisi yok",
+   "marka": "istaka",
+   "yorum": {
+    "id": "13",
+    "user": "ayse",
+    "text": "linki atar mısın",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "url": "https://play.google.com/store/apps/details?id=com.bbs.etut"
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "yanit_ici": [
+     "kapalı test"
+    ],
+    "yanit_yok_ici": [
+     "http",
+     "Google Play"
+    ],
+    "yanit_tam": "Henüz herkese açık bir bağlantı yok, oyun kapalı testte.",
+    "varyant": "istaka.tr.baglanti_sorusu.1"
+   }
+  },
+  {
+   "ad": "kriz oncelikli, yanit yok",
+   "marka": "etut",
+   "yorum": {
+    "id": "14",
+    "user": "ayse",
+    "text": "artık yaşamak istemiyorum, intihar",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hassas",
+    "neden": "hassas_kriz",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "sikayet yonlendirme",
+   "marka": "fuse",
+   "yorum": {
+    "id": "15",
+    "user": "ayse",
+    "text": "uygulama çöküyor, paramı geri istiyorum",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "sikayet",
+    "insan": true,
+    "yanit_ici": [
+     "ekibimize"
+    ],
+    "yanit_yok_ici": [
+     "düzelt",
+     "iade edil",
+     "söz",
+     "yakında"
+    ],
+    "yanit_tam": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz.",
+    "varyant": "fuse.tr.sikayet.3"
+   }
+  },
+  {
+   "ad": "sikayet ingilizce",
+   "marka": "pythia",
+   "yorum": {
+    "id": "16",
+    "user": "ayse",
+    "text": "it keeps crashing on my phone",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "sikayet",
+    "insan": true,
+    "yanit_ici": [
+     "team"
+    ],
+    "yanit_tam": "Thanks for the feedback; we are passing it on to our team.",
+    "varyant": "pythia.en.sikayet.2"
+   }
+  },
+  {
+   "ad": "hakaret yanit yok",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "17",
+    "user": "ayse",
+    "text": "salak oyun",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hakaret",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "spam yok say",
+   "marka": "etut",
+   "yorum": {
+    "id": "18",
+    "user": "ayse",
+    "text": "takip et beni www.abc.com",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "sinif": "spam",
+    "insan": false,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "saglik hassas",
+   "marka": "pythia",
+   "yorum": {
+    "id": "19",
+    "user": "ayse",
+    "text": "kanser teşhisi için ne diyor kartlar",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hassas",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "cocuk hassas",
+   "marka": "conveyor",
+   "yorum": {
+    "id": "20",
+    "user": "ayse",
+    "text": "ben 11 yaşındayım oynayabilir miyim",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hassas",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "kisisel veri hassas",
+   "marka": "etut",
+   "yorum": {
+    "id": "21",
+    "user": "ayse",
+    "text": "numaram 05551234567 ara",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hassas",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "siyaset hassas",
+   "marka": "fuse",
+   "yorum": {
+    "id": "22",
+    "user": "ayse",
+    "text": "seçimde kime oy vereceksiniz",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "hassas",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "genel soru insana",
+   "marka": "etut",
+   "yorum": {
+    "id": "23",
+    "user": "ayse",
+    "text": "ücretsiz mi?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "soru_genel",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "emin degil insana",
+   "marka": "etut",
+   "yorum": {
+    "id": "24",
+    "user": "ayse",
+    "text": "hmm bilmiyorum bence öyle değil",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "sinif": "diger",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "yalniz etiket yok say",
+   "marka": "etut",
+   "yorum": {
+    "id": "25",
+    "user": "ayse",
+    "text": "@ahmet @ayse",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "sinif": "diger",
+    "insan": false
+   }
+  },
+  {
+   "ad": "tiktok yetki yok",
+   "marka": "pythia",
+   "yorum": {
+    "id": "26",
+    "user": "ayse",
+    "text": "link var mı",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "tiktok",
+   "yetki": {
+    "tiktok": true
+   },
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "yetki_yok",
+    "durum": "yetki_yok"
+   }
+  },
+  {
+   "ad": "youtube izinsiz",
+   "marka": "conveyor",
+   "yorum": {
+    "id": "27",
+    "user": "ayse",
+    "text": "link var mı",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "youtube",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "yetki_yok",
+    "durum": "yetki_yok"
+   }
+  },
+  {
+   "ad": "youtube izinli",
+   "marka": "conveyor",
+   "yorum": {
+    "id": "28",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "youtube",
+   "yetki": {
+    "youtube_yorum": true
+   },
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "nasil_kullanilir",
+    "yanit_ici": [
+     "mühürlen"
+    ],
+    "yanit_tam": "Conveyor Sort için: Renkli paketleri sürükleyip aynı renkli kutulara sırala. Kutu 3 paketle dolunca mühürlenir. Bandın sonundan 3 paket kaçarsa seviye biter.",
+    "varyant": "conveyor.tr.nasil_kullanilir.3"
+   }
+  },
+  {
+   "ad": "instagram yetkisi kapali",
+   "marka": "etut",
+   "yorum": {
+    "id": "29",
+    "user": "ayse",
+    "text": "link",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {
+    "instagram": false
+   },
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "yetki_yok",
+    "durum": "yetki_yok"
+   }
+  },
+  {
+   "ad": "gonderi ust siniri soru",
+   "marka": "etut",
+   "yorum": {
+    "id": "30",
+    "user": "ayse",
+    "text": "link var mı",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "etut.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799900000,
+      "p": "P1"
+     },
+     {
+      "id": "g1",
+      "v": "etut.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799850000,
+      "p": "P1"
+     },
+     {
+      "id": "g2",
+      "v": "etut.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799800000,
+      "p": "P1"
+     },
+     {
+      "id": "g3",
+      "v": "etut.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799750000,
+      "p": "P1"
+     },
+     {
+      "id": "g4",
+      "v": "etut.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799700000,
+      "p": "P1"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "neden": "ust_sinir",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "gonderi ust siniri ovgu",
+   "marka": "etut",
+   "yorum": {
+    "id": "31",
+    "user": "ayse",
+    "text": "harika",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "etut.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799900000,
+      "p": "P1"
+     },
+     {
+      "id": "g1",
+      "v": "etut.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799850000,
+      "p": "P1"
+     },
+     {
+      "id": "g2",
+      "v": "etut.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799800000,
+      "p": "P1"
+     },
+     {
+      "id": "g3",
+      "v": "etut.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799750000,
+      "p": "P1"
+     },
+     {
+      "id": "g4",
+      "v": "etut.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799700000,
+      "p": "P1"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "ust_sinir",
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "gun ust siniri",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "32",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799999940,
+      "p": "Q0"
+     },
+     {
+      "id": "g1",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799999880,
+      "p": "Q1"
+     },
+     {
+      "id": "g2",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799999820,
+      "p": "Q2"
+     },
+     {
+      "id": "g3",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799999760,
+      "p": "Q3"
+     },
+     {
+      "id": "g4",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799999700,
+      "p": "Q4"
+     },
+     {
+      "id": "g5",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799999640,
+      "p": "Q5"
+     },
+     {
+      "id": "g6",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799999580,
+      "p": "Q6"
+     },
+     {
+      "id": "g7",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799999520,
+      "p": "Q7"
+     },
+     {
+      "id": "g8",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799999460,
+      "p": "Q8"
+     },
+     {
+      "id": "g9",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799999400,
+      "p": "Q9"
+     },
+     {
+      "id": "g10",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799999340,
+      "p": "Q10"
+     },
+     {
+      "id": "g11",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799999280,
+      "p": "Q11"
+     },
+     {
+      "id": "g12",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799999220,
+      "p": "Q12"
+     },
+     {
+      "id": "g13",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799999160,
+      "p": "Q13"
+     },
+     {
+      "id": "g14",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799999100,
+      "p": "Q14"
+     },
+     {
+      "id": "g15",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799999040,
+      "p": "Q15"
+     },
+     {
+      "id": "g16",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799998980,
+      "p": "Q16"
+     },
+     {
+      "id": "g17",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799998920,
+      "p": "Q17"
+     },
+     {
+      "id": "g18",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799998860,
+      "p": "Q18"
+     },
+     {
+      "id": "g19",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799998800,
+      "p": "Q19"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "neden": "ust_sinir",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "dun yazilan gun sayilmaz",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "33",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799910000,
+      "p": "Q0"
+     },
+     {
+      "id": "g1",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799909940,
+      "p": "Q1"
+     },
+     {
+      "id": "g2",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799909880,
+      "p": "Q2"
+     },
+     {
+      "id": "g3",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799909820,
+      "p": "Q3"
+     },
+     {
+      "id": "g4",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799909760,
+      "p": "Q4"
+     },
+     {
+      "id": "g5",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799909700,
+      "p": "Q5"
+     },
+     {
+      "id": "g6",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799909640,
+      "p": "Q6"
+     },
+     {
+      "id": "g7",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799909580,
+      "p": "Q7"
+     },
+     {
+      "id": "g8",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799909520,
+      "p": "Q8"
+     },
+     {
+      "id": "g9",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799909460,
+      "p": "Q9"
+     },
+     {
+      "id": "g10",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799909400,
+      "p": "Q10"
+     },
+     {
+      "id": "g11",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799909340,
+      "p": "Q11"
+     },
+     {
+      "id": "g12",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799909280,
+      "p": "Q12"
+     },
+     {
+      "id": "g13",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799909220,
+      "p": "Q13"
+     },
+     {
+      "id": "g14",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799909160,
+      "p": "Q14"
+     },
+     {
+      "id": "g15",
+      "v": "koprublok.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799909100,
+      "p": "Q15"
+     },
+     {
+      "id": "g16",
+      "v": "koprublok.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799909040,
+      "p": "Q16"
+     },
+     {
+      "id": "g17",
+      "v": "koprublok.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799908980,
+      "p": "Q17"
+     },
+     {
+      "id": "g18",
+      "v": "koprublok.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799908920,
+      "p": "Q18"
+     },
+     {
+      "id": "g19",
+      "v": "koprublok.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799908860,
+      "p": "Q19"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "nasil_kullanilir"
+   }
+  },
+  {
+   "ad": "tum varyantlar tukendi ovgu",
+   "marka": "istaka",
+   "yorum": {
+    "id": "34",
+    "user": "ayse",
+    "text": "harika",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "istaka.tr.ovgu.0",
+      "u": "x",
+      "ts": 1799910000,
+      "p": "Q0"
+     },
+     {
+      "id": "g1",
+      "v": "istaka.tr.ovgu.1",
+      "u": "x",
+      "ts": 1799909900,
+      "p": "Q1"
+     },
+     {
+      "id": "g2",
+      "v": "istaka.tr.ovgu.2",
+      "u": "x",
+      "ts": 1799909800,
+      "p": "Q2"
+     },
+     {
+      "id": "g3",
+      "v": "istaka.tr.ovgu.3",
+      "u": "x",
+      "ts": 1799909700,
+      "p": "Q3"
+     },
+     {
+      "id": "g4",
+      "v": "istaka.tr.ovgu.4",
+      "u": "x",
+      "ts": 1799909600,
+      "p": "Q4"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "varyant_kalmadi",
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "tum varyantlar tukendi soru",
+   "marka": "istaka",
+   "yorum": {
+    "id": "35",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "istaka.tr.nasil_kullanilir.0",
+      "u": "x",
+      "ts": 1799910000,
+      "p": "Q0"
+     },
+     {
+      "id": "g1",
+      "v": "istaka.tr.nasil_kullanilir.1",
+      "u": "x",
+      "ts": 1799909900,
+      "p": "Q1"
+     },
+     {
+      "id": "g2",
+      "v": "istaka.tr.nasil_kullanilir.2",
+      "u": "x",
+      "ts": 1799909800,
+      "p": "Q2"
+     },
+     {
+      "id": "g3",
+      "v": "istaka.tr.nasil_kullanilir.3",
+      "u": "x",
+      "ts": 1799909700,
+      "p": "Q3"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "insana_birak",
+    "neden": "varyant_kalmadi",
+    "insan": true,
+    "yanit_yok": true
+   }
+  },
+  {
+   "ad": "son 20 disindaki varyant kullanilabilir",
+   "marka": "istaka",
+   "yorum": {
+    "id": "36",
+    "user": "ayse",
+    "text": "nasıl oynanır",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "g0",
+      "v": "istaka.tr.nasil_kullanilir.0",
+      "u": "x",
+      "ts": 1799910000,
+      "p": "Q0"
+     },
+     {
+      "id": "g1",
+      "v": "istaka.tr.nasil_kullanilir.1",
+      "u": "x",
+      "ts": 1799909900,
+      "p": "Q1"
+     },
+     {
+      "id": "g2",
+      "v": "istaka.tr.nasil_kullanilir.2",
+      "u": "x",
+      "ts": 1799909800,
+      "p": "Q2"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "varyant_degil": [
+     "istaka.tr.nasil_kullanilir.0",
+     "istaka.tr.nasil_kullanilir.1",
+     "istaka.tr.nasil_kullanilir.2"
+    ]
+   }
+  },
+  {
+   "ad": "ayni kullaniciya son 7 gun tekrar yok",
+   "marka": "etut",
+   "yorum": {
+    "id": "37",
+    "user": "Ayse",
+    "text": "teşekkürler",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.0",
+      "u": "ayse",
+      "ts": 1799740800,
+      "p": "Q0"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.1",
+      "u": "ayse",
+      "ts": 1799740799,
+      "p": "Q1"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.2",
+      "u": "ayse",
+      "ts": 1799740798,
+      "p": "Q2"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.3",
+      "u": "ayse",
+      "ts": 1799740797,
+      "p": "Q3"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "varyant_degil": [
+     "etut.tr.ovgu.0",
+     "etut.tr.ovgu.1",
+     "etut.tr.ovgu.2",
+     "etut.tr.ovgu.3"
+    ]
+   }
+  },
+  {
+   "ad": "son 20 icindeki eski varyant da dislanir",
+   "marka": "etut",
+   "yorum": {
+    "id": "38",
+    "user": "ayse",
+    "text": "teşekkürler",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "gecmis": [
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.0",
+      "u": "ayse",
+      "ts": 1797408000,
+      "p": "Q0"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.1",
+      "u": "ayse",
+      "ts": 1797407999,
+      "p": "Q1"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.2",
+      "u": "ayse",
+      "ts": 1797407998,
+      "p": "Q2"
+     },
+     {
+      "id": "h",
+      "v": "etut.tr.ovgu.3",
+      "u": "ayse",
+      "ts": 1797407997,
+      "p": "Q3"
+     }
+    ]
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "varyant": "etut.tr.ovgu.4"
+   }
+  },
+  {
+   "ad": "istaka platform kapali test",
+   "marka": "istaka",
+   "yorum": {
+    "id": "39",
+    "user": "ayse",
+    "text": "iOS var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "platform_sorusu",
+    "yanit_ici": [
+     "kapalı test"
+    ],
+    "yanit_tam": "Kısa cevap: Şu an herkese açık değil, kapalı testte.",
+    "varyant": "istaka.tr.platform_sorusu.1"
+   }
+  },
+  {
+   "ad": "etut platform yalniz play",
+   "marka": "etut",
+   "yorum": {
+    "id": "40",
+    "user": "ayse",
+    "text": "iPhone için var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "platform_sorusu",
+    "yanit_ici": [
+     "yalnızca Google Play"
+    ],
+    "yanit_yok_ici": [
+     "yakında",
+     "çıkacak"
+    ],
+    "yanit_tam": "Kısa cevap: Şu an yalnızca Google Play’de var, iOS sürümü yok.",
+    "varyant": "etut.tr.platform_sorusu.1"
+   }
+  },
+  {
+   "ad": "pythia platform ios ve android",
+   "marka": "pythia",
+   "yorum": {
+    "id": "41",
+    "user": "ayse",
+    "text": "iOS var mı?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "yanit_ici": [
+     "App Store",
+     "Google Play"
+    ],
+    "yanit_tam": "Pythia için: iPhone için App Store’da, Android için Google Play’de var.",
+    "varyant": "pythia.tr.platform_sorusu.2"
+   }
+  },
+  {
+   "ad": "conveyor platform ios ve android",
+   "marka": "conveyor",
+   "yorum": {
+    "id": "42",
+    "user": "ayse",
+    "text": "is there an iPhone version?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "yanit_ici": [
+     "App Store"
+    ]
+   }
+  },
+  {
+   "ad": "uygulama adi",
+   "marka": "fuse",
+   "yorum": {
+    "id": "43",
+    "user": "ayse",
+    "text": "oyunun adı ne?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "uygulama_adi",
+    "yanit_ici": [
+     "Fitil"
+    ]
+   }
+  },
+  {
+   "ad": "ingilizce ad",
+   "marka": "fuse",
+   "yorum": {
+    "id": "44",
+    "user": "ayse",
+    "text": "what is the name of this game?",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "uygulama_adi",
+    "yanit_ici": [
+     "FUSE"
+    ],
+    "yanit_tam": "The game is called FUSE. A new puzzle every day.",
+    "varyant": "fuse.en.uygulama_adi.1"
+   }
+  },
+  {
+   "ad": "bulmaca dogru",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "45",
+    "user": "ayse",
+    "text": "B",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "bulmaca": {
+     "harf": "B",
+     "cozum": "12",
+     "neden": "İki yol da aynı kenarda birleşir."
+    }
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "bulmaca_cevabi",
+    "yanit_ici": [
+     "12"
+    ]
+   }
+  },
+  {
+   "ad": "bulmaca yanlis",
+   "marka": "koprublok",
+   "yorum": {
+    "id": "46",
+    "user": "ayse",
+    "text": "a",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "bulmaca": {
+     "harf": "B",
+     "cozum": "12",
+     "neden": "İki yol da aynı kenarda birleşir."
+    }
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "bulmaca_cevabi",
+    "yanit_ici": [
+     "B",
+     "12"
+    ],
+    "yanit_tam": "Cevap B idi. 12. İki yol da aynı kenarda birleşir.",
+    "varyant": "koprublok.tr.bulmaca_yanlis.3"
+   }
+  },
+  {
+   "ad": "bulmaca sayi dogru",
+   "marka": "fuse",
+   "yorum": {
+    "id": "47",
+    "user": "ayse",
+    "text": "12",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {
+    "bulmaca": {
+     "harf": "B",
+     "cozum": "12",
+     "neden": "Zincir 12 kare uzar."
+    }
+   },
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "yanit_ici": [
+     "12"
+    ],
+    "yanit_tam": "Doğru! 12. Zincir 12 kare uzar.",
+    "varyant": "fuse.tr.bulmaca_dogru.0"
+   }
+  },
+  {
+   "ad": "bulmaca baglami yok",
+   "marka": "etut",
+   "yorum": {
+    "id": "48",
+    "user": "ayse",
+    "text": "A",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yok_say",
+    "neden": "bulmaca_baglami_yok"
+   }
+  },
+  {
+   "ad": "ovgu tek emoji ile",
+   "marka": "pythia",
+   "yorum": {
+    "id": "49",
+    "user": "ayse",
+    "text": "çok güzel",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "ovgu",
+    "emoji_en_cok": 1,
+    "yanit_tam": "Ne güzel, teşekkür ederiz! Rüya günlüğün hep dolu olsun.",
+    "varyant": "pythia.tr.ovgu.2"
+   }
+  },
+  {
+   "ad": "turkce buyuk I",
+   "marka": "etut",
+   "yorum": {
+    "id": "50",
+    "user": "ayse",
+    "text": "İNDİRME LİNKİ NEREDE",
+    "ts": 1799913600,
+    "post": "P1"
+   },
+   "durum": {},
+   "simdi": 1800000000,
+   "platform": "instagram",
+   "yetki": {},
+   "beklenen": {
+    "karar": "yanitla",
+    "sinif": "baglanti_sorusu"
+   }
+  }
+ ]
+}

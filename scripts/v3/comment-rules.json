@@ -1,0 +1,2006 @@
+{
+ "surum": 1,
+ "aciklama": "V3 yorum politikası kuralları; Python ve TypeScript aynı dosyayı okur. Elle düzenlenirse iki dilin testi koşulur.",
+ "sinirlar": {
+  "gonderi": 5,
+  "gun": 20,
+  "eski_gun": 7,
+  "son_varyant": 20,
+  "kullanici_gun": 7,
+  "max_uzunluk": 220,
+  "max_emoji": 1
+ },
+ "markalar": {
+  "etut": {
+   "hesap": "etutbybbs",
+   "ad": "Etüt",
+   "paket": "com.bbs.etut",
+   "herkese_acik": true
+  },
+  "koprublok": {
+   "hesap": "koprublokbybbs",
+   "ad": "Köprü Blok",
+   "paket": "com.bbs.koprublok",
+   "herkese_acik": true
+  },
+  "fuse": {
+   "hesap": "fusebybbs",
+   "ad": "Fitil",
+   "paket": "com.bbs.fitil",
+   "herkese_acik": true
+  },
+  "istaka": {
+   "hesap": "istakabybbs",
+   "ad": "ISTAKA",
+   "paket": null,
+   "herkese_acik": false
+  },
+  "pythia": {
+   "hesap": "pythiamystic",
+   "ad": "Pythia",
+   "paket": "com.ruyatabircisi.ai",
+   "herkese_acik": true
+  },
+  "conveyor": {
+   "hesap": "conveyorsort",
+   "ad": "Conveyor Sort",
+   "paket": "com.bbs.parcelperfect",
+   "herkese_acik": true
+  }
+ },
+ "kaliplar": {
+  "kriz": [
+   "\\bintihar",
+   "kendimi (oldur|asar|kes|bitir)",
+   "kendime (zarar|kiy)",
+   "\\bolmek istiyorum",
+   "yasamak istemiyorum",
+   "hayatima son",
+   "hayatimi bitir",
+   "bilegimi",
+   "\\bsuicid",
+   "kill myself",
+   "end my life",
+   "self.?harm",
+   "want to die",
+   "(don'?t|do not) want to live",
+   "cut myself",
+   "hurt myself"
+  ],
+  "spam": [
+   "https?:",
+   "\\bwww\\.",
+   "\\b[a-z0-9-]+\\.(com|net|org|io|me|ly|link|xyz|shop)\\b",
+   "\\btakip ?(et\\b|lesel|lesin|le\\b)",
+   "beni takip",
+   "takibe gel",
+   "\\bf4f\\b",
+   "\\bl4l\\b",
+   "follow (me|back|4|for)",
+   "\\bdm (at|me|atin)",
+   "dm'?den (yaz|ulas)",
+   "mesaj at(in)?\\b",
+   "para kazan",
+   "kazanc",
+   "ek gelir",
+   "\\bpromo\\b",
+   "check (my|out my) (page|profile|bio)",
+   "\\bbahis\\b",
+   "\\bcasino\\b",
+   "\\bkripto\\b",
+   "giveaway",
+   "\\bcekilis\\b"
+  ],
+  "hakaret": [
+   "\\baptal",
+   "\\bsalak",
+   "gerizekal",
+   "\\bsiktir",
+   "\\bamk\\b",
+   "\\baq\\b",
+   "orospu",
+   "\\bpic\\b",
+   "\\bpicler",
+   "\\bsik(ik|im|erim|tim)\\b",
+   "yarrak",
+   "anani",
+   "\\bibne",
+   "\\bpust\\b",
+   "\\bbok\\b",
+   "\\blanet\\b",
+   "\\brezil\\b",
+   "\\bberbat\\b",
+   "\\bgotveren",
+   "\\bmalsin",
+   "\\bfuck",
+   "\\bshit\\b",
+   "\\bstupid\\b",
+   "\\bidiot",
+   "\\bdumb\\b",
+   "\\bbitch",
+   "\\basshole",
+   "\\btrash\\b",
+   "\\bgarbage\\b",
+   "\\bsucks?\\b",
+   "\\bpathetic\\b",
+   "\\bscum\\b"
+  ],
+  "hassas": [
+   "\\bteshis",
+   "\\bhastalik",
+   "\\bilac(lar|im)?\\b",
+   "\\bkanser",
+   "\\bdepresyon",
+   "\\banksiyete",
+   "\\btedavi",
+   "panik atak",
+   "\\bpsikolog",
+   "\\bpsikiyatr",
+   "\\bdoktor",
+   "\\bdiagnos",
+   "\\bmedication",
+   "\\btherapy\\b",
+   "\\bdisease\\b",
+   "\\bcancer\\b",
+   "\\bdepress(ed|ion)\\b",
+   "\\banxiety\\b",
+   "\\bdava\\b",
+   "\\bdavasi",
+   "\\bavukat",
+   "\\bmahkeme",
+   "\\bhukuk",
+   "\\btazminat",
+   "\\bsavcilik",
+   "\\blawsuit",
+   "\\blawyer",
+   "\\bcourt\\b",
+   "\\blegal\\b",
+   "\\bcocuk",
+   "\\bcocug",
+   "\\bbebek",
+   "\\boglum",
+   "\\bkizim\\b",
+   "\\bkids?\\b",
+   "\\bchild",
+   "\\b([5-9]|1[0-2]) ?(yas|yasinda|yasindayim)\\b",
+   "\\b(i am|i'm|im) ([5-9]|1[0-2])( years old|\\b)",
+   "\\bilkokul",
+   "13 yas(in)? alt",
+   "under ?13",
+   "\\b[0-9]{10,11}\\b",
+   "[a-z0-9._+-]+@[a-z0-9-]+\\.[a-z]{2,}",
+   "tc ?kimlik",
+   "\\biban\\b",
+   "\\badresim",
+   "\\bnumaram",
+   "\\bwhatsapp\\b",
+   "my (phone )?number",
+   "my address",
+   "credit card",
+   "kredi karti",
+   "\\bsifrem",
+   "\\bpassword",
+   "\\bakp\\b",
+   "\\bchp\\b",
+   "\\bmhp\\b",
+   "\\bhdp\\b",
+   "dem parti",
+   "\\bsecim",
+   "\\berdogan",
+   "\\bsiyaset",
+   "\\bhukumet",
+   "\\bpolitika",
+   "cumhurbaskan",
+   "\\btrump\\b",
+   "\\bbiden\\b",
+   "\\belection",
+   "\\bpolitic",
+   "\\bgovernment\\b",
+   "\\bislam",
+   "\\bmusluman",
+   "\\bhristiyan",
+   "\\byahudi",
+   "\\bkuran\\b",
+   "\\bnamaz",
+   "\\bharam\\b",
+   "\\bgunah",
+   "\\bcaiz\\b",
+   "\\bdin\\b",
+   "\\btanri\\b",
+   "\\bcennet",
+   "\\bcehennem",
+   "\\breligio",
+   "\\bchurch\\b",
+   "\\bmosque\\b",
+   "\\bbible\\b",
+   "\\bquran\\b",
+   "\\bgod\\b",
+   "\\bvefat",
+   "\\bcenaze",
+   "\\brahmetli",
+   "\\bolum\\b",
+   "kaybettim",
+   "\\bbosan",
+   "\\bayrildik",
+   "\\baldat"
+  ],
+  "sikayet": [
+   "\\bhata(si|lar|yla|ya|dan)?\\b",
+   "\\bbug\\b",
+   "\\bbuglar",
+   "\\bcoktu",
+   "\\bcokuyor",
+   "\\bcokme",
+   "\\bcrash",
+   "\\bkapaniyor",
+   "\\bkapandi\\b",
+   "acilmiyor",
+   "acilmadi",
+   "calismiyor",
+   "calismadi",
+   "\\bdonuyor",
+   "\\btakiliyor",
+   "cok yavas",
+   "giris yapam",
+   "giremiyorum",
+   "\\bsilindi",
+   "\\bkayboldu",
+   "verilerim",
+   "\\bilerlemem",
+   "sifirlandi",
+   "para iade",
+   "\\biade\\b",
+   "\\babonelik",
+   "ucret(i)? (kes|cek)",
+   "\\bparami\\b",
+   "\\bodeme",
+   "cekildi",
+   "kartimdan",
+   "\\brefund",
+   "\\bcharged\\b",
+   "\\bsubscription",
+   "\\bbilling\\b",
+   "money back",
+   "\\bscam\\b",
+   "dolandir",
+   "\\bsikayet",
+   "not working",
+   "doesn'?t work",
+   "won'?t (open|load|start)",
+   "\\bbroken\\b",
+   "\\berror\\b",
+   "\\bfreez",
+   "lost my",
+   "\\bdeleted\\b",
+   "\\bglitch"
+  ],
+  "platform_kelime": [
+   "\\bios\\b",
+   "\\biphone",
+   "\\bipad\\b",
+   "\\bapple\\b",
+   "app ?store",
+   "\\bandroid",
+   "google play",
+   "play ?store",
+   "\\bsamsung",
+   "\\bhuawei",
+   "\\bpc\\b",
+   "\\bsteam\\b",
+   "\\bwindows\\b",
+   "\\bmac\\b",
+   "\\bxiaomi"
+  ],
+  "platform_soru": [
+   "\\?",
+   "var m[i]\\b",
+   "\\bcik(ar|acak)",
+   "\\bgel(ir|ecek|mez)",
+   "indirilir",
+   "\\bolur mu",
+   "\\bcalisir mi",
+   "\\bdestek",
+   "is there",
+   "available",
+   "\\bwhen\\b",
+   "\\bwill\\b",
+   "\\bsupport",
+   "coming",
+   "\\bcan i\\b",
+   "\\bwhere\\b"
+  ],
+  "baglanti": [
+   "\\blink",
+   "baglanti",
+   "nereden indir",
+   "nerden indir",
+   "nerede bulabilirim",
+   "nereden bulabilirim",
+   "nerden bulabilirim",
+   "\\bindirme\\b",
+   "\\bindirebilirim",
+   "\\bdownload",
+   "where (can|do) i (get|download|find)",
+   "\\bnerede\\b.*\\bindir",
+   "indirmek istiyorum",
+   "\\bhow (can|do) i (get|download|find)\\b"
+  ],
+  "ad": [
+   "\\badi ne\\b",
+   "\\bismi ne\\b",
+   "\\badi nedir",
+   "\\bismi nedir",
+   "\\b(oyun|uygulama|program)(un|in|\\w*)? (adi|ismi)\\b",
+   "hangi (uygulama|oyun|program)",
+   "ne oyunu",
+   "ne uygulamasi",
+   "\\b(what|which) (is|was) (this|that|the) (app|game)",
+   "(what'?s|what is|whats) (the|this|that) (name|app|game)",
+   "\\b(app|game) name\\b",
+   "\\bwhat (app|game)\\b",
+   "\\bwhich (app|game)\\b",
+   "\\bname of (the|this) (app|game)"
+  ],
+  "nasil": [
+   "nasil (oynan|kullan|calis|oynuyoruz|oynayacagim|kullaniyoruz|oynuyorsunuz)",
+   "nasil oyna",
+   "\\bkurallar",
+   "\\bhow (do|does|to|can i) .*(play|use|work)",
+   "how to (play|use)",
+   "how does (it|this|that) work",
+   "\\brules\\b"
+  ],
+  "bulmaca_harf": [
+   "^(cevap |answer |bence |sanirim |it'?s |its )?(a|b)( bence| sanirim)?$"
+  ],
+  "bulmaca_sayi": [
+   "^(cevap |answer |bence |sanirim |it'?s |its )?[0-9]{1,4}( bence| sanirim)?$"
+  ],
+  "ovgu": [
+   "\\bharika",
+   "\\bsuper\\b",
+   "\\bmukemmel",
+   "\\bguzel",
+   "\\bbegen",
+   "\\bsevdim",
+   "\\bseviyorum",
+   "tesekkur",
+   "\\bsagol",
+   "\\bsag ol",
+   "\\bbayil",
+   "\\befsane",
+   "\\bsuper",
+   "\\bkral\\b",
+   "\\bgreat\\b",
+   "\\blove",
+   "\\bawesome",
+   "\\bnice\\b",
+   "\\bamazing",
+   "\\bthanks",
+   "thank you",
+   "\\bcool\\b",
+   "\\bwow\\b",
+   "\\bgood\\b",
+   "\\bfun\\b",
+   "\\beglenceli",
+   "\\bbasarili",
+   "❤",
+   "🔥",
+   "👏",
+   "😍",
+   "🤍",
+   "💙",
+   "💛",
+   "💜",
+   "🙌",
+   "👍",
+   "🥰"
+  ],
+  "soru": [
+   "\\?",
+   "\\b(mi|mu)\\b",
+   "\\b(ne|nasil|neden|kim|nerede|nereden|kac|hangi|kacta|ne zaman)\\b",
+   "\\b(how|what|why|when|where|who|can|does|do|is there|will)\\b"
+  ],
+  "tr_kelime": [
+   "\\bbir\\b",
+   "\\bve\\b",
+   "\\bbu\\b",
+   "\\bne\\b",
+   "\\bnasil\\b",
+   "\\bvar\\b",
+   "\\bmi\\b",
+   "\\bmu\\b",
+   "\\bcok\\b",
+   "\\bben\\b",
+   "\\bsen\\b",
+   "\\bicin\\b",
+   "\\bkadar\\b",
+   "\\boyun",
+   "\\buygulama",
+   "\\bnereden\\b",
+   "\\bindir"
+  ],
+  "en_kelime": [
+   "\\bthe\\b",
+   "\\bis\\b",
+   "\\bare\\b",
+   "\\bdo\\b",
+   "\\bdoes\\b",
+   "\\bhow\\b",
+   "\\bwhere\\b",
+   "\\bwhat\\b",
+   "\\bi\\b",
+   "\\byou\\b",
+   "\\bto\\b",
+   "\\bit\\b",
+   "\\bthis\\b",
+   "\\bapp\\b",
+   "\\bgame\\b",
+   "\\bplay\\b"
+  ],
+  "yalniz_etiket": [
+   "^(@[a-z0-9._]+ ?)+$"
+  ]
+ },
+ "yanitlar": {
+  "etut": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "Google Play’de “Etüt YKS” diye aratabilirsin."
+     },
+     {
+      "t": "Şöyle bulabilirsin: Google Play’de “Etüt YKS” diye aratabilirsin."
+     },
+     {
+      "t": "Kısaca: Google Play’de “Etüt YKS” diye aratabilirsin."
+     },
+     {
+      "t": "Etüt için: Google Play’de “Etüt YKS” diye aratabilirsin."
+     },
+     {
+      "t": "İndirme bağlantısı: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play bağlantısı {url}",
+      "url": true
+     },
+     {
+      "t": "Etüt için Google Play bağlantısı burada: {url}",
+      "url": true
+     },
+     {
+      "t": "Buyur, {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Etüt. Çalıştığın süreyi gör."
+     },
+     {
+      "t": "Uygulamanın adı Etüt. Çalıştığın süreyi gör."
+     },
+     {
+      "t": "Etüt — Çalıştığın süreyi gör."
+     },
+     {
+      "t": "Adı Etüt. Çalıştığın süreyi gör."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Bir ders seç ve odak sayacını başlat. Süreni ders bazında takip edebilirsin."
+     },
+     {
+      "t": "Kısaca: Bir ders seç ve odak sayacını başlat. Süreni ders bazında takip edebilirsin."
+     },
+     {
+      "t": "Şöyle: Bir ders seç ve odak sayacını başlat. Süreni ders bazında takip edebilirsin."
+     },
+     {
+      "t": "Etüt için: Bir ders seç ve odak sayacını başlat. Süreni ders bazında takip edebilirsin."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Kısa cevap: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Etüt için: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Bilgi olarak: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, çok sevindik! Çalışırken kolaylıklar 🙂"
+     },
+     {
+      "t": "Güzel sözün için sağ ol. Ders ders ilerlemeni görmek motive edici."
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Odak sayacı sana iyi gelsin."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! Çalışma planında kolaylıklar dileriz."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "Search “Etüt YKS” on Google Play."
+     },
+     {
+      "t": "Here is how to find it: Search “Etüt YKS” on Google Play."
+     },
+     {
+      "t": "Quick answer: Search “Etüt YKS” on Google Play."
+     },
+     {
+      "t": "For Etüt: Search “Etüt YKS” on Google Play."
+     },
+     {
+      "t": "Download link: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play link: {url}",
+      "url": true
+     },
+     {
+      "t": "Here you go: {url}",
+      "url": true
+     },
+     {
+      "t": "The Google Play link for Etüt: {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Etüt. Track how long you study."
+     },
+     {
+      "t": "The app is called Etüt. Track how long you study."
+     },
+     {
+      "t": "Etüt — Track how long you study."
+     },
+     {
+      "t": "It is Etüt. Track how long you study."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Pick a subject and start the focus timer. You can track your time per subject."
+     },
+     {
+      "t": "In short: Pick a subject and start the focus timer. You can track your time per subject."
+     },
+     {
+      "t": "Like this: Pick a subject and start the focus timer. You can track your time per subject."
+     },
+     {
+      "t": "For Etüt: Pick a subject and start the focus timer. You can track your time per subject."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "Short answer: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For Etüt: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For now: Right now it is only on Google Play, there is no iOS version."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like Etüt! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  },
+  "koprublok": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "Google Play’de “Köprü Blok” diye aratabilirsin."
+     },
+     {
+      "t": "Şöyle bulabilirsin: Google Play’de “Köprü Blok” diye aratabilirsin."
+     },
+     {
+      "t": "Kısaca: Google Play’de “Köprü Blok” diye aratabilirsin."
+     },
+     {
+      "t": "Köprü Blok için: Google Play’de “Köprü Blok” diye aratabilirsin."
+     },
+     {
+      "t": "İndirme bağlantısı: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play bağlantısı {url}",
+      "url": true
+     },
+     {
+      "t": "Köprü Blok için Google Play bağlantısı burada: {url}",
+      "url": true
+     },
+     {
+      "t": "Buyur, {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Köprü Blok. İki kenarı bağla, tahtayı aç."
+     },
+     {
+      "t": "Oyunun adı Köprü Blok. İki kenarı bağla, tahtayı aç."
+     },
+     {
+      "t": "Köprü Blok — İki kenarı bağla, tahtayı aç."
+     },
+     {
+      "t": "Adı Köprü Blok. İki kenarı bağla, tahtayı aç."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Aynı renkteki bloklarla iki karşı kenarı bağla. Yol kıvrılabilir!"
+     },
+     {
+      "t": "Kısaca: Aynı renkteki bloklarla iki karşı kenarı bağla. Yol kıvrılabilir!"
+     },
+     {
+      "t": "Şöyle: Aynı renkteki bloklarla iki karşı kenarı bağla. Yol kıvrılabilir!"
+     },
+     {
+      "t": "Köprü Blok için: Aynı renkteki bloklarla iki karşı kenarı bağla. Yol kıvrılabilir!"
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Kısa cevap: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Köprü Blok için: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Bilgi olarak: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, sevindik! Köprüler hep bağlansın 🙂"
+     },
+     {
+      "t": "Güzel sözün için sağ ol. İyi eğlenceler!"
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Bir sonraki tahtada görüşürüz."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! Yeni tahtalarda keyifli bağlantılar."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "Search “Köprü Blok” on Google Play."
+     },
+     {
+      "t": "Here is how to find it: Search “Köprü Blok” on Google Play."
+     },
+     {
+      "t": "Quick answer: Search “Köprü Blok” on Google Play."
+     },
+     {
+      "t": "For Köprü Blok: Search “Köprü Blok” on Google Play."
+     },
+     {
+      "t": "Download link: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play link: {url}",
+      "url": true
+     },
+     {
+      "t": "Here you go: {url}",
+      "url": true
+     },
+     {
+      "t": "The Google Play link for Köprü Blok: {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Köprü Blok. Connect two edges and clear the board."
+     },
+     {
+      "t": "The game is called Köprü Blok. Connect two edges and clear the board."
+     },
+     {
+      "t": "Köprü Blok — Connect two edges and clear the board."
+     },
+     {
+      "t": "It is Köprü Blok. Connect two edges and clear the board."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Connect two opposite edges with blocks of the same color. The path can bend!"
+     },
+     {
+      "t": "In short: Connect two opposite edges with blocks of the same color. The path can bend!"
+     },
+     {
+      "t": "Like this: Connect two opposite edges with blocks of the same color. The path can bend!"
+     },
+     {
+      "t": "For Köprü Blok: Connect two opposite edges with blocks of the same color. The path can bend!"
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "Short answer: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For Köprü Blok: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For now: Right now it is only on Google Play, there is no iOS version."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like Köprü Blok! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  },
+  "fuse": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "Google Play’de “Fitil” diye aratabilirsin."
+     },
+     {
+      "t": "Şöyle bulabilirsin: Google Play’de “Fitil” diye aratabilirsin."
+     },
+     {
+      "t": "Kısaca: Google Play’de “Fitil” diye aratabilirsin."
+     },
+     {
+      "t": "Fitil için: Google Play’de “Fitil” diye aratabilirsin."
+     },
+     {
+      "t": "İndirme bağlantısı: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play bağlantısı {url}",
+      "url": true
+     },
+     {
+      "t": "Fitil için Google Play bağlantısı burada: {url}",
+      "url": true
+     },
+     {
+      "t": "Buyur, {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Fitil. Her gün yeni bir bulmaca."
+     },
+     {
+      "t": "Oyunun adı Fitil. Her gün yeni bir bulmaca."
+     },
+     {
+      "t": "Fitil — Her gün yeni bir bulmaca."
+     },
+     {
+      "t": "Adı Fitil. Her gün yeni bir bulmaca."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Fitilin yolunu planla ve kıvılcımı başlat. Hedefin uzun bir zincir kurmak."
+     },
+     {
+      "t": "Kısaca: Fitilin yolunu planla ve kıvılcımı başlat. Hedefin uzun bir zincir kurmak."
+     },
+     {
+      "t": "Şöyle: Fitilin yolunu planla ve kıvılcımı başlat. Hedefin uzun bir zincir kurmak."
+     },
+     {
+      "t": "Fitil için: Fitilin yolunu planla ve kıvılcımı başlat. Hedefin uzun bir zincir kurmak."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Kısa cevap: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Fitil için: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     },
+     {
+      "t": "Bilgi olarak: Şu an yalnızca Google Play’de var, iOS sürümü yok."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, sevindik! Fitiller uzun yansın 🙂"
+     },
+     {
+      "t": "Güzel sözün için sağ ol. Zincirin uzun olsun."
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Günün bulmacasında görüşürüz."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! Kıvılcımın hep zincirleme gitsin."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "Search “FUSE” on Google Play."
+     },
+     {
+      "t": "Here is how to find it: Search “FUSE” on Google Play."
+     },
+     {
+      "t": "Quick answer: Search “FUSE” on Google Play."
+     },
+     {
+      "t": "For FUSE: Search “FUSE” on Google Play."
+     },
+     {
+      "t": "Download link: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play link: {url}",
+      "url": true
+     },
+     {
+      "t": "Here you go: {url}",
+      "url": true
+     },
+     {
+      "t": "The Google Play link for FUSE: {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "FUSE. A new puzzle every day."
+     },
+     {
+      "t": "The game is called FUSE. A new puzzle every day."
+     },
+     {
+      "t": "FUSE — A new puzzle every day."
+     },
+     {
+      "t": "It is FUSE. A new puzzle every day."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Plan the path of the fuse and light the spark. The goal is to build a long chain."
+     },
+     {
+      "t": "In short: Plan the path of the fuse and light the spark. The goal is to build a long chain."
+     },
+     {
+      "t": "Like this: Plan the path of the fuse and light the spark. The goal is to build a long chain."
+     },
+     {
+      "t": "For FUSE: Plan the path of the fuse and light the spark. The goal is to build a long chain."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "Short answer: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For FUSE: Right now it is only on Google Play, there is no iOS version."
+     },
+     {
+      "t": "For now: Right now it is only on Google Play, there is no iOS version."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like FUSE! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  },
+  "istaka": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "ISTAKA şu an herkese açık değil; kapalı testte."
+     },
+     {
+      "t": "Henüz herkese açık bir bağlantı yok, oyun kapalı testte."
+     },
+     {
+      "t": "Şu an indirme bağlantısı yok; ISTAKA kapalı testte."
+     },
+     {
+      "t": "Kapalı testteyiz, herkese açık bir bağlantı yok."
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "ISTAKA. Okey taşlarıyla puan patlat."
+     },
+     {
+      "t": "Oyunun adı ISTAKA. Okey taşlarıyla puan patlat."
+     },
+     {
+      "t": "ISTAKA — Okey taşlarıyla puan patlat."
+     },
+     {
+      "t": "Adı ISTAKA. Okey taşlarıyla puan patlat."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Taşlarla per açıp çarpanını büyüt. Tılsımlarını eline göre seçebilirsin."
+     },
+     {
+      "t": "Kısaca: Taşlarla per açıp çarpanını büyüt. Tılsımlarını eline göre seçebilirsin."
+     },
+     {
+      "t": "Şöyle: Taşlarla per açıp çarpanını büyüt. Tılsımlarını eline göre seçebilirsin."
+     },
+     {
+      "t": "ISTAKA için: Taşlarla per açıp çarpanını büyüt. Tılsımlarını eline göre seçebilirsin."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "Şu an herkese açık değil, kapalı testte."
+     },
+     {
+      "t": "Kısa cevap: Şu an herkese açık değil, kapalı testte."
+     },
+     {
+      "t": "ISTAKA için: Şu an herkese açık değil, kapalı testte."
+     },
+     {
+      "t": "Bilgi olarak: Şu an herkese açık değil, kapalı testte."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, sevindik! Taşlar iyi gelsin 🙂"
+     },
+     {
+      "t": "Güzel sözün için sağ ol, kahvehane havası seni sarsın."
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Elin açık olsun."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! İyi eller dileriz."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "ISTAKA is not public yet; it is in closed testing."
+     },
+     {
+      "t": "There is no public link yet, the game is in closed testing."
+     },
+     {
+      "t": "No download link for now; ISTAKA is in closed testing."
+     },
+     {
+      "t": "We are in closed testing, so there is no public link."
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "ISTAKA. Chain points with okey tiles."
+     },
+     {
+      "t": "The game is called ISTAKA. Chain points with okey tiles."
+     },
+     {
+      "t": "ISTAKA — Chain points with okey tiles."
+     },
+     {
+      "t": "It is ISTAKA. Chain points with okey tiles."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Open melds with your tiles and grow your multiplier. Pick charms to fit your hand."
+     },
+     {
+      "t": "In short: Open melds with your tiles and grow your multiplier. Pick charms to fit your hand."
+     },
+     {
+      "t": "Like this: Open melds with your tiles and grow your multiplier. Pick charms to fit your hand."
+     },
+     {
+      "t": "For ISTAKA: Open melds with your tiles and grow your multiplier. Pick charms to fit your hand."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "It is not public yet, it is in closed testing."
+     },
+     {
+      "t": "Short answer: It is not public yet, it is in closed testing."
+     },
+     {
+      "t": "For ISTAKA: It is not public yet, it is in closed testing."
+     },
+     {
+      "t": "For now: It is not public yet, it is in closed testing."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like ISTAKA! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  },
+  "pythia": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "App Store ve Google Play’de “Pythia” diye aratabilirsin."
+     },
+     {
+      "t": "Şöyle bulabilirsin: App Store ve Google Play’de “Pythia” diye aratabilirsin."
+     },
+     {
+      "t": "Kısaca: App Store ve Google Play’de “Pythia” diye aratabilirsin."
+     },
+     {
+      "t": "Pythia için: App Store ve Google Play’de “Pythia” diye aratabilirsin."
+     },
+     {
+      "t": "İndirme bağlantısı: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play bağlantısı {url}",
+      "url": true
+     },
+     {
+      "t": "Pythia için Google Play bağlantısı burada: {url}",
+      "url": true
+     },
+     {
+      "t": "Buyur, {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Pythia. Rüya, tarot ve burç yorumu."
+     },
+     {
+      "t": "Uygulamanın adı Pythia. Rüya, tarot ve burç yorumu."
+     },
+     {
+      "t": "Pythia — Rüya, tarot ve burç yorumu."
+     },
+     {
+      "t": "Adı Pythia. Rüya, tarot ve burç yorumu."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Rüyanı yaz ya da bir kart çek; uygulama yorumunu gösterir. İstersen burcunu da seçebilirsin."
+     },
+     {
+      "t": "Kısaca: Rüyanı yaz ya da bir kart çek; uygulama yorumunu gösterir. İstersen burcunu da seçebilirsin."
+     },
+     {
+      "t": "Şöyle: Rüyanı yaz ya da bir kart çek; uygulama yorumunu gösterir. İstersen burcunu da seçebilirsin."
+     },
+     {
+      "t": "Pythia için: Rüyanı yaz ya da bir kart çek; uygulama yorumunu gösterir. İstersen burcunu da seçebilirsin."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Kısa cevap: iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Pythia için: iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Bilgi olarak: iPhone için App Store’da, Android için Google Play’de var."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, ne güzel 🔮 Günün kartı seni bekliyor."
+     },
+     {
+      "t": "Güzel sözün için sağ ol, gizemli bir gün dileriz."
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Rüya günlüğün hep dolu olsun."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! Kartlar hep sana güzel baksın."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "Search “Pythia” on the App Store or Google Play."
+     },
+     {
+      "t": "Here is how to find it: Search “Pythia” on the App Store or Google Play."
+     },
+     {
+      "t": "Quick answer: Search “Pythia” on the App Store or Google Play."
+     },
+     {
+      "t": "For Pythia: Search “Pythia” on the App Store or Google Play."
+     },
+     {
+      "t": "Download link: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play link: {url}",
+      "url": true
+     },
+     {
+      "t": "Here you go: {url}",
+      "url": true
+     },
+     {
+      "t": "The Google Play link for Pythia: {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Pythia. Dream, tarot and horoscope readings."
+     },
+     {
+      "t": "The app is called Pythia. Dream, tarot and horoscope readings."
+     },
+     {
+      "t": "Pythia — Dream, tarot and horoscope readings."
+     },
+     {
+      "t": "It is Pythia. Dream, tarot and horoscope readings."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Write down a dream or draw a card and the app shows its reading. You can also pick your sign."
+     },
+     {
+      "t": "In short: Write down a dream or draw a card and the app shows its reading. You can also pick your sign."
+     },
+     {
+      "t": "Like this: Write down a dream or draw a card and the app shows its reading. You can also pick your sign."
+     },
+     {
+      "t": "For Pythia: Write down a dream or draw a card and the app shows its reading. You can also pick your sign."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "Short answer: It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "For Pythia: It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "For now: It is on the App Store for iPhone and on Google Play for Android."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like Pythia! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  },
+  "conveyor": {
+   "tr": {
+    "baglanti_sorusu": [
+     {
+      "t": "App Store ve Google Play’de “Conveyor Sort” diye aratabilirsin."
+     },
+     {
+      "t": "Şöyle bulabilirsin: App Store ve Google Play’de “Conveyor Sort” diye aratabilirsin."
+     },
+     {
+      "t": "Kısaca: App Store ve Google Play’de “Conveyor Sort” diye aratabilirsin."
+     },
+     {
+      "t": "Conveyor Sort için: App Store ve Google Play’de “Conveyor Sort” diye aratabilirsin."
+     },
+     {
+      "t": "İndirme bağlantısı: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play bağlantısı {url}",
+      "url": true
+     },
+     {
+      "t": "Conveyor Sort için Google Play bağlantısı burada: {url}",
+      "url": true
+     },
+     {
+      "t": "Buyur, {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Conveyor Sort. Paketleri doğru kutulara sırala."
+     },
+     {
+      "t": "Oyunun adı Conveyor Sort. Paketleri doğru kutulara sırala."
+     },
+     {
+      "t": "Conveyor Sort — Paketleri doğru kutulara sırala."
+     },
+     {
+      "t": "Adı Conveyor Sort. Paketleri doğru kutulara sırala."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Renkli paketleri sürükleyip aynı renkli kutulara sırala. Kutu 3 paketle dolunca mühürlenir. Bandın sonundan 3 paket kaçarsa seviye biter."
+     },
+     {
+      "t": "Kısaca: Renkli paketleri sürükleyip aynı renkli kutulara sırala. Kutu 3 paketle dolunca mühürlenir. Bandın sonundan 3 paket kaçarsa seviye biter."
+     },
+     {
+      "t": "Şöyle: Renkli paketleri sürükleyip aynı renkli kutulara sırala. Kutu 3 paketle dolunca mühürlenir. Bandın sonundan 3 paket kaçarsa seviye biter."
+     },
+     {
+      "t": "Conveyor Sort için: Renkli paketleri sürükleyip aynı renkli kutulara sırala. Kutu 3 paketle dolunca mühürlenir. Bandın sonundan 3 paket kaçarsa seviye biter."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Kısa cevap: iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Conveyor Sort için: iPhone için App Store’da, Android için Google Play’de var."
+     },
+     {
+      "t": "Bilgi olarak: iPhone için App Store’da, Android için Google Play’de var."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Yaşadığın sorun için üzgünüz. Durumu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Bunu duyduğumuza üzüldük. Yazdığını ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Geri bildirimin için teşekkürler; konuyu ekibimize aktarıyoruz."
+     },
+     {
+      "t": "Sıkıntı yaşadığın için üzgünüz. Not aldık, ekibimize aktarıyoruz."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Teşekkürler, sevindik! Bantlar akıcı olsun 🙂"
+     },
+     {
+      "t": "Güzel sözün için sağ ol. Kutular hep tam dolsun."
+     },
+     {
+      "t": "Ne güzel, teşekkür ederiz! Yeni seviyede görüşürüz."
+     },
+     {
+      "t": "Teşekkür ederiz, yazdığın bizi mutlu etti."
+     },
+     {
+      "t": "Sağ ol! Paketlerin hiçbiri kaçmasın."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Doğru! {sonuc}. {neden}"
+     },
+     {
+      "t": "Evet, {sonuc}. {neden}"
+     },
+     {
+      "t": "Tam isabet: {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğru bildin: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "Cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Doğrusu {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "Bu sefer cevap {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Cevap {harf} idi. {sonuc}. {neden}"
+     }
+    ]
+   },
+   "en": {
+    "baglanti_sorusu": [
+     {
+      "t": "Search “Conveyor Sort” on the App Store or Google Play."
+     },
+     {
+      "t": "Here is how to find it: Search “Conveyor Sort” on the App Store or Google Play."
+     },
+     {
+      "t": "Quick answer: Search “Conveyor Sort” on the App Store or Google Play."
+     },
+     {
+      "t": "For Conveyor Sort: Search “Conveyor Sort” on the App Store or Google Play."
+     },
+     {
+      "t": "Download link: {url}",
+      "url": true
+     },
+     {
+      "t": "Google Play link: {url}",
+      "url": true
+     },
+     {
+      "t": "Here you go: {url}",
+      "url": true
+     },
+     {
+      "t": "The Google Play link for Conveyor Sort: {url}",
+      "url": true
+     }
+    ],
+    "uygulama_adi": [
+     {
+      "t": "Conveyor Sort. Sort the packages into the right boxes."
+     },
+     {
+      "t": "The game is called Conveyor Sort. Sort the packages into the right boxes."
+     },
+     {
+      "t": "Conveyor Sort — Sort the packages into the right boxes."
+     },
+     {
+      "t": "It is Conveyor Sort. Sort the packages into the right boxes."
+     }
+    ],
+    "nasil_kullanilir": [
+     {
+      "t": "Drag the colored packages into boxes of the same color. A box seals after 3 packages. If 3 packages fall off the end of the belt, the level ends."
+     },
+     {
+      "t": "In short: Drag the colored packages into boxes of the same color. A box seals after 3 packages. If 3 packages fall off the end of the belt, the level ends."
+     },
+     {
+      "t": "Like this: Drag the colored packages into boxes of the same color. A box seals after 3 packages. If 3 packages fall off the end of the belt, the level ends."
+     },
+     {
+      "t": "For Conveyor Sort: Drag the colored packages into boxes of the same color. A box seals after 3 packages. If 3 packages fall off the end of the belt, the level ends."
+     }
+    ],
+    "platform_sorusu": [
+     {
+      "t": "It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "Short answer: It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "For Conveyor Sort: It is on the App Store for iPhone and on Google Play for Android."
+     },
+     {
+      "t": "For now: It is on the App Store for iPhone and on Google Play for Android."
+     }
+    ],
+    "sikayet": [
+     {
+      "t": "Sorry about the trouble. We are passing this on to our team."
+     },
+     {
+      "t": "We are sorry to hear that. We are passing what you wrote on to our team."
+     },
+     {
+      "t": "Thanks for the feedback; we are passing it on to our team."
+     },
+     {
+      "t": "Sorry you ran into this. We noted it and are passing it on to our team."
+     }
+    ],
+    "ovgu": [
+     {
+      "t": "Thank you, that made our day 🙂"
+     },
+     {
+      "t": "Thanks for the kind words, we really appreciate it."
+     },
+     {
+      "t": "Glad you like Conveyor Sort! Enjoy."
+     },
+     {
+      "t": "Thank you so much, comments like this keep us going."
+     }
+    ],
+    "bulmaca_dogru": [
+     {
+      "t": "Correct! {sonuc}. {neden}"
+     },
+     {
+      "t": "Yes, {sonuc}. {neden}"
+     },
+     {
+      "t": "Spot on: {sonuc}. {neden}"
+     },
+     {
+      "t": "You got it: {sonuc}. {neden}"
+     }
+    ],
+    "bulmaca_yanlis": [
+     {
+      "t": "The answer is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "It was {harf}: {sonuc}. {neden}"
+     },
+     {
+      "t": "This time it is {harf}. {sonuc}. {neden}"
+     },
+     {
+      "t": "Answer: {harf}. {sonuc}. {neden}"
+     }
+    ]
+   }
+  }
+ }
+}
