@@ -4,7 +4,7 @@
     {
       "id": "akrep-guven",
       "file": "v2/akrep-guven.mp4",
-      "sha256": "1615e4279db655de39a910b6a4e52b0a82826c8105c7e4684d2c622d69bfcc83",
+      "sha256": "8f94e26b5bfa09fba3504e1fadba671aa61934667a8a353c8539315c76d5a93a",
       "format": "H karakter-çatışma-komik sonuç",
       "topic": "burç/ilişki",
       "hook": "Akrep sana güvenmeye başlayınca…",
@@ -12,7 +12,7 @@
       "lang": "tr",
       "voice": "konusmasiz",
       "cta": "kart",
-      "durationSec": 10.8,
+      "durationSec": 11.1,
       "approved": false,
       "approvedAt": null,
       "captions": {
@@ -46,7 +46,7 @@
     {
       "id": "duserken-uyanmak",
       "file": "v2/duserken-uyanmak.mp4",
-      "sha256": "8e5d595580a28476ca003171351c23f31904a9387bad9ad6289dd84ed94f8988",
+      "sha256": "0f7e2dcea635691b967d521b6b88e27129188cd51f9cc4bed55385ffd1d8826e",
       "format": "B sinematik rüya",
       "topic": "düşme rüyası",
       "hook": "Tam düşecekken uyandın mı?",
@@ -130,7 +130,7 @@
     {
       "id": "uyudun-mu-0317",
       "file": "v2/uyudun-mu-0317.mp4",
-      "sha256": "c52383ba0bac72350525e4017608bbc8eb77676ad73e890a395386cf9cf0c92d",
+      "sha256": "475ba754450dfe3a042c6b8a04bcdfcf00771bca1da38eaceeb17c23ceb2232b",
       "format": "A kurgu sohbet",
       "topic": "ilişki",
       "hook": "Saat 03.17",
@@ -138,7 +138,7 @@
       "lang": "tr",
       "voice": "konusmasiz",
       "cta": "kart",
-      "durationSec": 11.4,
+      "durationSec": 11.6,
       "approved": false,
       "approvedAt": null,
       "captions": {
