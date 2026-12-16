@@ -9,7 +9,7 @@
     "@remotion/cli": "4.0.473",
     "@remotion/tailwind-v4": "4.0.473",
     "astronomy-engine": "^2.1.19",
-    "msedge-tts": "^2.0.6",
+    "msedge-tts": "^2.1.1",
     "music-metadata": "^11.13.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
