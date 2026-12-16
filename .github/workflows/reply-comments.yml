@@ -48,6 +48,8 @@ jobs:
         env:
           IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          V3_YORUM: ${{ vars.V3_YORUM }}
+          V3_YORUM_KIP: ${{ vars.V3_YORUM_KIP }}
         run: |
           set -o pipefail
           # Manuel tetiklemede varsayılan KURU; cron'da her zaman gerçek gönderim.
