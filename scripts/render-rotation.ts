@@ -245,7 +245,7 @@ async function main() {
       }
     }
     try {
-      requireSpeech(v.category, v.id, Boolean(voiceover || storyVoice), speechError);
+      requireSpeech(v.category, v.id, voiceover ?? storyVoice, speechError);
     } catch (e) {
       console.error(`   ⛔ ${e instanceof Error ? e.message : e}`);
       uploadErrors.push(`Ses ${v.label} ${v.id}: ${e instanceof Error ? e.message : e}`);
