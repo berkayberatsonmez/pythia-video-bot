@@ -1,7 +1,7 @@
 name: V3 ses denemesi (yayın yok)
 on:
   push:
-    branches: ['v3/tts-deneme']
+    branches: ['v3/tts-deneme*']
 permissions:
   contents: read
 jobs:
