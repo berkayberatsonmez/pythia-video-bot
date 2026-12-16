@@ -54,7 +54,9 @@ jobs:
         run: |
           mkdir -p /tmp/v3
           gh release download v3-havuz -p havuz.json -D /tmp/v3 --clobber
-          gh release download v3-havuz -p "pythia-$(TZ=Europe/Istanbul date +%F)-*.mp4" -D /tmp/v3 --clobber || true
+          for g in $(printf '%s\n' "$(date -u +%F)" "$(TZ=Europe/Istanbul date +%F)" "$(TZ=Europe/Istanbul date -d tomorrow +%F)" | sort -u); do   # YouTube işi ertesi günü hazırlar; gece yarısında UTC ve TR günü ayrılır
+            gh release download v3-havuz -p "pythia-$g-*.mp4" -D /tmp/v3 --clobber || true
+          done
           npx tsx scripts/v3-prepare.ts /tmp/v3
 
       - name: V2 gündem sinyali (yalnız V2_GUNDEM=1)

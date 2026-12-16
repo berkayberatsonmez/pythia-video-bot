@@ -1,5 +1,6 @@
 // V3 havuzu: kapılar, güne sabitlik, V2 önceliği, bozuk dosya ve iş akışı bağlantısı. Ağ yok, yayın yok.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -103,6 +104,27 @@ ok("iş akışları anahtarı depo değişkeninden alır ve havuz adımı kapal�
     assert.match(y, /V3_QUEUE: \$\{\{ vars\.V3_QUEUE \}\}/, f);
     assert.match(y, /V3_OTOMATIK: \$\{\{ vars\.V3_OTOMATIK \}\}/, f);
     assert.match(y, /- name: V3 havuzunu hazırla\n\s+if: env\.V3_QUEUE == '1'\n\s+continue-on-error: true/, f);
+  }
+});
+ok("havuz adımı yarının videosunu da indirir (YouTube işi akşam ertesi günü hazırlar) ve gece yarısında UTC/TR günü ayrılınca dosya eksik kalmaz", () => {
+  const gun = (s: string) => new Date(Date.parse(s)).toISOString().slice(0, 10);
+  for (const f of ["daily-video.yml", "tiktok-auto.yml", "video-analytics.yml", "reel-preview.yml"]) {
+    const y = readFileSync(join(".github/workflows", f), "utf8");
+    const run = /- name: V3 havuzunu hazırla[\s\S]*?run: \|\n((?: {10}.*\n)+)/.exec(y)![1];
+    for (const an of ["2026-12-31T17:41:00Z", "2027-01-04T22:30:00Z"]) {
+      const d = tmp(), log = join(d, "log");
+      const real = execFileSync("which", ["date"], { encoding: "utf8" }).trim();
+      const yaz = (ad: string, g: string) => writeFileSync(join(d, ad), "#!/bin/bash\n" + g + "\n", { mode: 0o755 });
+      yaz("gh", `echo "$*" >> ${log}; exit 1`); yaz("npx", "exit 0");
+      yaz("date", `a=(); t='${an}'; while [ $# -gt 0 ]; do if [ "$1" = -d ]; then t='${an} + 1 day'; shift; else a+=("$1"); fi; shift; done; exec ${real} -d "$t" "\${a[@]}"`);
+      // ilk indirme (havuz.json) başarılı sayılsın, mp4'ler bulunmasa da adım sürsün
+      yaz("gh", `echo "$*" >> ${log}; case "$*" in *havuz.json*) exit 0;; esac; exit 1`);
+      execFileSync("bash", ["-e", "-c", run], { env: { ...process.env, PATH: `${d}:${process.env.PATH}` }, stdio: "pipe" });
+      const L = readFileSync(log, "utf8");
+      const t = Date.parse(an);
+      for (const g of [gun(an), gun(new Date(t + 3 * 3600000).toISOString()), gun(new Date(t + 27 * 3600000).toISOString())])
+        assert.ok(L.includes(`${V2_BRAND}-${g}-*.mp4`), `${f} ${an}: ${g} indirilmedi\n${L}`);
+    }
   }
 });
 mkdirSync(tmpdir(), { recursive: true });
