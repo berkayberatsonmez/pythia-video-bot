@@ -4,7 +4,7 @@
     {
       "id": "akrep-guven",
       "file": "v2/akrep-guven.mp4",
-      "sha256": "69c458ba13115ffded039d6907841be1c8a9733375f9b028490d0f656f44385e",
+      "sha256": "1615e4279db655de39a910b6a4e52b0a82826c8105c7e4684d2c622d69bfcc83",
       "format": "H karakter-çatışma-komik sonuç",
       "topic": "burç/ilişki",
       "hook": "Akrep sana güvenmeye başlayınca…",
@@ -12,7 +12,7 @@
       "lang": "tr",
       "voice": "konusmasiz",
       "cta": "kart",
-      "durationSec": 12.4,
+      "durationSec": 10.8,
       "approved": false,
       "approvedAt": null,
       "captions": {
@@ -25,7 +25,7 @@
     {
       "id": "aslan-kova-kac",
       "file": "v2/aslan-kova-kac.mp4",
-      "sha256": "3ee65f94c3346a4649860c0a71e5789ff11d8b466869ef6e5bedd201720259dd",
+      "sha256": "0b93e9bcaf0e6aa4d5d3e8c2f4ee7ada1a586af9d3f44ba857d3b83f9a3d77cf",
       "format": "C gerçek uygulama deneyimi",
       "topic": "burç uyumu",
       "hook": "Aslan + Kova: yüzde kaç?",
@@ -33,7 +33,7 @@
       "lang": "tr",
       "voice": "konusmali",
       "cta": "kart",
-      "durationSec": 9.8,
+      "durationSec": 11,
       "approved": false,
       "approvedAt": null,
       "captions": {
@@ -46,7 +46,7 @@
     {
       "id": "duserken-uyanmak",
       "file": "v2/duserken-uyanmak.mp4",
-      "sha256": "e47700f7ec4f3fc4184446cc35945355e2c0311d3ebb27601ffe565a7abbb1d9",
+      "sha256": "8e5d595580a28476ca003171351c23f31904a9387bad9ad6289dd84ed94f8988",
       "format": "B sinematik rüya",
       "topic": "düşme rüyası",
       "hook": "Tam düşecekken uyandın mı?",
@@ -54,7 +54,7 @@
       "lang": "tr",
       "voice": "konusmasiz",
       "cta": "kart",
-      "durationSec": 8.2,
+      "durationSec": 9.5,
       "approved": false,
       "approvedAt": null,
       "captions": {
@@ -109,7 +109,7 @@
     {
       "id": "ruyani-sec",
       "file": "v2/ruyani-sec.mp4",
-      "sha256": "715160094b68618a75838398982eae0651e7023758dfdf34fdd6b046e7b43636",
+      "sha256": "9247d8df5babd60410107d300eb9bedc6641e2aae33b9ce3ce63bc32f6ead6cf",
       "format": "B seçenek-düşünme-sonuç",
       "topic": "rüya manzaraları",
       "hook": "Düşünmeden seç",
@@ -117,7 +117,7 @@
       "lang": "tr",
       "voice": "konusmali",
       "cta": "kart",
-      "durationSec": 14.9,
+      "durationSec": 17,
       "approved": false,
       "approvedAt": null,
       "captions": {
@@ -130,15 +130,15 @@
     {
       "id": "uyudun-mu-0317",
       "file": "v2/uyudun-mu-0317.mp4",
-      "sha256": "215c31b3da5500ad53b03bd6cf5972c4df5b5fbf99c4e94da962aac3c1157c84",
+      "sha256": "c52383ba0bac72350525e4017608bbc8eb77676ad73e890a395386cf9cf0c92d",
       "format": "A kurgu sohbet",
       "topic": "ilişki",
       "hook": "Saat 03.17",
       "hookType": "yarım kalan mesaj",
       "lang": "tr",
       "voice": "konusmasiz",
-      "cta": "yok",
-      "durationSec": 10,
+      "cta": "kart",
+      "durationSec": 11.4,
       "approved": false,
       "approvedAt": null,
       "captions": {
