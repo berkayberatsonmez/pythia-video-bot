@@ -23,6 +23,7 @@ import { slotSkipReason } from "./slot-guard";
 import { postToTikTokFromFile } from "./upload-tiktok";
 import { buildVoiceover } from "./voiceover-build";
 import { buildNarration } from "./narration";
+import { measuredDuration } from "./duration";
 import { assertVoiced } from "./voice-guard";
 import { loadLiveVoiceover } from "./new-format-live";
 import { profileLinkVerified } from "./config";
@@ -296,10 +297,12 @@ async function main() {
     for (const { v, path, spoken } of rendered) {
       try {
         if(guarded) process.env.IG_CURRENT_SLOT=igKey(v.slot,started);
-        const mediaId = await postReelFromFile(finish(path, "instagram", v.category, v.slot, istanbulDay(started), spoken), v.category, v.id, "reels", {
+        const bitmis = finish(path, "instagram", v.category, v.slot, istanbulDay(started), spoken);
+        const mediaId = await postReelFromFile(bitmis, v.category, v.id, "reels", {
           slot: v.slot,
           format: isV2Category(v.category) ? v.category : v.poolKey,
           ...ctxExtra(v),
+          ...measuredDuration(bitmis),
         });
         if (mediaId === "skipped") {
           console.log(`   ⏭️ ${v.label} → atlandı (mükerrer koruması)`);

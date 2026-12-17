@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { bUyesi, deneyB, deneyBaslangic, DENEY_GUN, DENEY_MARKA } from "./v3-deney";
+import { execFileSync } from "node:child_process";
+import { measuredDuration } from "./duration";
+import { publicationContent } from "./analytics/content";
 import { applyV2Queue } from "./v2-rotation";
 import { v2Pick, V2_START_DAY, type V2Record } from "./v2-queue";
 let n = 0;
@@ -58,5 +61,15 @@ ok("Gök Gündemi atanan saatteyse video diğer saate kaydırılmaz", () => {
   assert.equal(applyV2Queue(d, "instagram", base, o), base);
   const iki = (["morning", "evening"] as const).map((slot) => ({ slot, poolKey: "dream" })) as never;
   assert.deepEqual((applyV2Queue(d, "instagram", iki, o) as { slot: string; poolKey: string }[]).filter((v) => v.poolKey === "v2").map((v) => v.slot), [b]);
+});
+ok("Instagram gönderisinin gerçek süresi deftere yazılıyor, ölçülemeyen süre uydurulmuyor", () => {
+  const f = join(root, "a.mp4");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "lavfi", "-i", "color=s=64x64:d=2.5", f]);
+  assert.ok(Math.abs(measuredDuration(f).durationSec! - 2.5) < 0.1);
+  writeFileSync(join(root, "b.mp4"), "bozuk");
+  assert.deepEqual(measuredDuration(join(root, "b.mp4")), {});
+  assert.deepEqual(measuredDuration(join(root, "yok.mp4")), {});
+  assert.equal(publicationContent("instagram", "dream", "yilan", { slot: "morning", ...measuredDuration(f) }).durationSec, measuredDuration(f).durationSec);
+  assert.match(readFileSync("scripts/render-rotation.ts", "utf8"), /postReelFromFile\(bitmis,[\s\S]{0,300}\.\.\.measuredDuration\(bitmis\)/);
 });
 console.log(`${n} denetim geçti`);
