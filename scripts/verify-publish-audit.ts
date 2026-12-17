@@ -56,15 +56,25 @@ check(rows.some((r) => r.platform === "instagram" && r.state === "mükerrer"), "
 
 // okunamadı ≠ eksik ≠ 0
 rows = audit(base([], { ledger: { ok: false, events: [] } }));
-check(rows.every((r) => r.state === "doğrulanamadı") && exitCode(rows) === 0, "günlük okunamadı → hepsi doğrulanamadı, eksik DEĞİL, exit 0");
+check(rows.every((r) => r.state === "doğrulanamadı") && exitCode(rows) === 1, "günlük okunamadı → hepsi doğrulanamadı, eksik DEĞİL ama kanıtsız gün kırmızı");
 rows = audit(base(full.filter((e) => e.platform !== "instagram"), { lists: { instagram: { ok: false } } }));
-check(state(rows, "instagram", "morning") === "doğrulanamadı" && state(rows, "youtube", "gün") === "var" && exitCode(rows) === 0, "IG listesi okunamadı → IG doğrulanamadı, diğerleri etkilenmez");
+check(state(rows, "instagram", "morning") === "eksik" && state(rows, "youtube", "gün") === "var" && exitCode(rows) === 1, "IG listesi okunamadı ve günlükte kayıt yok → eksik, diğerleri etkilenmez");
+rows = audit(base(full, { lists: { instagram: { ok: false } } }));
+check(rows.every((r) => r.state === "var") && exitCode(rows) === 0, "IG listesi okunamadı ama günlükte iki yayın var → yanlış alarm yok");
+// GERÇEK OLAY 10 Aralık 2026: anahtarın süresi doldu, iki deneme 'started' kaldı, platformda 0 gönderi. Eski denetim 'doğrulanamadı' deyip yeşil bitiyordu.
+rows = audit(base([...full.slice(2), ev("instagram", { slot: "morning", state: "started" }), ev("instagram", { slot: "evening", state: "started" })], { lists: { instagram: { ok: true, timestamps: [] } } }));
+check(state(rows, "instagram", "morning") === "eksik" && state(rows, "instagram", "evening") === "eksik" && exitCode(rows) === 1, "deneme başlamış, platformda 0 gönderi → eksik");
+// GERÇEK OLAY 5 Aralık 2026: YouTube işi 9 saat geç başladı, videoyu ertesi güne zamanladı, çalışma yeşil bitti.
+const D1 = "2027-01-06";
+rows = audit(base([...full.filter((e) => e.platform !== "youtube"), ev("youtube", { at: D + "T12:39:00Z", publishAt: D1 + "T10:00:00Z", state: "scheduled" })]));
+check(state(rows, "youtube", "gün") === "eksik" && exitCode(rows) === 1, "iş yeşil ama video ertesi güne kaymış → o gün eksik");
 rows = audit(base(full.filter((e) => e.platform !== "instagram"), { lists: { instagram: { ok: true, timestamps: [D + "T07:00:00Z", D + "T15:00:00Z"] } } }));
 check(state(rows, "instagram", "morning") === "var" && state(rows, "instagram", "evening") === "var", "günlükte yok ama IG listesinde 2 gönderi → var");
 rows = audit(base(full.filter((e) => e.platform !== "instagram"), { lists: { instagram: { ok: true, timestamps: [D + "T07:00:00Z"] } } }));
 check(state(rows, "instagram", "morning") === "eksik", "IG listesi okundu ve 1 gönderi → eksik");
 rows = audit(base([...full.slice(1), ev("instagram", { slot: "morning", state: "started" })]));
 check(state(rows, "instagram", "morning") === "doğrulanamadı", "yalnız 'started' kaydı → doğrulanamadı");
+check(exitCode(rows) === 1, "sonucu belirsiz deneme yeşil bitmez");
 rows = audit(base([...full.slice(1), ev("instagram", { slot: "morning", state: "failed" })]));
 check(state(rows, "instagram", "morning") === "eksik" && /başarısız/.test(rows.find((r) => r.slot === "morning")!.note), "'failed' → eksik (neden notlu)");
 rows = audit(base(full, { lists: { instagram: { ok: true, timestamps: [D + "T07:00:00Z", D + "T15:00:00Z", D + "T16:00:00Z"] } } }));

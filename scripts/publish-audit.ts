@@ -11,7 +11,7 @@
 //   var · eksik · mükerrer · doğrulanamadı
 // Okunamayan kaynak ASLA "eksik" ya da 0 sayılmaz: ayrı "doğrulanamadı".
 // Çıktı GITHUB_STEP_SUMMARY'ye Türkçe tablo (kimlik/token/başlık YAZILMAZ).
-// eksik ya da mükerrer varsa exit 1 (GitHub kendi hata bildirimini gönderir).
+// eksik, mükerrer ya da doğrulanamadı varsa exit 1 (GitHub kendi hata bildirimini gönderir).
 // Otomatik tekrar paylaşım YAPILMAZ; yayın/yükleme koduna dokunulmaz.
 // ═══════════════════════════════════════════════════════════════════════════
 
@@ -116,6 +116,8 @@ export function audit(i: Input): Row[] {
         rows.push({ platform, slot: w.slot, state: "mükerrer", note: `aynı yuvada ${slotPresent.length} kayıt` });
       } else if (slotPresent.length === 1) {
         rows.push({ platform, slot: w.slot, state: dupContent ? "mükerrer" : "var", note: dupContent ? "aynı başlık/içerik iki kez" : (listCount !== null ? "platformda görüldü" : platform === "tiktok" ? `günlükte var (${tw.day} yayını)` : "günlükte var, platformdan doğrulanmadı") });
+      } else if (listCount !== null && listCount < want.length && slotAmbiguous.length) {
+        rows.push({ platform, slot: w.slot, state: "eksik", note: `deneme başlamış ama platformda görünmüyor (${listCount}/${want.length})` });
       } else if (slotAmbiguous.length) {
         rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "deneme kaydı var, sonucu belirsiz" });
       } else if (listCount !== null && listCount >= want.length) {
@@ -123,7 +125,7 @@ export function audit(i: Input): Row[] {
       } else if (!i.ledger.ok) {
         rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "yayın günlüğü okunamadı" });
       } else if (list && !list.ok) {
-        rows.push({ platform, slot: w.slot, state: "doğrulanamadı", note: "platform listesi okunamadı" });
+        rows.push({ platform, slot: w.slot, state: "eksik", note: "günlükte kayıt yok, platform listesi de okunamadı (anahtarın süresi dolmuş olabilir)" });
       } else if (platform === "tiktok" && !mine.some((e) => e.state === "failed") && nowMs - tw.fromMs < TIKTOK_GRACE_MS) {
         rows.push({ platform, slot: w.slot, state: "gecikti", note: `${tw.day} yayını henüz başlamadı; GitHub zamanlayıcısı bu işi geç çalıştırıyor` });
       } else {
@@ -140,7 +142,7 @@ export function audit(i: Input): Row[] {
   return rows;
 }
 
-export const exitCode = (rows: Row[]): number => (rows.some((r) => r.state === "eksik" || r.state === "mükerrer") ? 1 : 0);
+export const exitCode = (rows: Row[]): number => (rows.some((r) => r.state === "eksik" || r.state === "mükerrer" || r.state === "doğrulanamadı") ? 1 : 0); // kanıtsız gün de kırmızı
 
 const PLAT_TR: Record<Plat, string> = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
 const SLOT_TR: Record<string, string> = { morning: "sabah", evening: "akşam", gün: "gün" };
@@ -157,8 +159,8 @@ export function renderSummary(date: string, rows: Row[]): string {
   ];
   const n = (s: RowState) => rows.filter((r) => r.state === s).length;
   lines.push(`Özet: ${n("var")} var · ${n("eksik")} eksik · ${n("mükerrer")} mükerrer · ${n("doğrulanamadı")} doğrulanamadı · ${n("gecikti")} gecikti.`);
-  if (n("doğrulanamadı")) lines.push("", "> Doğrulanamayanlar eksik sayılmadı; kaynak okunamadı. Yalnız okuma yapıldı, otomatik tekrar paylaşım yapılmadı.");
-  if (exitCode(rows)) lines.push("", "> Eksik ya da mükerrer yayın var; iş kasıtlı olarak başarısız bitti (GitHub bildirimi). Otomatik yeniden paylaşım yapılmaz.");
+  if (n("doğrulanamadı")) lines.push("", "> Doğrulanamayanlar eksik sayılmadı, ama yayının çıktığı da kanıtlanamadı; iş bu yüzden kırmızı biter. Yalnız okuma yapıldı, otomatik tekrar paylaşım yapılmadı.");
+  if (exitCode(rows)) lines.push("", "> Eksik, mükerrer ya da doğrulanamayan yayın var; iş kasıtlı olarak başarısız bitti (GitHub bildirimi). Otomatik yeniden paylaşım yapılmaz.");
   return lines.join("\n") + "\n";
 }
 
