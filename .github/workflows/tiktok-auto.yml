@@ -26,6 +26,7 @@ env:
   V2_QUEUE: ${{ vars.V2_QUEUE }}
   V3_QUEUE: ${{ vars.V3_QUEUE }}
   V3_OTOMATIK: ${{ vars.V3_OTOMATIK }}
+  V3_DENEY: ${{ vars.V3_DENEY }}
 jobs:
   auto:
     runs-on: ubuntu-latest

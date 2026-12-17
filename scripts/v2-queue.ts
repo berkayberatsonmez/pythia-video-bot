@@ -29,6 +29,7 @@ import { spawnSync } from "node:child_process";
 import { history } from "./adaptive";
 import { gundemGate, gundemNote, gundemWhy, loadGundem, pinnedMatches, type GundemFile, type GundemMatch, type GundemNote } from "./v2-trend";
 import { v3RecordById, v3RecordFor } from "./v3-queue";
+import { deneyB, deneyKurulu } from "./v3-deney";
 import { videoCampaign, type CampaignPlatform } from "./analytics/campaign";
 export { videoCampaign };
 
@@ -339,6 +340,13 @@ export type V2Options = {
 };
 /** Ana giriş: kapı kapalıysa / uygun video yoksa null → çağıran mevcut seçimi AYNEN sürdürür. */
 export function v2Pick(platform: V2Platform, day: number, opts: V2Options = {}): V2Pick | null {
+  const env = opts.env ?? process.env;
+  if (deneyKurulu(env)) {
+    // A/B deneyi: V2 kuyruğu durur; öğrenen sistem yalnız Instagram'ın o gün atanan saatinde çıkar.
+    const slot = platform === "instagram" ? deneyB(day, env) : null;
+    const p = slot && v3Pick(platform, day, opts);
+    return p ? { ...p, slot, neden: `A/B deneyi: öğrenen sistem, ${slot === "morning" ? "sabah" : "akşam"}` } : null;
+  }
   const q = v2PickQueue(platform, day, opts);
   // 30 günü dolmuş bir V2 videosunu ikinci kez göstermektense hiç yayınlanmamış V3 videosu öne geçer.
   return (q && !q.again ? q.pick : null) ?? v3Pick(platform, day, opts) ?? q?.pick ?? null;

@@ -11,6 +11,7 @@
 // sky ise taban kalır. YouTube sabah slotu.
 // ═══════════════════════════════════════════════════════════════════════════
 import type { SelectedVideo } from "./rotation";
+import { deneyKurulu } from "./v3-deney";
 import { v2Pick, v2Props, type V2Options, type V2Pick } from "./v2-queue";
 
 export type Network = "instagram" | "tiktok" | "youtube";
@@ -36,6 +37,13 @@ export function applyV2Queue(day: number, network: Network, base: SelectedVideo[
   if (network === "tiktok") {
     if (!out.length || out[0].poolKey === "sky") return base;
     out[0] = v2Video(p, out[0].slot);
+    return out;
+  }
+  if (deneyKurulu(opts.env ?? process.env)) {
+    // Deneyde saat atanmıştır, kaydırılmaz: Gök Gündemi varsa o çift değerlendirmeye girmez.
+    const i = out.findIndex((v) => v.slot === p.slot);
+    if (i < 0 || out[i].poolKey === "sky") return base;
+    out[i] = v2Video(p, p.slot);
     return out;
   }
   const other = p.slot === "morning" ? "evening" : "morning";

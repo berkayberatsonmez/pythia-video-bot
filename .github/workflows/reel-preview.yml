@@ -13,6 +13,7 @@ jobs:
       V2_QUEUE: ${{ vars.V2_QUEUE }}
       V3_QUEUE: ${{ vars.V3_QUEUE }}
       V3_OTOMATIK: ${{ vars.V3_OTOMATIK }}
+      V3_DENEY: ${{ vars.V3_DENEY }}
       FORMAT_MODEL: ${{ vars.FORMAT_MODEL }}
     steps:
       - uses: actions/checkout@v4
